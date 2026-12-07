@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "inputs": [
+    "include",
+    "src/core/module_jobs.cpp", "src/core/module_compiler.cpp", "src/core/module_build.cpp",
+    "src/core/module_cache.cpp", "src/core/config.cpp", "src/core/content_hash.cpp",
+    "src/core/code_symbols.cpp", "src/core/module_codegen.cpp", "src/core/size_expression.cpp",
+    "test/pcuda_stage5/test_modules.cpp", "test/pcuda_jit_scheduling/test_jobs.cpp"
+  ],
+  "build": [[
+    "{cxx}", "-std=c++17", "-O0", "-g", "-UNDEBUG", "-pthread", "{flags}",
+    "--gcc-install-dir=/usr/lib/gcc/x86_64-pc-linux-gnu/14.3.1",
+    "-DDB_ACCEPTANCE_COMBINED_TEST", "-DDB_JIT_COMBINED_HOST_TEST",
+    "-DDB_TEST_SOURCE_DIR=\"{root}\"", "-I{root}/include",
+    "{root}/src/core/module_jobs.cpp", "{root}/src/core/module_compiler.cpp",
+    "{root}/src/core/module_build.cpp", "{root}/src/core/module_cache.cpp",
+    "{root}/src/core/config.cpp", "{root}/src/core/content_hash.cpp",
+    "{root}/src/core/code_symbols.cpp", "{root}/src/core/module_codegen.cpp",
+    "{root}/src/core/size_expression.cpp", "{root}/test/pcuda_stage5/test_modules.cpp",
+    "{root}/test/pcuda_jit_scheduling/test_jobs.cpp", "-ldl", "-o", "{out}/checks"
+  ]],
+  "test": [["{out}/checks"]],
+  "objects": ["{out}/checks"],
+  "mutations": [
+    {"id":"unknown-cpu-unbounded","file":"include/core/jit_jobs.h","before":"return detected ? detected : 1;","after":"return detected ? detected : 0;"},
+    {"id":"reject-last-cpu","file":"include/core/jit_jobs.h","before":"jobs > limit","after":"jobs >= limit"},
+    {"id":"wrong-default","file":"include/core/jit_jobs.h","before":"std::min<size_t>(4, jitJobLimit())","after":"std::max<size_t>(4, jitJobLimit())"},
+    {"id":"skip-final-job","file":"src/core/module_jobs.cpp","before":"if (index >= count) return;","after":"if (index >= count - 1) return;"},
+    {"id":"skip-every-other-job","file":"src/core/module_jobs.cpp","before":"next.fetch_add(1)","after":"next.fetch_add(2)"},
+    {"id":"ignore-worker-limit","file":"src/core/module_jobs.cpp","before":"for (size_t i = 0; i < std::min(count, slots); ++i) workers.emplace_back(work);","after":"for (size_t i = 0; i < count; ++i) workers.emplace_back(work);"},
+    {"id":"do-not-stop-on-job-failure","file":"src/core/module_jobs.cpp","before":"stopped.store(true);\n            }","after":"stopped.store(false);\n            }"},
+    {"id":"hide-build-error","file":"src/core/module_jobs.cpp","before":"if (failure) std::rethrow_exception(failure);","after":"if (false) std::rethrow_exception(failure);"},
+    {"id":"serialize-native-queue","file":"src/core/module_compiler.cpp","before":"std::min(slots,impl_->config.jit_jobs)","after":"size_t(1)"},
+    {"id":"wrong-readiness-index","file":"src/core/module_build.cpp","before":"promises.at(index).set_value(binary);","after":"promises.at(0).set_value(binary);"},
+    {"id":"lose-ready-flag","file":"src/core/module_build.cpp","before":"resolved[index]=1;","after":"resolved[index]=0;"},
+    {"id":"merge-counters-twice","file":"src/core/module_build.cpp","before":"if (merged) return;","after":"if (false) return;"}
+  ]
+}

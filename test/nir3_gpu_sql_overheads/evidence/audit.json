@@ -1,0 +1,60 @@
+{
+  "spring_xlsx_match": 52,
+  "spring_metrics": [
+    "prepare_ms",
+    "codegen_ms",
+    "compile_ms",
+    "library_load_ms",
+    "execute_ms",
+    "host_fetch_ms",
+    "engine_ms",
+    "total_query_ms"
+  ],
+  "legacy_reference_byte_matches": [
+    "q11",
+    "q12",
+    "q13",
+    "q21",
+    "q22",
+    "q23",
+    "q32",
+    "q33",
+    "q34",
+    "q41",
+    "q42",
+    "q43"
+  ],
+  "inconsistent_printed_means": [
+    "q22"
+  ],
+  "legacy_manual_payloads": 52,
+  "native_sql_payloads_short": 39,
+  "native_sql_payloads_reuse_off": 117,
+  "input_sha256": {
+    "P1/Отчет по практике Абдуллин Айдар М25-502.docx": "ce911bcb2d8a292bff84b794948c0f19278721693b620b8cc33976dbc1a4761f",
+    "P1/Тесты.xlsx": "a919e72ad03c82d52053abac84bdaea65ed220fbe8f9c9316ae39e3e9ce48c3c",
+    "P2/Анализ.xlsx": "75eb8ec0ed91dcb760229cb1feb5e482f72bf5b9b8d84d65bca20b9af420b607",
+    "P2/Отчет по практике Абдуллин Айдар М25-502.docx": "2a81674e2e840e18a12ec597c0468358bee748fa64cb0c1a01b0dd19711d12d3",
+    "build/pcuda-text-warm/run-QuGygv1q/analysis.json": "3c2362a5024d9ed126d6adb6fd7646b2bb93ca641003903ee1d859ac7583e6cd",
+    "build/pcuda-text-warm/run-QuGygv1q/inventory/executables.sha256": "74c225d2fa5880b15d997aa493e69a7e8ea1beb1efba25308226de77973c0e7c",
+    "build/pcuda-text-warm/run-QuGygv1q/rowflow.json": "02370cc060da0529c1b987ffc0902239a4248bcd9b6226bbbf9f7ea911cc6b12",
+    "build/ssb-csv/summary.csv": "692786d43e833ebd8eae58e950b561ea5b76f06701cef9b46e3c4a7e38e44abf",
+    "build/ssb-native-validation/native-wbk9h9_l/reference.json": "cf4f2de9928c5e75c3ef66d0873121f747fa76614fa97c5b5736e72171d0a16c",
+    "build/ssb-no-reuse-o1oc1rdv/results/summary.csv": "0d60927e77cd87b0b386afb7bbcd8f04169fcc3d431fa897c45df121b190b05e",
+    "data/ssb/sf10/dataset.manifest": "0fea1e269af2e3689357f5709af3dd3976a785cc536bb79d99eae2653d4016a5",
+    "sycl.csv": "28fd18e6ce8cb6202794b1cc248681f2163cd7fd8f420438f113ffe2a1473564",
+    "test_result/11.txt": "c94dbac304bb8dcd78ce8afeeb39f381fb87e10e0c18110fd107b0f7c62aacdb",
+    "test_result/12.txt": "ddffb9c2f763a6dac8802990d2c99a7f1550b65a4e933b9466f7a6fda01c73f9",
+    "test_result/13.txt": "6b8034921a18ec024dd4733bea3d2468df32ab8abbcf3457923a1d729e46599c",
+    "test_result/21.txt": "6b6586d93d36907a62fd97a1d005758b325131f79d1b3150f430d6013e5433b6",
+    "test_result/22.txt": "fae61fc4e75258f1ea8e56c3f1204737ed6c12e3f6c0f8161ec098f2991fc7fe",
+    "test_result/23.txt": "941aa815ee1ae05cca154072fa0f001a4f6851bb6ffa3050c5b834d28e796ade",
+    "test_result/31.txt": "da42b8227a3a8112c9c50ec0b92c47d507487073ba6cc16c37a0e0601077067f",
+    "test_result/32.txt": "de1f653a9566234b0a5b438987230c537ff2d52df22c39fc666cb081ef23e042",
+    "test_result/33.txt": "5aad48864fb4ae633b840009159c6bd684d6b8557fe3b91bae3cae51f692eb63",
+    "test_result/34.txt": "bc1687861a5d0fde0032fef4fe1afa830ddbb709b3e29f45415c1c51ef2d8368",
+    "test_result/41.txt": "9c019d86211f17f66b887818eaad9e9d1778dd7bfc2d6ba702aae245006fd045",
+    "test_result/42.txt": "8cfd6ce94fa974f6d1f31ced218be3d97dd6e307d38957b59dc000ad0b5f003e",
+    "test_result/43.txt": "6504d17cf77cd559daeeb89e7b5f9a7ea4dde9c5c1ab836e2496f72b21c57c02"
+  }
+}

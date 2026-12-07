@@ -15,14 +15,15 @@ data_dir = ./data/ssb/sf10
 # Configure compiler/flags with CRYSTAL_PCUDA_COMPILER/FLAGS/LINK_FLAGS in CMake.
 # Changed PCH/compiler/headers cause a diagnostic: rebuild target pcuda_jit_pch.
 pcuda_manifest = ""
-jit_jobs = 4
+# Default min(4, logical CPU count); explicit values may use 1..logical CPU count.
+# jit_jobs = 4
 jit_artifact_dir = ""
 jit_keep_artifacts = off
 jit_traces = off
-# Opt-in research only, not the default acceptance path. Uses pcuda-modules-overlap-exp-v1;
-# build/load/execution intervals overlap and component sums are intentionally unavailable.
-# CRYSTAL_JIT_OVERLAP_EXPERIMENT explicitly overrides this research setting for regression clients.
-jit_overlap_experiment = off
+# Overlap uses pcuda-modules-overlap-exp-v1: build/load/execution overlap,
+# so component sums are unavailable. Off restores pcuda-modules-v1.
+# CRYSTAL_JIT_OVERLAP_EXPERIMENT explicitly overrides this setting.
+jit_overlap_experiment = on
 
 # Empty: first enumerated GPU, without assuming backend/platform indices.
 # Otherwise require exactly one case-insensitive GPU name substring match.

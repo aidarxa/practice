@@ -173,7 +173,8 @@ LoadedKernels ProcessModuleCache::prepare(const PlannedQuery& query,ICompiler& c
 }
 LoadedKernels ProcessModuleCache::prepareOverlapped(const PlannedQuery& query,ICompiler& compiler,ModuleCounters& counters,ModuleBuildTiming& timing,
         size_t jobs,const std::function<void(const KernelLookup&)>& execute,const std::function<void()>& sources_ready) {
-    if (!jobs || jobs>4 || !execute) throw std::runtime_error("overlap requires an execution callback and one to four jobs");
+    checkedJitJobs(jobs);
+    if (!execute) throw std::runtime_error("overlap requires an execution callback");
     Preparation preparation(*this,query,compiler,counters,timing);
     preparation.selectAll();
     if (sources_ready) sources_ready();

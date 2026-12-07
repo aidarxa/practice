@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "inputs": ["include", "deps/include", "src/core/size_expression.cpp",
+             "test/olap_repair_analysis/combined", "test/olap_repair_analysis/test_main.h"],
+  "build": [
+    ["{cxx}", "-std=c++17", "-O0", "-g", "-UNDEBUG", "{flags}", "-I{root}/include", "-I{root}/deps/include",
+     "{root}/test/olap_repair_analysis/combined/result_dump.cpp",
+     "{root}/test/olap_repair_analysis/combined/test_dump.cpp", "{root}/src/core/size_expression.cpp",
+     "-o", "{out}/checks"]
+  ],
+  "test": [["{out}/checks", "{out}"]],
+  "objects": ["{out}/checks"],
+  "mutations": [
+    {"id":"partial-is-complete", "file":"test/olap_repair_analysis/combined/result_dump.cpp",
+     "before":"result.partial_result", "after":"false"},
+    {"id":"short-int-accepted", "file":"test/olap_repair_analysis/combined/result_dump.cpp",
+     "before":"values.size() != result.row_count) throw std::runtime_error(\"Incomplete Int64 column\")",
+     "after":"false) throw std::runtime_error(\"Incomplete Int64 column\")"},
+    {"id":"short-text-accepted", "file":"test/olap_repair_analysis/combined/result_dump.cpp",
+     "before":"values.size() != result.row_count) throw std::runtime_error(\"Incomplete Text column\")",
+     "after":"false) throw std::runtime_error(\"Incomplete Text column\")"},
+    {"id":"rowwise-column-swapped", "file":"test/olap_repair_analysis/combined/result_dump.cpp",
+     "before":"result.tuple_size + column];", "after":"result.tuple_size];"},
+    {"id":"validity-lost", "file":"test/olap_repair_analysis/combined/result_dump.cpp",
+     "before":"return (bitmap.at(bit / 64) >> (bit % 64)) & 1;", "after":"return true;"},
+    {"id":"wrong-first-offset", "file":"test/olap_repair_analysis/combined/result_dump.cpp",
+     "before":"offsets{0}", "after":"offsets{1}"},
+    {"id":"last-text-byte-lost", "file":"test/olap_repair_analysis/combined/result_dump.cpp",
+     "before":"write(bytes, value.data(), value.size());", "after":"write(bytes, value.data(), value.empty()?0:value.size()-1);"},
+    {"id":"old-output-overwritten", "file":"test/olap_repair_analysis/combined/result_dump.cpp",
+     "before":"if (!fs::create_directory(directory))", "after":"if (false)"}
+  ]
+}

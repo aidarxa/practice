@@ -2,10 +2,15 @@
 #include "text_plan_detail.h"
 #include "core/code_symbols.h"
 #include <algorithm>
+#include <limits>
 #include <set>
 #include <type_traits>
 
 namespace db { namespace text_plan {
+uint32_t sourceRowIdType(uint64_t source_rows) {
+    const auto limit = static_cast<uint64_t>(std::numeric_limits<int32_t>::max()) + 1;
+    return source_rows <= limit ? DB_TYPE_INT32 : DB_TYPE_UINT64;
+}
 namespace {
 /** @brief Enumerate buffer references, treating a runtime loop/branch as one conservative lifetime region. */
 template<class Consumer>
@@ -61,6 +66,26 @@ std::map<std::string,std::string> assignments(ExecutionPlan& plan) {
     }
     return result;
 }
+SetScalar* groupCapacity(PlanBlock& steps) {
+    SetScalar* capacity = nullptr;
+    for (auto& step : steps) {
+        auto* scalar = std::get_if<SetScalar>(&step.operation);
+        if (!scalar || scalar->name.rfind("text_group_capacity_", 0) != 0) continue;
+        if (capacity) throw std::logic_error("Ambiguous Text group capacity");
+        capacity = scalar;
+    }
+    return capacity;
+}
+}
+void boundGroupCapacity(PlannedQuery& query, const AggregateNode& aggregate, const Catalog& catalog) {
+    if (!directTextPlan(query.plan) || aggregate.group_by_exprs.size() != 1) return;
+    const auto& key = *aggregate.group_by_exprs.front();
+    if (key.getType() != ExprType::COLUMN_REF) return;
+    const auto& column = static_cast<const ColumnRefExpr&>(key);
+    const auto rows = catalog.getTableMetadata(column.table_name).getSize();
+    const auto bound = std::max<uint64_t>(checkedSizeMultiply(rows, 2), 1);
+    if (auto* capacity = groupCapacity(query.plan.steps))
+        capacity->value = minimum(capacity->value, SizeExpr{bound});
 }
 PlannedQuery coalesceScratch(PlannedQuery query) {
     // Aliases would extend their owner's lifetime; this Text lowering does not generate them.

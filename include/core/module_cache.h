@@ -20,7 +20,7 @@ struct ModuleBuildWave {
     size_t first=0,count=0;
     uint64_t begin_ns=0,end_ns=0;
 };
-/** @brief Experimental waves are absolute observations, never additional component-sum terms. */
+/** @brief Absolute build observations; the queue emits count=1 per job, never additive timing terms. */
 struct ModuleBuildTiming {
     double compile_wall_ms = 0, compile_user_ms = 0, compile_system_ms = 0;
     double link_wall_ms = 0, link_user_ms = 0, link_system_ms = 0;
@@ -45,6 +45,8 @@ struct CompiledModule {
     std::filesystem::path path;
     std::shared_ptr<ModuleArtifacts> artifacts;
 };
+/** @brief Build workers invoke distinct indices; consumers only publish immutable readiness. */
+using ModuleReadyCallback = std::function<void(size_t, const CompiledModule&)>;
 /** @brief Compiler strategy does not know SQL, query buffers or the execution stream. */
 class ICompiler {
 public:
@@ -52,6 +54,9 @@ public:
     virtual const std::string& fingerprint() const = 0;
     virtual std::vector<CompiledModule> compile(const std::vector<KernelModuleSource>& modules,
                                                ModuleCounters&, ModuleBuildTiming&) = 0;
+    /** @brief Compatibility strategies may be serial; native compilation uses its bounded queue. */
+    virtual void compileReady(const std::vector<KernelModuleSource>&, ModuleCounters&, ModuleBuildTiming&,
+                              size_t slots, const ModuleReadyCallback&);
 };
 /** @brief Stock acpp compile/link chains with a validated build-time PCH and a bounded worker count. */
 class AdaptiveCppCompiler final : public ICompiler {
@@ -63,7 +68,9 @@ public:
     AdaptiveCppCompiler& operator=(const AdaptiveCppCompiler&) = delete;
     const std::string& fingerprint() const override;
     std::vector<CompiledModule> compile(const std::vector<KernelModuleSource>& modules,
-                                       ModuleCounters&, ModuleBuildTiming&) override;
+                                        ModuleCounters&, ModuleBuildTiming&) override;
+    void compileReady(const std::vector<KernelModuleSource>&, ModuleCounters&, ModuleBuildTiming&,
+                      size_t slots, const ModuleReadyCallback&) override;
     /** @brief Inspect reproducibility logs, without using this directory as a future-process cache. */
     const std::filesystem::path& artifactPath() const;
 private:

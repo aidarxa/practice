@@ -29,6 +29,25 @@ without input redirection for the SQL console. See the
 **[Russian guide](docs/BUILD_AND_RUN.md#quick-start)** for
 [SSB validation](docs/BUILD_AND_RUN.md#ssb) or [a smaller dataset](docs/BUILD_AND_RUN.md#data).
 
+## Актуальный рабочий срез — 2026-12-07
+
+Пользователь принял текущую версию: исправлены HAVING, время жизни рабочих
+буферов и очередь подготовки модулей. Перекрытие сборки с исполнением теперь
+включено по умолчанию; слотов — `min(4, число логических CPU)`, вручную можно
+выбрать до числа логических CPU.
+
+Release/CPU-only CTest: **22/22 и 20/20**. В серии скорости правильны
+**2268/2268** ответов; обычный CLI прошёл все 66 форм вперёд и обратно:
+128 правильных ответов и четыре ожидаемых отказа двух широких форм без R1.
+Это рабочая версия, не закрытие этапа 8 или утверждение SQL SLA.
+R1 отложен; общего warm-ускорения не заявлено.
+
+[Отчёт и ограничения](test/pcuda_jit_scheduling/REPORT.md),
+[2268 временных записей](test/pcuda_jit_scheduling/evidence/measurements.csv)
+и [конфигурация/сводки проверок](test/pcuda_jit_scheduling/evidence/baseline.json)
+сохранены в репозитории. Полные исходные замеры и трассы остаются локально
+в `build/`, без включения бинарников и наборов данных в Git.
+
 ## Build and SQL JIT
 
 The engine uses C++17 and AdaptiveCpp generic PCUDA. Each specialized GPU kernel
@@ -139,11 +158,12 @@ a performance series. Historical methodology and measurements are in
 Cold-path/JIT analysis and the deferred warm backlog are maintained separately in
 [8-ANALYSIS](test/pcuda_stage8_analysis/REPORT.md); proposed optimizations are not
 implemented merely by documenting them.
-The measured S1/execution-overlap experiment is **off by default**. Explicit
-`jit_overlap_experiment=on` (or `CRYSTAL_JIT_OVERLAP_EXPERIMENT=on`) selects
-`pcuda-modules-overlap-exp-v1`; build/load/execution overlap, so component sums
-are unavailable. The ordinary `pcuda-modules-v1` path remains the default;
-SQL acceptance targets still require agreement.
+С 2026-12-07 default — `jit_overlap_experiment=on`, модель
+`pcuda-modules-overlap-exp-v1`. Сборка, загрузка и исполнение перекрываются,
+поэтому component sums недоступны. `CRYSTAL_JIT_OVERLAP_EXPERIMENT=off`
+возвращает build barrier и модель `pcuda-modules-v1`; модель benchmark runner
+нужно выбирать явно. Первый Generated execute имеет разные начальные границы
+на этих путях: cold сравнивается по прямому summary.
 
 Extended timing adds a **direct** `SQL to PCUDA time`, stopping when missing module
 sources are ready, before compile/link/load or query GPU allocations. It overlaps

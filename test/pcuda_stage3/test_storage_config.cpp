@@ -54,12 +54,22 @@ void config(Files& files) {
     const auto path = (files.directory / "config").string();
     setenv("CRYSTAL_CONFIG", path.c_str(), 1);
     unsetenv("CRYSTAL_DEVICE_NAME");
+    for (const auto slots : {size_t(1), db::jitJobLimit()}) {
+        files.write("config", "jit_jobs=" + std::to_string(slots) + "\n");
+        assert(db::loadCrystalConfig().jit_jobs == slots);
+    }
+    files.write("config", "jit_jobs=" + std::to_string(db::jitJobLimit() + 1) + "\n");
+    rejects([] { db::loadCrystalConfig(); });
+    files.write("config", "jit_jobs=0\n");
+    rejects([] { db::loadCrystalConfig(); });
     unsetenv("CRYSTAL_JIT_OVERLAP_EXPERIMENT");
     files.write("config", "device_name='Test GPU'\nmemory_guard_reserve_bytes=2MiB\nmemory_guard_reserve_fraction=0.25\n");
     auto config = db::loadCrystalConfig();
     assert(config.device_name == "Test GPU" && config.memory_guard_reserve_bytes == 2 * 1024 * 1024);
     assert(config.memory_guard_reserve_fraction == 0.25);
-    assert(!config.jit_overlap_experiment);
+    assert(config.jit_overlap_experiment && config.reuse_scratch_buffers);
+    files.write("config","jit_overlap_experiment=off\n");
+    assert(!db::loadCrystalConfig().jit_overlap_experiment);
     files.write("config","jit_overlap_experiment=on\n");
     assert(db::loadCrystalConfig().jit_overlap_experiment);
     setenv("CRYSTAL_JIT_OVERLAP_EXPERIMENT","off",1);

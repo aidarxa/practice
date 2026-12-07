@@ -1,0 +1,43 @@
+{
+  "customer_america_dimension_rows": 59761,
+  "custom2": {
+    "input_rows": 2907337,
+    "groups": 2,
+    "expected_rows": [
+      [
+        1997,
+        6642543098411
+      ],
+      [
+        1998,
+        3922998979437
+      ]
+    ]
+  },
+  "custom4": {
+    "input_rows": 49075620,
+    "groups": 5,
+    "expected_rows": [
+      [
+        "AFRICA",
+        177708304046589
+      ],
+      [
+        "AMERICA",
+        177213266928328
+      ],
+      [
+        "ASIA",
+        230566840156429
+      ],
+      [
+        "EUROPE",
+        179540025002050
+      ],
+      [
+        "MIDDLE EAST",
+        178054893828985
+      ]
+    ]
+  }
+}

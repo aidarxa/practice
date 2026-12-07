@@ -89,7 +89,7 @@ static bool readConfigFile(const std::string& path, CrystalConfig& cfg) {
         else if (key == "jit_artifact_dir") cfg.jit_artifact_dir = value;
         else if (key == "jit_jobs") {
             cfg.jit_jobs = parseSize(value,key);
-            if (!cfg.jit_jobs || cfg.jit_jobs > 4) throw std::runtime_error("jit_jobs must be between 1 and 4");
+            checkedJitJobs(cfg.jit_jobs);
         }
         else if (key == "jit_keep_artifacts") cfg.jit_keep_artifacts = parseBool(value,key);
         else if (key == "jit_traces") cfg.jit_traces = parseBool(value,key);

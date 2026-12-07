@@ -267,29 +267,35 @@ references сохранены только как история, не native-в
 | Выбрать GPU по подстроке имени | `device_name` | `CRYSTAL_DEVICE_NAME` |
 | Выбрать другой конфиг | — | `CRYSTAL_CONFIG` |
 | Выбрать нестандартный PCH manifest | `pcuda_manifest` | `CRYSTAL_PCUDA_MANIFEST` |
-| Включить исследовательский overlap | `jit_overlap_experiment` | `CRYSTAL_JIT_OVERLAP_EXPERIMENT` |
+| Выбрать перекрытие сборки и исполнения | `jit_overlap_experiment` | `CRYSTAL_JIT_OVERLAP_EXPERIMENT` |
 
 Пустое имя GPU выбирает первое GPU; неоднозначное или отсутствующее совпадение —
 ошибка, не CPU fallback. Остальные полезные config-ключи:
 
 | Ключ | Default / смысл |
 | --- | --- |
-| `jit_jobs` | 4, допустимо 1–4 compile/link-цепочки |
+| `jit_jobs` | `min(4, число логических CPU)`; вручную 1…число логических CPU; неизвестное число →1 |
 | `jit_keep_artifacts` | off; сохранять commands, sources, `.so` и native timings |
 | `jit_artifact_dir` | Пусто — системный temporary directory |
 | `jit_traces` | off; диагностические Clang/LLD traces |
 | `dump_generated_code` | off; on заменяет исполнение генерацией кода |
 | `extended_timing` | off; аналог `\timing on` |
 | `output_limit` | 1000; `all`/`off` отключают обрезку вывода |
-| `reuse_scratch_buffers` | true; workspace текущего совместимого плана |
+| `reuse_scratch_buffers` | Встроенный default/example — true; местный `crystal.conf` — false; workspace текущего совместимого плана |
 | `memory_guard_enabled` | on; не выключать для обхода OOM |
 | `memory_guard_reserve_fraction` / `memory_guard_reserve_bytes` | 0.10 / 512MiB |
-| `jit_overlap_experiment` | off; обычный путь — `pcuda-modules-v1` |
+| `jit_overlap_experiment` | on; модель `pcuda-modules-overlap-exp-v1`; off возвращает build barrier и `pcuda-modules-v1` |
 
 Boolean: `on/off`, `true/false`, `yes/no`, `1/0`. Неизвестный ключ — ошибка.
 Compiler flags задаются в CMake, не в runtime config. PCH и manifest обычной
 build-сборки выбираются автоматически; сохраняемые SQL-модули не становятся
 постоянным кешем для следующих процессов.
+
+Слоты сборки заняты отдельными compile→link задачами: готовая задача сразу
+освобождает слот для следующей. Это не параллелизм внутреннего JIT AdaptiveCpp.
+После смены SQL-плана или ошибки старые рабочие буферы освобождаются, базовые
+колонки и кеш модулей сохраняются. Успешный совместимый повтор может сохранять
+ёмкость; прежний M1-путь всё ещё освобождает умершие Text scratch.
 
 <a id="requirements"></a>
 
@@ -475,7 +481,7 @@ validator. Clang/LLD traces — не ускоряющие флаги и не pla
 ### CSV/логи, без независимого payload oracle
 
 ```bash
-python3 olap_bench/tools/run_olap_bench.py --db-cli build/pcuda-release/db_cli \
+CRYSTAL_JIT_OVERLAP_EXPERIMENT=off python3 olap_bench/tools/run_olap_bench.py --db-cli build/pcuda-release/db_cli \
   --manifest olap_bench/manifest.json --class 07_ssb_standard \
   --mode single-session --warmups 0 --runs 2 --limit all --no-dump-code \
   --timing-model pcuda-modules-v1 --out build/ssb-csv
@@ -486,18 +492,26 @@ python3 olap_bench/tools/run_olap_bench.py --db-cli build/pcuda-release/db_cli \
 сохраняет процесс и кеши; `isolated` создаёт новые процессы и не измеряет warm
 того же процесса. Смешанное mean/first агрегирование не является cold-median серией.
 
-### Overlap — только явный эксперимент
+### Перекрытие сборки и исполнения
 
-Default — off. Исследовательский путь можно выбрать отдельно:
+С 2026-12-07 default — on, после отдельной проверки на RX 5700 XT/native SF10.
+Имя настройки сохранено; прежний путь доступен явно:
 
 ```bash
-CRYSTAL_JIT_OVERLAP_EXPERIMENT=on ./build/pcuda-release/db_cli < test/queries/sql/q42.sql
+CRYSTAL_JIT_OVERLAP_EXPERIMENT=off ./build/pcuda-release/db_cli < test/queries/sql/q42.sql
 ```
 
-Модель — `pcuda-modules-overlap-exp-v1`; build/load/execution перекрываются,
-component sums/residuals — null. Для native validator укажите соответствующий
-`--timing-model`: он сам задаёт env override. Общему CSV runner нужны **оба**.
-Это не replay, parallel S2 или jobs>4. [Результаты и границы 8-ANALYSIS](../test/pcuda_stage8_analysis/REPORT.md).
+При on модель — `pcuda-modules-overlap-exp-v1`: build/load/execution
+перекрываются, component sums/residuals — null. Первый Generated execute
+включает ожидание модулей; сравнивайте cold по прямому summary, не по уменьшению
+отдельного поля. Для native validator укажите соответствующий `--timing-model`:
+он сам задаёт env override. Общему CSV runner нужны **оба** — модель и env.
+Пример выше с off использует `pcuda-modules-v1`.
+
+Это не replay, parallel S2 или объединение GPU-ядер. Очередь допускает
+`jit_jobs` до числа логических CPU, но выигрыш 12 слотов не заявлен.
+[Новые результаты и ограничения](../test/pcuda_jit_scheduling/REPORT.md);
+[прежний default-off опыт](../test/pcuda_stage8_analysis/REPORT.md) сохранён.
 
 ### Performance-приёмка
 
@@ -508,7 +522,9 @@ Numeric-SF10 measure scripts/results этапа 8 — история, не basel
 Для сопоставимых серий нужны непрерывный summary, native process timing,
 раздельные cold/warm и состояния всех кешей; минимум семь независимых cold-процессов
 с восемью warm в каждом, plain/traced серии с ротацией и offline oracle после
-всей серии. Не запускайте рядом сборки, GPU-клиенты или online-анализ. См.
+всей серии. Для текущей работы по очереди пользователь отдельно ограничил
+контроль тремя plain +тремя traced процессами на условие; это не меняет
+исторические критерии прототипа. Не запускайте рядом сборки, GPU-клиенты или online-анализ. См.
 [отчёт этапа 8](../test/pcuda_stage8/REPORT.md) и обязательную методику в
 [`AGENTS.md`](../AGENTS.md). Числа прототипов не переносятся на полный SQL.
 

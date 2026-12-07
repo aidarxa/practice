@@ -2975,7 +2975,7 @@ static void emitAggregateSmallFusedColumnarMaterialization(const AggregateNode* 
     ctx.physical.columns(steps, types, max_output_rows);
     ctx.physical.scratch(steps, "d_aggregate_output_count", DB_TYPE_UINT64, 1, true);
     std::stringstream out;
-    out << "                std::uint64_t aggregate_indices[" << index_array_size << "];\n";
+    out << emitAggregateIndexArray(*node, index_array_size);
     out << "                std::uint64_t aggregate_count = 0ULL;\n";
     out << "                for (std::uint64_t g = 0ULL; g < aggregate_group_count; ++g) {\n";
     out << "                    const std::uint64_t base = g * aggregate_storage_tuple_size;\n";
@@ -3160,9 +3160,7 @@ static void emitAggregateGroupedLocalReduceVector(const AggregateNode* node,
         code << "                    unsigned long long agg_seen_" << a << " = crystal::blockReduce<unsigned long long>(local_seen_" << a << "[aggregate_group], db_collective_u64, threadIdx.x, blockDim.x, crystal::Sum<unsigned long long>{});\n";
         code << "                    if (tid == 0 && agg_seen_" << a << " != 0ULL) {\n";
         code << state.atomic("d_result[(unsigned long long)aggregate_group * " + std::to_string(storage_ts) + " + " + std::to_string(out_slot) + "]", "agg_val_" + std::to_string(a));
-        if (!fast_sparse_output) {
-            code << "                        db::atomic_set_valid_bit(d_result_validity, (unsigned long long)aggregate_group * " << storage_ts << " + " << out_slot << ");\n";
-        }
+        code << emitGroupedLocalValidity(*node, storage_ts, out_slot, fast_sparse_output);
         code << "                    }\n";
     }
     code << "                }\n";

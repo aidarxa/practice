@@ -72,4 +72,24 @@ std::string emitScalarAggregate(const AggregateNode& node, const ParameterSchema
     scalarOutputs(out, node, states);
     return out.str();
 }
+std::string emitGroupedLocalValidity(const AggregateNode& node, int storage_width,
+                                     size_t aggregate_slot, bool skip_hot_validity) {
+    std::ostringstream out;
+    if (skip_hot_validity && node.having_predicate) {
+        // Reuse the producer's existing non-null input count. HAVING reads bits
+        // even when a later dense output can otherwise infer nonnullability.
+        for (size_t group = 0; group < node.group_by_exprs.size(); ++group)
+            out << "                        db::atomic_set_valid_bit(d_result_validity, (unsigned long long)aggregate_group * "
+                << storage_width << " + " << group << ");\n";
+    }
+    if (!skip_hot_validity || node.having_predicate)
+        out << "                        db::atomic_set_valid_bit(d_result_validity, (unsigned long long)aggregate_group * "
+            << storage_width << " + " << aggregate_slot << ");\n";
+    return out.str();
+}
+std::string emitAggregateIndexArray(const AggregateNode& node, uint64_t elements) {
+    // Keep the 64-bit range rather than narrowing to work around the compiler.
+    return std::string("                ") + (node.having_predicate ? "volatile " : "") +
+        "std::uint64_t aggregate_indices[" + std::to_string(elements) + "];\n";
+}
 } // namespace db

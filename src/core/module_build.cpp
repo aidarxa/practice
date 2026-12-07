@@ -11,11 +11,6 @@ namespace {
 uint64_t steadyNs() {
     return static_cast<uint64_t>(std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch()).count());
 }
-/** @brief Validate the agreed resource bound before starting any asynchronous work. */
-size_t waveSize(size_t jobs) {
-    if (!jobs || jobs>4) throw std::runtime_error("overlap jobs must be between 1 and 4");
-    return jobs;
-}
 /** @brief Merge counters transactionally, including the less common error-path events. */
 void mergeCounters(ModuleCounters& target,const ModuleCounters& source) {
     const auto fields={&ModuleCounters::plan_codegen,&ModuleCounters::module_codegen,&ModuleCounters::compiler,
@@ -33,6 +28,23 @@ void mergeTiming(ModuleBuildTiming& target,const ModuleBuildTiming& source) {
     target.waves.insert(target.waves.end(),source.waves.begin(),source.waves.end());
 }
 }
+void mergeModuleBuild(ModuleCounters& target,ModuleBuildTiming& timing,
+                      const ModuleCounters& source,const ModuleBuildTiming& observations) {
+    mergeCounters(target,source);
+    mergeTiming(timing,observations);
+}
+void ICompiler::compileReady(const std::vector<KernelModuleSource>& sources,ModuleCounters& counters,
+                             ModuleBuildTiming& timing,size_t slots,const ModuleReadyCallback& ready) {
+    checkedJitJobs(slots);
+    if (!ready) throw std::invalid_argument("missing module readiness callback");
+    for (size_t i=0;i<sources.size();++i) {
+        const auto begin=steadyNs();
+        const auto binaries=compile({sources[i]},counters,timing);
+        timing.waves.push_back({i,1,begin,steadyNs()});
+        if (binaries.size()!=1) throw std::runtime_error("Compiler returned an invalid PCUDA module count");
+        ready(i,binaries.front());
+    }
+}
 struct ModuleBuildSequence::Impl {
     ICompiler& compiler;
     const std::vector<KernelModuleSource> sources;
@@ -45,31 +57,30 @@ struct ModuleBuildSequence::Impl {
     std::vector<std::shared_future<CompiledModule>> ready;
     std::thread worker;
     std::exception_ptr failure;
-    size_t published=0;
+    std::vector<uint8_t> resolved;
     bool merged=false;
 
     Impl(ICompiler& tool,std::vector<KernelModuleSource> input,size_t count,ModuleCounters& output,ModuleBuildTiming& times)
-        : compiler(tool),sources(std::move(input)),jobs(waveSize(count)),counters(output),timing(times),promises(sources.size()) {
+        : compiler(tool),sources(std::move(input)),jobs(checkedJitJobs(count)),counters(output),timing(times),
+          promises(sources.size()),resolved(sources.size(),0) {
         for (auto& promise:promises) ready.push_back(promise.get_future().share());
-    }
-    /** @brief Publish a whole successful wave; compiler count mismatches cannot create dangling futures. */
-    void wave(size_t offset) {
-        const auto count=std::min(jobs,sources.size()-offset);
-        const auto end=checkedSizeAdd(offset,count);
-        const std::vector<KernelModuleSource> batch(sources.begin()+offset,sources.begin()+end);
-        const auto begin=steadyNs();
-        const auto binaries=compiler.compile(batch,events,observations);
-        observations.waves.push_back({offset,count,begin,steadyNs()});
-        if (binaries.size()!=count) throw std::runtime_error("Compiler returned an invalid PCUDA wave count");
-        for (const auto& binary:binaries) {promises[published].set_value(binary);++published;}
     }
     /** @brief Resolve every future on both success and failure; no caller action is needed for progress. */
     void run() noexcept {
         const auto start=std::chrono::steady_clock::now();
-        try {while (published<sources.size()) wave(published);}
+        try {
+            compiler.compileReady(sources,events,observations,jobs,[&](size_t index,const CompiledModule& binary) {
+                if (resolved.at(index)) throw std::runtime_error("duplicate PCUDA module readiness");
+                promises.at(index).set_value(binary);
+                resolved[index]=1;
+            });
+            if (std::find(resolved.begin(),resolved.end(),0)!=resolved.end())
+                throw std::runtime_error("missing PCUDA module readiness");
+        }
         catch (...) {
             failure=std::current_exception();
-            for (;published<promises.size();++published) promises[published].set_exception(failure);
+            for (size_t i=0;i<promises.size();++i)
+                if (!resolved[i]) promises[i].set_exception(failure);
         }
         observations.build_elapsed_ms=std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-start).count();
     }
@@ -77,8 +88,7 @@ struct ModuleBuildSequence::Impl {
     void join() {
         if (worker.joinable()) worker.join();
         if (merged) return;
-        mergeCounters(counters,events);
-        mergeTiming(timing,observations);
+        mergeModuleBuild(counters,timing,events,observations);
         merged=true;
     }
     ~Impl() noexcept {try {join();} catch (...) {std::terminate();}}

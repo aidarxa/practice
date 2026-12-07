@@ -187,7 +187,7 @@ warm `compile_ms`, не требует нулевого warm lowering. По ум
 | `prepare_ms` | Parse/resolve/extract parameters, ключ структуры/каталога/схемы и plan lookup; отдельным интервалом добавляется подготовка начальных runtime result/validity-буферов |
 | `codegen_ms` | Только на отсутствующей схеме плана: оптимизация параметризованного дерева, вывод результата, physical lowering и специализированные тела; ноль при готовом плане |
 | `compile_ms` | Совместимое имя для **прямого elapsed параллельного build**, не сумма команд и не чистая компиляция |
-| `build_elapsed_ms` | Тот же непрерывный интервал от запуска Bash build script до завершения всех compile/link chains; включает spawn/wait, максимум 4 цепочки |
+| `build_elapsed_ms` | Прямой интервал до завершения всех compile/link-цепочек, включая spawn/wait. С 2026-12-07 — очередь до `jit_jobs` задач; default `min(4, logical CPU count)`, ручной предел — число логических CPU |
 | `compile_{wall,user,system}_sum_ms` | Суммы native Bash time отдельных `acpp -c`, включая работу драйвера |
 | `link_{wall,user,system}_sum_ms` | Суммы native Bash time отдельных `acpp -shared` |
 | `library_load_ms` | Первая загрузка отсутствующих `.so`, регистрация, проверка identity/ABI/schema и разрешение трёх C entry points; ноль при reuse |
@@ -214,7 +214,7 @@ device JIT AdaptiveCpp, в том числе первого использова
 
 PCH подготавливается только CMake build/install; startup проверяет его manifest.
 Проверка fingerprint не является SQL-компиляцией. Для новых серий сохраняются
-private artifact directory, `build.sh`, `.compile/.link.command`, native
+private artifact directory, build scripts, `.compile/.link.command`, native
 `.time/.status/.stdout/.stderr`; в traced-режиме — `.clang.json` / `.lld.json`.
 Generated dump показывает **отдельные** translation units и только typed
 candidates; реально выбранный ранее готовый fallback виден в runtime artifacts.
@@ -228,7 +228,8 @@ wall включает загрузку данных, все повторы и te
 
 #### 8-ANALYSIS: opt-in overlap experiment — 2026-11-12
 
-Штатный default-off путь и **`pcuda-modules-v1` не изменены**. Только явный
+**Историческое состояние 2026-11-12**; новое решение о default описано ниже.
+Штатный default-off путь и **`pcuda-modules-v1` тогда не изменены**. Только явный
 `jit_overlap_experiment=on` (либо `CRYSTAL_JIT_OVERLAP_EXPERIMENT=on`) выбирает
 исследовательский **`pcuda-modules-overlap-exp-v1`**. Это не новая цель приёмки
 и не parallel S2: один worker последовательно собирает волны до четырёх модулей,
@@ -261,6 +262,50 @@ wall включает загрузку данных, все повторы и te
 timing-метку. Общий benchmark runner требует точного совпадения явно выбранной
 модели с CLI. Исторические данные, суммы и gates не пересчитываются. Warm служит
 только контролем регрессии, SQL SLA и default-on adoption не заявлены.
+
+#### Очередь сборки и default overlap — 2026-12-07
+
+По отдельному разрешению пользователя сборка группами заменена ограниченной
+очередью, а после проверки перекрытие включено по умолчанию:
+[`test/pcuda_jit_scheduling/REPORT.md`](test/pcuda_jit_scheduling/REPORT.md).
+Сейчас → после: все четыре задачи удерживают следующую группу → освободившийся
+слот берёт следующую compile→link-цепочку; готовность каждой `.so` сообщается
+отдельно. Cache/load/GPU по-прежнему принадлежат основному потоку, все кандидаты
+проверяются до atomic commit. ABI v2 и внутренний JIT AdaptiveCpp не менялись.
+
+- `jit_jobs` ограничивает внешние native Bash compile→link задачи, **не** S2
+  или число GPU-ядер. Default — `min(4, std::thread::hardware_concurrency())`;
+  неизвестное число CPU даёт один слот. Явно допустимы `1..logical CPU count`.
+  На этом стенде отдельно проверены 12 одновременных native jobs, не их speedup.
+- `jit_overlap_experiment=on` теперь default, имя настройки сохранено.
+  Модель остаётся **`pcuda-modules-overlap-exp-v1`**, а не переименованная
+  `pcuda-modules-v1`. Для прежней аддитивной модели задайте
+  `CRYSTAL_JIT_OVERLAP_EXPERIMENT=off` и `--timing-model pcuda-modules-v1`.
+- При overlap первый `generated_execute_ms` включает ожидание готовности
+  модулей. Он **не имеет прежней начальной границы** и не сравнивается напрямую
+  с первым execute после build barrier. Сравнимый cold-показатель —
+  непрерывный `summary`. Warm без S1 сохраняет прежнюю границу.
+- `compile_ms`/`build_elapsed_ms` — прямой span подготовки, не сумма команд
+  и не только время блокировки основного потока. При overlap он охватывает
+  worker, включая выпуск per-module scripts; без overlap внутренний compiler
+  измеряет очередь после подготовки scripts. Эти наблюдения не делают
+  component sums аддитивными: при overlap обе суммы и residuals остаются `null`.
+- Совместимое имя `Module wave` теперь означает **одну native задачу**:
+  `first` — индекс исходника, `count=1`, `begin_ns/end_ns` — её абсолютные
+  `steady_clock` границы, включая spawn/wait и сбор native timers. В обычной
+  успешной PCUDA-подготовке есть запись на каждый модуль. Исторические batch
+  строки не пересчитываются; отсутствие старой записи не означает ноль работы.
+- При смене plan identity и после ошибки освобождаются query/service owners,
+  но не base columns и process-only module cache. Успешный совместимый повтор
+  может сохранять ёмкость; M1 по-прежнему освобождает умершие Text scratch,
+  без расширения на циклы. Очистка после fetch error входит в путь ошибки,
+  а не в время успешного ответа. Memory guard не ослаблен.
+
+Настройки reuse не менялись: встроенный default и `crystal.conf.example` — true,
+местный `crystal.conf` — false. Отдельный устойчивый выигрыш reuse не установлен;
+его нельзя вывести из выигрыша всей связки. Серия ограничена тремя plain
+и тремя traced процессами на условие по просьбе пользователя: 252 процесса,
+2268 правильных ответов, 2016 повторов без S1. Это не SQL SLA и не закрытие этапа 8.
 
 #### Расширение 7-TEXT — 2026-11-10–11
 
@@ -342,6 +387,96 @@ references, Q1.1 CPU oracle, counters, traces и raw distributions. Новый �
 использование, device JIT, подготовка scratch и ожидания могут попасть именно
 в fetch. Поэтому у первого grouped-запроса процесса и того же запроса после
 других grouped-запросов одинаковый cold SQL JIT не гарантирует одинаковый fetch.
+
+### OLAP-COLD на RX 5700 XT / native SF10 — 2026-12-03
+
+Модель **не меняется**: `pcuda-modules-v1`. Отдельный
+[`cold_baseline.py`](olap_bench/tools/cold_baseline.py) фиксирует её в `series.json`
+и отвергает иной reported marker. Полная методика и результаты —
+[`test/olap_cold_baseline/REPORT.md`](test/olap_cold_baseline/REPORT.md).
+Исторический runner и его смешанная агрегация не переписаны.
+
+- Isolated — новый процесс/пустой `ACPP_APPDB_DIR` на **одно выражение**, затем
+  first +8 repeats внутри него. Single-session — все 81 выражение manifest,
+  включая три отдельных 3VL statements и `future`, с теми же повторами.
+  Первый вызов позднего SQL общей сессии не называется cold нового процесса.
+- 7 парных временных блоков × reuse off/on × plain/traced, по обоим сценариям.
+  Repeat оценивается по медианам **внутри процессов**, не по 56 независимым samples.
+  `summary` — прямой `total_query_ms`; native process wall серии из девяти SQL
+  не подменяет spawn→first-result observer.
+- Окно CLI — 1 000 последних строк: full execution/count, но не полный CPU fetch
+  многомиллионного результата. Отказ не получает `summary=0`; выдавший результат
+  запрос отдельно имеет oracle verdict, который не выводится из timing/counters.
+- Collection заканчивается до CPU-oracle/trace/statistical analysis.
+  Первоначальные raw outcomes сохраняются; уточнение memory refusals и
+  дополнительные semantic failures записаны отдельным audit-слоем.
+  Успешный процесс/нулевые S1 events не доказывают SQL-корректность или отсутствие S2.
+
+Этот baseline не меняет исторические времена, ABI, SQL SLA или границы этапа 8.
+
+### OLAP-REPAIR: отдельный R1 — 2026-12-05–06
+
+Самостоятельные программы в
+[`test/olap_repair_analysis/rowrefs/`](test/olap_repair_analysis/rowrefs/)
+и выбранная связка в
+[`test/olap_repair_analysis/combined/`](test/olap_repair_analysis/combined/)
+используют **`repair-rowrefs-v1`**. Основной движок и `pcuda-modules-v1`
+не меняются. Согласование и результаты — разделы 3.3/4.10/6.7
+[`REPORT.md`](test/olap_repair_analysis/REPORT.md).
+
+```text
+Прежде: номера строк → весь GPU-ответ → CPU
+R1:     номера строк → порция значений → CPU → следующая порция
+```
+
+- `reference_execute_ms` — прежняя граница Generated execute, но до готовности
+  номеров строк. Это **не тот же объём работы**, что прежняя полная сборка значений.
+- `fetch_including_gpu_ms` включает сборку порций, GPU-упаковку Text, ожидания,
+  копирование и добавление значений в прежний владеющий `QueryResult`.
+- `page_materialize_ms` и `copy_and_append_ms` — вложенные наблюдения внутри
+  fetch, не новые независимые слагаемые. Первый включает выделения и ожидание,
+  а не только kernel time.
+- **`summary_ms`** — прямой непрерывный интервал `DatabaseInstance::executeQuery`
+  до готовности запрошенного CPU-ответа. Окно 1000 строк и весь ответ имеют
+  разные границы готовности и не объединяются в одну выборку.
+- Необходимые модули, включая порцию, готовятся заранее. Внутренний device JIT
+  порции может впервые сработать при fetch; нулевые S1-счётчики его не исключают.
+- Запись файлов полной выгрузки идёт после CPU-ready и вне summary; native wall
+  всего процесса с этой записью не называется startup до первого ответа.
+
+Перенос работы в fetch сам по себе **не является ускорением** Generated execute.
+Штатный baseline runner продолжает отвергать иной marker; его исторические raw
+и правила не ослаблены. Новые поля сохраняет отдельный `rowrefs/driver.cpp`;
+проверки corpus явно различают две модели. Первые R1-прогоны были проверкой
+правильности, не сравнительной серией скорости.
+
+**2026-12-06, отдельная связка:** `combined/benchmark.cpp` вызывает тот же
+`executeQuery`, а `timing_record.cpp` только записывает его прямые величины:
+`execute_ms` соответствует `generated_execute_ms`, `fetch_ms` —
+`host_fetch_ms`, `summary_ms` — `total_query_ms`. Границы и marker выбираются
+по фактически выполненному пути; перенос работы не переименован в ускорение.
+Значения startup и нативного observer — перекрывающиеся наблюдения, не слагаемые
+summary. Полная выгрузка и oracle остаются отдельными проверками.
+
+По просьбе пользователя эта контрольная серия ограничена тремя процессами
+без traces и тремя с ними на условие, каждый с первым исполнением и восемью
+повторами. Завершены 227 процессов; один прерванный не заменён четвёртым.
+У этого traced/full условия n=2, у остальных n=3. Это не изменение исторических
+целей/минимальной серии прототипа PERF-COLD и не SQL SLA.
+Результаты и наблюдаемые ухудшения warm — разделы 3.4/4.11
+[`REPORT.md`](test/olap_repair_analysis/REPORT.md).
+
+**Позднее 2026-12-06, R1 отложен:** отдельный `hm_only/hm_bench` использует
+прежний `DatabaseInstance` и fetch, без R1 runtime/registry/page-кода.
+Marker только `pcuda-modules-v1`; execute снова включает прежнюю сборку всего
+GPU-выхода. Общие timing-поля сохраняются, поля порций R1 не экспортируются.
+108 процессов/972 исполнения, максимум 3 plain +3 traced на форму,
+18 работающих SQL и окно CPU до 1000 строк, не SQL LIMIT.
+Печать в терминал не входит в прямой summary. Отказы двух CUSTOMER/AMERICA
+форм проверены отдельно и не считаются временем до правильного ответа.
+Сопоставление с предыдущей связкой — разные серии, не парное измерение цены R1.
+Новый протокол не меняет исторические raw/цели или timing основного движка;
+результаты — разделы 3.5/4.12 того же отчёта.
 
 ## Cold и warm JIT
 
@@ -440,6 +575,27 @@ Benchmark runner сохраняет несколько старых или UI-о
 
 `gpu_execution_ms` оставлено только как alias. Оно равно
 `generated_execute_ms` и не должно трактоваться как время одного GPU-ядра.
+
+### Перенос H1 + M1/RID32 без R1 — 2026-12-06
+
+Перенос сохраняет `pcuda-modules-v1`, прежние `DatabaseInstance`, владеющий
+`QueryResult` и fetch. Generated execute по-прежнему включает полную GPU-сборку
+выходных значений; окно 1000 строк ограничивает только получаемый CPU-ответ.
+Прямой summary заканчивается готовностью именно запрошенного CPU-ответа,
+до форматирования и печати. Переноса работы из execute в fetch здесь нет.
+
+M1 меняет срок жизни scratch только прямых Text-планов без aliases/Branch/Loop.
+На этом пути умершие массивы освобождаются перед следующим запросом плана
+на выделение scratch (`EnsureBuffer`), не перед каждой внутренней аллокацией,
+а остаток scratch — после исполнения. Поэтому reuse on не обещает сохранения
+всех прежних scratch-аллокаций между повторами; кеши планов/модулей и результат
+сохраняют прежние контракты. Циклы и ветви остаются на прежнем пути владения.
+
+Контроль интеграции использует настоящий `db_cli`, без опытных H/M/R-переключателей.
+Внутренние интервалы печатает прежний C++-измеритель; штатная точность вывода —
+0,001 мс. `integration/analyze_cli.py` разбирает завершённую серию, а не измеряет
+время Python. Native Bash time и отдельный C++ observer до первого CPU-результата
+сохранены. Не более трёх plain и трёх traced процессов на условие.
 
 ## Файлы benchmark runner
 

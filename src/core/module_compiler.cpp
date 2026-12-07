@@ -1,4 +1,6 @@
 #include "core/module_cache.h"
+#include "core/module_build.h"
+#include "core/module_jobs.h"
 #include "core/content_hash.h"
 #include <algorithm>
 #include <cerrno>
@@ -172,7 +174,7 @@ struct AdaptiveCppCompiler::Impl {
     size_t batch = 0;
     explicit Impl(const CrystalConfig& input) : toolchain(readToolchain(input.pcuda_manifest)), config(input),
         artifacts(std::make_shared<ModuleArtifacts>(input.jit_artifact_dir,input.jit_keep_artifacts)) {
-        if (!config.jit_jobs || config.jit_jobs > 4) throw std::runtime_error("jit_jobs must be between 1 and 4");
+        checkedJitJobs(config.jit_jobs);
     }
     void chain(const KernelModuleSource& module, const std::filesystem::path& base, std::ostream& script) const {
         writeText(base.string()+".cpp",module.source);
@@ -186,24 +188,32 @@ struct AdaptiveCppCompiler::Impl {
             compile.push_back("-ftime-trace="+base.string()+".clang.json");
             link.push_back("-Wl,--time-trace="+base.string()+".lld.json");
         }
-        script << "(\nset -e\n";
         timedCommand(script,compile,base.string()+".compile");
         timedCommand(script,link,base.string()+".link");
-        script << ") &\npids+=(\"$!\")\n";
     }
-    std::vector<CompiledModule> script(const std::filesystem::path& directory,const std::vector<KernelModuleSource>& modules) const {
-        std::ostringstream output;
-        output << "set -u\nexport LC_ALL=C\nTIMEFORMAT='%6R %6U %6S'\npids=()\nfailed=0\n";
-        for (const auto& environment:toolchain.environment) output << environment;
-        std::vector<CompiledModule> result;
+    struct Job {
+        std::filesystem::path base,script;
+        CompiledModule binary;
+        ModuleCounters counters;
+        ModuleBuildTiming timing;
+    };
+    std::vector<Job> scripts(const std::filesystem::path& directory,const std::vector<KernelModuleSource>& modules) const {
+        std::vector<Job> result;
+        std::unordered_set<std::string> identities;
         for (size_t i=0;i<modules.size();++i) {
+            const auto& identity=modules[i].identity;
+            if (identity.empty() || identity=="." || identity==".." ||
+                std::filesystem::path(identity).filename()!=identity || !identities.insert(identity).second)
+                throw std::runtime_error("invalid/duplicate PCUDA build artifact identity");
             const auto base=directory/modules[i].identity;
+            std::ostringstream output;
+            output << "set -eu\nexport LC_ALL=C\nTIMEFORMAT='%6R %6U %6S'\n";
+            for (const auto& environment:toolchain.environment) output << environment;
             chain(modules[i],base,output);
-            result.push_back({base.string()+".so",artifacts});
-            if ((i+1)%config.jit_jobs==0 || i+1==modules.size())
-                output << "for pid in \"${pids[@]}\"; do wait \"$pid\" || failed=1; done\npids=()\nif ((failed)); then exit 1; fi\n";
+            const auto script=base.string()+".sh";
+            writeText(script,output.str());
+            result.push_back({base,script,{base.string()+".so",artifacts},{},{}});
         }
-        writeText(directory/"build.sh",output.str());
         return result;
     }
     void collect(const std::filesystem::path& base,ModuleCounters& counters,ModuleBuildTiming& timing) const {
@@ -223,20 +233,46 @@ AdaptiveCppCompiler::~AdaptiveCppCompiler() = default;
 const std::string& AdaptiveCppCompiler::fingerprint() const { return impl_->toolchain.fingerprint; }
 const std::filesystem::path& AdaptiveCppCompiler::artifactPath() const { return impl_->artifacts->path(); }
 std::vector<CompiledModule> AdaptiveCppCompiler::compile(const std::vector<KernelModuleSource>& modules,
-                                                       ModuleCounters& counters, ModuleBuildTiming& timing) {
-    if (modules.empty()) return {};
+                                                        ModuleCounters& counters, ModuleBuildTiming& timing) {
+    std::vector<CompiledModule> result(modules.size());
+    compileReady(modules,counters,timing,impl_->config.jit_jobs,[&](size_t index,const CompiledModule& binary) {
+        result.at(index)=binary;
+    });
+    return result;
+}
+void AdaptiveCppCompiler::compileReady(const std::vector<KernelModuleSource>& modules,
+                                      ModuleCounters& counters,ModuleBuildTiming& timing,
+                                      size_t slots,const ModuleReadyCallback& ready) {
+    checkedJitJobs(slots);
+    if (!ready) throw std::invalid_argument("missing module readiness callback");
+    if (modules.empty()) return;
     const auto directory = impl_->artifacts->path()/std::to_string(impl_->batch);
     impl_->batch=checkedSizeAdd(impl_->batch,1);
     std::filesystem::create_directory(directory);
-    const auto result=impl_->script(directory,modules);
-    const auto path = directory/"build.sh";
+    auto jobs=impl_->scripts(directory,modules);
     const auto start = Clock::now();
     std::exception_ptr failure;
-    try { runScript(path); }
-    catch (...) { impl_->artifacts->preserve(); failure=std::current_exception(); }
+    try {
+        runModuleJobs(jobs.size(),std::min(slots,impl_->config.jit_jobs),[&](size_t index) {
+            auto& job=jobs.at(index);
+            const auto begin=Clock::now();
+            std::exception_ptr error;
+            try {runScript(job.script);}
+            catch (...) {error=std::current_exception();}
+            try {impl_->collect(job.base,job.counters,job.timing);}
+            catch (...) {if (!error) error=std::current_exception();}
+            job.timing.waves.push_back({index,1,
+                static_cast<uint64_t>(std::chrono::duration_cast<std::chrono::nanoseconds>(begin.time_since_epoch()).count()),
+                static_cast<uint64_t>(std::chrono::duration_cast<std::chrono::nanoseconds>(Clock::now().time_since_epoch()).count())});
+            if (error) std::rethrow_exception(error);
+            ready(index,job.binary);
+        });
+    } catch (...) {
+        impl_->artifacts->preserve();
+        failure=std::current_exception();
+    }
     timing.build_elapsed_ms += milliseconds(start);
-    for (const auto& module:modules) impl_->collect(directory/module.identity,counters,timing);
+    for (const auto& job:jobs) mergeModuleBuild(counters,timing,job.counters,job.timing);
     if (failure) std::rethrow_exception(failure);
-    return result;
 }
 } // namespace db

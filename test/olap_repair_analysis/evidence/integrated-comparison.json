@@ -1,0 +1,3049 @@
+{
+  "comparisons": [
+    {
+      "query": "q11",
+      "phases": {
+        "first": {
+          "summary_ms": {
+            "before": {
+              "median": 542.65174,
+              "minimum": 535.156012,
+              "maximum": 546.00151,
+              "values": [
+                542.65174,
+                535.156012,
+                546.00151
+              ]
+            },
+            "after": {
+              "median": 539.878,
+              "minimum": 537.333,
+              "maximum": 542.437,
+              "values": [
+                542.437,
+                539.878,
+                537.333
+              ]
+            }
+          },
+          "execute_ms": {
+            "before": {
+              "median": 383.416994,
+              "minimum": 377.25515,
+              "maximum": 383.63611,
+              "values": [
+                383.63611,
+                377.25515,
+                383.416994
+              ]
+            },
+            "after": {
+              "median": 381.706,
+              "minimum": 379.03,
+              "maximum": 383.27,
+              "values": [
+                383.27,
+                381.706,
+                379.03
+              ]
+            }
+          },
+          "fetch_ms": {
+            "before": {
+              "median": 0.178308,
+              "minimum": 0.177577,
+              "maximum": 0.189269,
+              "values": [
+                0.189269,
+                0.177577,
+                0.178308
+              ]
+            },
+            "after": {
+              "median": 0.179,
+              "minimum": 0.174,
+              "maximum": 0.197,
+              "values": [
+                0.197,
+                0.179,
+                0.174
+              ]
+            }
+          }
+        },
+        "repeat": {
+          "summary_ms": {
+            "before": {
+              "median": 3.0823475,
+              "minimum": 3.0652350000000004,
+              "maximum": 3.0911625000000003,
+              "values": [
+                3.0911625000000003,
+                3.0652350000000004,
+                3.0823475
+              ]
+            },
+            "after": {
+              "median": 3.067,
+              "minimum": 3.0645,
+              "maximum": 3.0755,
+              "values": [
+                3.0755,
+                3.067,
+                3.0645
+              ]
+            }
+          },
+          "execute_ms": {
+            "before": {
+              "median": 2.8609720000000003,
+              "minimum": 2.8576759999999997,
+              "maximum": 2.8628245,
+              "values": [
+                2.8628245,
+                2.8576759999999997,
+                2.8609720000000003
+              ]
+            },
+            "after": {
+              "median": 2.8525,
+              "minimum": 2.8514999999999997,
+              "maximum": 2.8535,
+              "values": [
+                2.8514999999999997,
+                2.8535,
+                2.8525
+              ]
+            }
+          },
+          "fetch_ms": {
+            "before": {
+              "median": 0.157464,
+              "minimum": 0.1499945,
+              "maximum": 0.16178199999999998,
+              "values": [
+                0.16178199999999998,
+                0.1499945,
+                0.157464
+              ]
+            },
+            "after": {
+              "median": 0.1545,
+              "minimum": 0.151,
+              "maximum": 0.159,
+              "values": [
+                0.159,
+                0.1545,
+                0.151
+              ]
+            }
+          }
+        }
+      },
+      "module_sources_byte_equal": false,
+      "sources_equal_without_module_identity": true,
+      "before_modules": 3,
+      "after_modules": 3
+    },
+    {
+      "query": "q12",
+      "phases": {
+        "first": {
+          "summary_ms": {
+            "before": {
+              "median": 549.657287,
+              "minimum": 543.42447,
+              "maximum": 551.388572,
+              "values": [
+                551.388572,
+                543.42447,
+                549.657287
+              ]
+            },
+            "after": {
+              "median": 546.32,
+              "minimum": 543.136,
+              "maximum": 548.738,
+              "values": [
+                546.32,
+                543.136,
+                548.738
+              ]
+            }
+          },
+          "execute_ms": {
+            "before": {
+              "median": 388.702732,
+              "minimum": 386.230539,
+              "maximum": 392.02017,
+              "values": [
+                392.02017,
+                386.230539,
+                388.702732
+              ]
+            },
+            "after": {
+              "median": 387.483,
+              "minimum": 384.397,
+              "maximum": 388.586,
+              "values": [
+                388.586,
+                384.397,
+                387.483
+              ]
+            }
+          },
+          "fetch_ms": {
+            "before": {
+              "median": 0.175343,
+              "minimum": 0.173499,
+              "maximum": 0.182446,
+              "values": [
+                0.173499,
+                0.175343,
+                0.182446
+              ]
+            },
+            "after": {
+              "median": 0.182,
+              "minimum": 0.175,
+              "maximum": 0.185,
+              "values": [
+                0.182,
+                0.185,
+                0.175
+              ]
+            }
+          }
+        },
+        "repeat": {
+          "summary_ms": {
+            "before": {
+              "median": 3.0277475,
+              "minimum": 3.0165825,
+              "maximum": 3.0322069999999997,
+              "values": [
+                3.0277475,
+                3.0165825,
+                3.0322069999999997
+              ]
+            },
+            "after": {
+              "median": 3.005,
+              "minimum": 3.002,
+              "maximum": 3.0185,
+              "values": [
+                3.002,
+                3.005,
+                3.0185
+              ]
+            }
+          },
+          "execute_ms": {
+            "before": {
+              "median": 2.808674,
+              "minimum": 2.807695,
+              "maximum": 2.8101510000000003,
+              "values": [
+                2.807695,
+                2.8101510000000003,
+                2.808674
+              ]
+            },
+            "after": {
+              "median": 2.8,
+              "minimum": 2.7995,
+              "maximum": 2.8034999999999997,
+              "values": [
+                2.7995,
+                2.8,
+                2.8034999999999997
+              ]
+            }
+          },
+          "fetch_ms": {
+            "before": {
+              "median": 0.152073,
+              "minimum": 0.14501,
+              "maximum": 0.155751,
+              "values": [
+                0.152073,
+                0.14501,
+                0.155751
+              ]
+            },
+            "after": {
+              "median": 0.1455,
+              "minimum": 0.1435,
+              "maximum": 0.1585,
+              "values": [
+                0.1455,
+                0.1435,
+                0.1585
+              ]
+            }
+          }
+        }
+      },
+      "module_sources_byte_equal": false,
+      "sources_equal_without_module_identity": true,
+      "before_modules": 3,
+      "after_modules": 3
+    },
+    {
+      "query": "q13",
+      "phases": {
+        "first": {
+          "summary_ms": {
+            "before": {
+              "median": 550.476031,
+              "minimum": 549.046643,
+              "maximum": 551.387659,
+              "values": [
+                549.046643,
+                551.387659,
+                550.476031
+              ]
+            },
+            "after": {
+              "median": 548.239,
+              "minimum": 545.771,
+              "maximum": 550.894,
+              "values": [
+                550.894,
+                548.239,
+                545.771
+              ]
+            }
+          },
+          "execute_ms": {
+            "before": {
+              "median": 390.325816,
+              "minimum": 388.736347,
+              "maximum": 392.26028,
+              "values": [
+                390.325816,
+                392.26028,
+                388.736347
+              ]
+            },
+            "after": {
+              "median": 388.369,
+              "minimum": 385.942,
+              "maximum": 392.787,
+              "values": [
+                392.787,
+                388.369,
+                385.942
+              ]
+            }
+          },
+          "fetch_ms": {
+            "before": {
+              "median": 0.174491,
+              "minimum": 0.151738,
+              "maximum": 0.175042,
+              "values": [
+                0.175042,
+                0.174491,
+                0.151738
+              ]
+            },
+            "after": {
+              "median": 0.194,
+              "minimum": 0.174,
+              "maximum": 0.195,
+              "values": [
+                0.195,
+                0.194,
+                0.174
+              ]
+            }
+          }
+        },
+        "repeat": {
+          "summary_ms": {
+            "before": {
+              "median": 3.0260355,
+              "minimum": 3.024751,
+              "maximum": 3.026952,
+              "values": [
+                3.024751,
+                3.026952,
+                3.0260355
+              ]
+            },
+            "after": {
+              "median": 3.0525,
+              "minimum": 3.013,
+              "maximum": 3.073,
+              "values": [
+                3.073,
+                3.0525,
+                3.013
+              ]
+            }
+          },
+          "execute_ms": {
+            "before": {
+              "median": 2.8093045,
+              "minimum": 2.805666,
+              "maximum": 2.8114385,
+              "values": [
+                2.805666,
+                2.8093045,
+                2.8114385
+              ]
+            },
+            "after": {
+              "median": 2.8025,
+              "minimum": 2.8,
+              "maximum": 2.806,
+              "values": [
+                2.806,
+                2.8025,
+                2.8
+              ]
+            }
+          },
+          "fetch_ms": {
+            "before": {
+              "median": 0.15266449999999998,
+              "minimum": 0.1514725,
+              "maximum": 0.15565,
+              "values": [
+                0.15266449999999998,
+                0.15565,
+                0.1514725
+              ]
+            },
+            "after": {
+              "median": 0.167,
+              "minimum": 0.1495,
+              "maximum": 0.1735,
+              "values": [
+                0.1735,
+                0.167,
+                0.1495
+              ]
+            }
+          }
+        }
+      },
+      "module_sources_byte_equal": false,
+      "sources_equal_without_module_identity": true,
+      "before_modules": 3,
+      "after_modules": 3
+    },
+    {
+      "query": "q21",
+      "phases": {
+        "first": {
+          "summary_ms": {
+            "before": {
+              "median": 2659.390432,
+              "minimum": 2640.389739,
+              "maximum": 2664.541478,
+              "values": [
+                2640.389739,
+                2664.541478,
+                2659.390432
+              ]
+            },
+            "after": {
+              "median": 2621.655,
+              "minimum": 2618.71,
+              "maximum": 2635.853,
+              "values": [
+                2635.853,
+                2621.655,
+                2618.71
+              ]
+            }
+          },
+          "execute_ms": {
+            "before": {
+              "median": 1788.535463,
+              "minimum": 1770.299691,
+              "maximum": 1790.631147,
+              "values": [
+                1770.299691,
+                1790.631147,
+                1788.535463
+              ]
+            },
+            "after": {
+              "median": 1758.507,
+              "minimum": 1758.025,
+              "maximum": 1770.242,
+              "values": [
+                1770.242,
+                1758.507,
+                1758.025
+              ]
+            }
+          },
+          "fetch_ms": {
+            "before": {
+              "median": 134.583877,
+              "minimum": 133.839741,
+              "maximum": 135.681984,
+              "values": [
+                133.839741,
+                135.681984,
+                134.583877
+              ]
+            },
+            "after": {
+              "median": 133.314,
+              "minimum": 132.431,
+              "maximum": 134.317,
+              "values": [
+                134.317,
+                133.314,
+                132.431
+              ]
+            }
+          }
+        },
+        "repeat": {
+          "summary_ms": {
+            "before": {
+              "median": 49.955355499999996,
+              "minimum": 49.823169,
+              "maximum": 49.9653535,
+              "values": [
+                49.955355499999996,
+                49.823169,
+                49.9653535
+              ]
+            },
+            "after": {
+              "median": 49.672,
+              "minimum": 49.533,
+              "maximum": 49.831,
+              "values": [
+                49.831,
+                49.672,
+                49.533
+              ]
+            }
+          },
+          "execute_ms": {
+            "before": {
+              "median": 49.188505,
+              "minimum": 49.1525065,
+              "maximum": 49.2344035,
+              "values": [
+                49.2344035,
+                49.1525065,
+                49.188505
+              ]
+            },
+            "after": {
+              "median": 48.9335,
+              "minimum": 48.8895,
+              "maximum": 49.0955,
+              "values": [
+                49.0955,
+                48.9335,
+                48.8895
+              ]
+            }
+          },
+          "fetch_ms": {
+            "before": {
+              "median": 0.5933855,
+              "minimum": 0.5354255,
+              "maximum": 0.658985,
+              "values": [
+                0.5933855,
+                0.5354255,
+                0.658985
+              ]
+            },
+            "after": {
+              "median": 0.5954999999999999,
+              "minimum": 0.532,
+              "maximum": 0.619,
+              "values": [
+                0.5954999999999999,
+                0.619,
+                0.532
+              ]
+            }
+          }
+        }
+      },
+      "module_sources_byte_equal": false,
+      "sources_equal_without_module_identity": true,
+      "before_modules": 17,
+      "after_modules": 17
+    },
+    {
+      "query": "q22",
+      "phases": {
+        "first": {
+          "summary_ms": {
+            "before": {
+              "median": 2886.880109,
+              "minimum": 2867.897848,
+              "maximum": 2917.955808,
+              "values": [
+                2917.955808,
+                2867.897848,
+                2886.880109
+              ]
+            },
+            "after": {
+              "median": 2902.548,
+              "minimum": 2887.831,
+              "maximum": 2922.875,
+              "values": [
+                2922.875,
+                2902.548,
+                2887.831
+              ]
+            }
+          },
+          "execute_ms": {
+            "before": {
+              "median": 2021.539638,
+              "minimum": 2002.759667,
+              "maximum": 2041.764937,
+              "values": [
+                2041.764937,
+                2002.759667,
+                2021.539638
+              ]
+            },
+            "after": {
+              "median": 2031.085,
+              "minimum": 2020.389,
+              "maximum": 2050.895,
+              "values": [
+                2050.895,
+                2031.085,
+                2020.389
+              ]
+            }
+          },
+          "fetch_ms": {
+            "before": {
+              "median": 134.744753,
+              "minimum": 133.648358,
+              "maximum": 136.179633,
+              "values": [
+                136.179633,
+                133.648358,
+                134.744753
+              ]
+            },
+            "after": {
+              "median": 135.114,
+              "minimum": 135.083,
+              "maximum": 137.862,
+              "values": [
+                137.862,
+                135.114,
+                135.083
+              ]
+            }
+          }
+        },
+        "repeat": {
+          "summary_ms": {
+            "before": {
+              "median": 34.712192,
+              "minimum": 34.6610785,
+              "maximum": 34.812405999999996,
+              "values": [
+                34.812405999999996,
+                34.6610785,
+                34.712192
+              ]
+            },
+            "after": {
+              "median": 34.5945,
+              "minimum": 34.5255,
+              "maximum": 34.8005,
+              "values": [
+                34.8005,
+                34.5255,
+                34.5945
+              ]
+            }
+          },
+          "execute_ms": {
+            "before": {
+              "median": 34.0003875,
+              "minimum": 33.9688905,
+              "maximum": 34.069351499999996,
+              "values": [
+                34.069351499999996,
+                33.9688905,
+                34.0003875
+              ]
+            },
+            "after": {
+              "median": 33.8965,
+              "minimum": 33.833,
+              "maximum": 34.054500000000004,
+              "values": [
+                34.054500000000004,
+                33.833,
+                33.8965
+              ]
+            }
+          },
+          "fetch_ms": {
+            "before": {
+              "median": 0.5762830000000001,
+              "minimum": 0.571088,
+              "maximum": 0.6026775,
+              "values": [
+                0.6026775,
+                0.571088,
+                0.5762830000000001
+              ]
+            },
+            "after": {
+              "median": 0.574,
+              "minimum": 0.5734999999999999,
+              "maximum": 0.6255,
+              "values": [
+                0.6255,
+                0.5734999999999999,
+                0.574
+              ]
+            }
+          }
+        }
+      },
+      "module_sources_byte_equal": false,
+      "sources_equal_without_module_identity": true,
+      "before_modules": 18,
+      "after_modules": 18
+    },
+    {
+      "query": "q23",
+      "phases": {
+        "first": {
+          "summary_ms": {
+            "before": {
+              "median": 2722.110479,
+              "minimum": 2711.34519,
+              "maximum": 2742.020403,
+              "values": [
+                2722.110479,
+                2742.020403,
+                2711.34519
+              ]
+            },
+            "after": {
+              "median": 2720.757,
+              "minimum": 2712.691,
+              "maximum": 2734.008,
+              "values": [
+                2734.008,
+                2712.691,
+                2720.757
+              ]
+            }
+          },
+          "execute_ms": {
+            "before": {
+              "median": 1845.204049,
+              "minimum": 1840.362724,
+              "maximum": 1855.770154,
+              "values": [
+                1845.204049,
+                1855.770154,
+                1840.362724
+              ]
+            },
+            "after": {
+              "median": 1850.778,
+              "minimum": 1845.668,
+              "maximum": 1864.49,
+              "values": [
+                1864.49,
+                1845.668,
+                1850.778
+              ]
+            }
+          },
+          "fetch_ms": {
+            "before": {
+              "median": 135.768686,
+              "minimum": 135.089448,
+              "maximum": 137.29666,
+              "values": [
+                135.768686,
+                137.29666,
+                135.089448
+              ]
+            },
+            "after": {
+              "median": 136.336,
+              "minimum": 135.689,
+              "maximum": 137.844,
+              "values": [
+                136.336,
+                135.689,
+                137.844
+              ]
+            }
+          }
+        },
+        "repeat": {
+          "summary_ms": {
+            "before": {
+              "median": 25.3751395,
+              "minimum": 25.091541,
+              "maximum": 25.491273,
+              "values": [
+                25.491273,
+                25.3751395,
+                25.091541
+              ]
+            },
+            "after": {
+              "median": 25.329,
+              "minimum": 25.065,
+              "maximum": 25.3435,
+              "values": [
+                25.3435,
+                25.065,
+                25.329
+              ]
+            }
+          },
+          "execute_ms": {
+            "before": {
+              "median": 24.6921035,
+              "minimum": 24.4471085,
+              "maximum": 24.700378,
+              "values": [
+                24.700378,
+                24.6921035,
+                24.4471085
+              ]
+            },
+            "after": {
+              "median": 24.589,
+              "minimum": 24.4235,
+              "maximum": 24.66,
+              "values": [
+                24.66,
+                24.4235,
+                24.589
+              ]
+            }
+          },
+          "fetch_ms": {
+            "before": {
+              "median": 0.594102,
+              "minimum": 0.5415274999999999,
+              "maximum": 0.596266,
+              "values": [
+                0.596266,
+                0.594102,
+                0.5415274999999999
+              ]
+            },
+            "after": {
+              "median": 0.533,
+              "minimum": 0.5315000000000001,
+              "maximum": 0.5885,
+              "values": [
+                0.5315000000000001,
+                0.533,
+                0.5885
+              ]
+            }
+          }
+        }
+      },
+      "module_sources_byte_equal": false,
+      "sources_equal_without_module_identity": true,
+      "before_modules": 17,
+      "after_modules": 17
+    },
+    {
+      "query": "q31",
+      "phases": {
+        "first": {
+          "summary_ms": {
+            "before": {
+              "median": 2689.433803,
+              "minimum": 2678.573175,
+              "maximum": 2701.944072,
+              "values": [
+                2678.573175,
+                2701.944072,
+                2689.433803
+              ]
+            },
+            "after": {
+              "median": 2696.369,
+              "minimum": 2650.237,
+              "maximum": 2700.248,
+              "values": [
+                2700.248,
+                2696.369,
+                2650.237
+              ]
+            }
+          },
+          "execute_ms": {
+            "before": {
+              "median": 1954.466336,
+              "minimum": 1952.739832,
+              "maximum": 1968.761581,
+              "values": [
+                1952.739832,
+                1968.761581,
+                1954.466336
+              ]
+            },
+            "after": {
+              "median": 1964.734,
+              "minimum": 1930.398,
+              "maximum": 1973.539,
+              "values": [
+                1964.734,
+                1973.539,
+                1930.398
+              ]
+            }
+          },
+          "fetch_ms": {
+            "before": {
+              "median": 136.137913,
+              "minimum": 134.196588,
+              "maximum": 137.421834,
+              "values": [
+                134.196588,
+                136.137913,
+                137.421834
+              ]
+            },
+            "after": {
+              "median": 135.777,
+              "minimum": 133.896,
+              "maximum": 136.496,
+              "values": [
+                136.496,
+                135.777,
+                133.896
+              ]
+            }
+          }
+        },
+        "repeat": {
+          "summary_ms": {
+            "before": {
+              "median": 38.354665499999996,
+              "minimum": 38.1884965,
+              "maximum": 38.7534325,
+              "values": [
+                38.1884965,
+                38.7534325,
+                38.354665499999996
+              ]
+            },
+            "after": {
+              "median": 38.3655,
+              "minimum": 38.153999999999996,
+              "maximum": 38.7475,
+              "values": [
+                38.7475,
+                38.3655,
+                38.153999999999996
+              ]
+            }
+          },
+          "execute_ms": {
+            "before": {
+              "median": 37.155445,
+              "minimum": 37.0092145,
+              "maximum": 37.6229575,
+              "values": [
+                37.0092145,
+                37.6229575,
+                37.155445
+              ]
+            },
+            "after": {
+              "median": 37.2665,
+              "minimum": 37.102999999999994,
+              "maximum": 37.620999999999995,
+              "values": [
+                37.620999999999995,
+                37.2665,
+                37.102999999999994
+              ]
+            }
+          },
+          "fetch_ms": {
+            "before": {
+              "median": 1.04897,
+              "minimum": 1.0263520000000002,
+              "maximum": 1.0584835,
+              "values": [
+                1.04897,
+                1.0263520000000002,
+                1.0584835
+              ]
+            },
+            "after": {
+              "median": 0.942,
+              "minimum": 0.924,
+              "maximum": 0.9635,
+              "values": [
+                0.9635,
+                0.942,
+                0.924
+              ]
+            }
+          }
+        }
+      },
+      "module_sources_byte_equal": false,
+      "sources_equal_without_module_identity": true,
+      "before_modules": 16,
+      "after_modules": 16
+    },
+    {
+      "query": "q32",
+      "phases": {
+        "first": {
+          "summary_ms": {
+            "before": {
+              "median": 2692.985255,
+              "minimum": 2668.356015,
+              "maximum": 2694.963519,
+              "values": [
+                2668.356015,
+                2694.963519,
+                2692.985255
+              ]
+            },
+            "after": {
+              "median": 2680.332,
+              "minimum": 2657.718,
+              "maximum": 2682.822,
+              "values": [
+                2682.822,
+                2657.718,
+                2680.332
+              ]
+            }
+          },
+          "execute_ms": {
+            "before": {
+              "median": 1958.961805,
+              "minimum": 1938.385639,
+              "maximum": 1959.31397,
+              "values": [
+                1938.385639,
+                1959.31397,
+                1958.961805
+              ]
+            },
+            "after": {
+              "median": 1949.436,
+              "minimum": 1929.577,
+              "maximum": 1952.122,
+              "values": [
+                1952.122,
+                1929.577,
+                1949.436
+              ]
+            }
+          },
+          "fetch_ms": {
+            "before": {
+              "median": 136.54994,
+              "minimum": 134.875439,
+              "maximum": 136.576738,
+              "values": [
+                134.875439,
+                136.576738,
+                136.54994
+              ]
+            },
+            "after": {
+              "median": 135.384,
+              "minimum": 133.732,
+              "maximum": 135.8,
+              "values": [
+                135.384,
+                133.732,
+                135.8
+              ]
+            }
+          }
+        },
+        "repeat": {
+          "summary_ms": {
+            "before": {
+              "median": 22.9679565,
+              "minimum": 22.767522999999997,
+              "maximum": 23.006100500000002,
+              "values": [
+                22.767522999999997,
+                23.006100500000002,
+                22.9679565
+              ]
+            },
+            "after": {
+              "median": 22.689500000000002,
+              "minimum": 22.6815,
+              "maximum": 22.8545,
+              "values": [
+                22.689500000000002,
+                22.6815,
+                22.8545
+              ]
+            }
+          },
+          "execute_ms": {
+            "before": {
+              "median": 21.7658485,
+              "minimum": 21.675486499999998,
+              "maximum": 21.766361500000002,
+              "values": [
+                21.675486499999998,
+                21.7658485,
+                21.766361500000002
+              ]
+            },
+            "after": {
+              "median": 21.634999999999998,
+              "minimum": 21.5995,
+              "maximum": 21.7075,
+              "values": [
+                21.5995,
+                21.634999999999998,
+                21.7075
+              ]
+            }
+          },
+          "fetch_ms": {
+            "before": {
+              "median": 0.995493,
+              "minimum": 0.9534834999999999,
+              "maximum": 1.021979,
+              "values": [
+                0.9534834999999999,
+                0.995493,
+                1.021979
+              ]
+            },
+            "after": {
+              "median": 0.949,
+              "minimum": 0.9165,
+              "maximum": 0.997,
+              "values": [
+                0.949,
+                0.9165,
+                0.997
+              ]
+            }
+          }
+        }
+      },
+      "module_sources_byte_equal": false,
+      "sources_equal_without_module_identity": true,
+      "before_modules": 16,
+      "after_modules": 16
+    },
+    {
+      "query": "q33",
+      "phases": {
+        "first": {
+          "summary_ms": {
+            "before": {
+              "median": 2642.41355,
+              "minimum": 2637.494841,
+              "maximum": 2654.609988,
+              "values": [
+                2654.609988,
+                2642.41355,
+                2637.494841
+              ]
+            },
+            "after": {
+              "median": 2645.297,
+              "minimum": 2644.309,
+              "maximum": 2653.188,
+              "values": [
+                2653.188,
+                2645.297,
+                2644.309
+              ]
+            }
+          },
+          "execute_ms": {
+            "before": {
+              "median": 1907.247442,
+              "minimum": 1903.040279,
+              "maximum": 1918.09779,
+              "values": [
+                1918.09779,
+                1907.247442,
+                1903.040279
+              ]
+            },
+            "after": {
+              "median": 1920.537,
+              "minimum": 1918.56,
+              "maximum": 1927.911,
+              "values": [
+                1927.911,
+                1920.537,
+                1918.56
+              ]
+            }
+          },
+          "fetch_ms": {
+            "before": {
+              "median": 135.948276,
+              "minimum": 134.803918,
+              "maximum": 136.571338,
+              "values": [
+                136.571338,
+                135.948276,
+                134.803918
+              ]
+            },
+            "after": {
+              "median": 136.376,
+              "minimum": 135.01,
+              "maximum": 137.123,
+              "values": [
+                137.123,
+                135.01,
+                136.376
+              ]
+            }
+          }
+        },
+        "repeat": {
+          "summary_ms": {
+            "before": {
+              "median": 20.5784265,
+              "minimum": 20.545738999999998,
+              "maximum": 20.671881,
+              "values": [
+                20.545738999999998,
+                20.5784265,
+                20.671881
+              ]
+            },
+            "after": {
+              "median": 20.611,
+              "minimum": 20.4535,
+              "maximum": 20.6175,
+              "values": [
+                20.6175,
+                20.611,
+                20.4535
+              ]
+            }
+          },
+          "execute_ms": {
+            "before": {
+              "median": 19.483406000000002,
+              "minimum": 19.446364000000003,
+              "maximum": 19.5109165,
+              "values": [
+                19.446364000000003,
+                19.5109165,
+                19.483406000000002
+              ]
+            },
+            "after": {
+              "median": 19.4345,
+              "minimum": 19.3425,
+              "maximum": 19.479,
+              "values": [
+                19.479,
+                19.4345,
+                19.3425
+              ]
+            }
+          },
+          "fetch_ms": {
+            "before": {
+              "median": 0.980154,
+              "minimum": 0.9494914999999999,
+              "maximum": 0.983416,
+              "values": [
+                0.983416,
+                0.9494914999999999,
+                0.980154
+              ]
+            },
+            "after": {
+              "median": 0.981,
+              "minimum": 0.923,
+              "maximum": 1.0110000000000001,
+              "values": [
+                0.981,
+                1.0110000000000001,
+                0.923
+              ]
+            }
+          }
+        }
+      },
+      "module_sources_byte_equal": false,
+      "sources_equal_without_module_identity": true,
+      "before_modules": 16,
+      "after_modules": 16
+    },
+    {
+      "query": "q34",
+      "phases": {
+        "first": {
+          "summary_ms": {
+            "before": {
+              "median": 2631.238891,
+              "minimum": 2627.015895,
+              "maximum": 2654.839197,
+              "values": [
+                2631.238891,
+                2654.839197,
+                2627.015895
+              ]
+            },
+            "after": {
+              "median": 2638.302,
+              "minimum": 2617.086,
+              "maximum": 2645.283,
+              "values": [
+                2617.086,
+                2638.302,
+                2645.283
+              ]
+            }
+          },
+          "execute_ms": {
+            "before": {
+              "median": 1896.574793,
+              "minimum": 1891.905157,
+              "maximum": 1913.813786,
+              "values": [
+                1891.905157,
+                1913.813786,
+                1896.574793
+              ]
+            },
+            "after": {
+              "median": 1910.214,
+              "minimum": 1886.354,
+              "maximum": 1916.451,
+              "values": [
+                1886.354,
+                1910.214,
+                1916.451
+              ]
+            }
+          },
+          "fetch_ms": {
+            "before": {
+              "median": 134.725892,
+              "minimum": 134.408318,
+              "maximum": 135.41168,
+              "values": [
+                134.408318,
+                135.41168,
+                134.725892
+              ]
+            },
+            "after": {
+              "median": 135.573,
+              "minimum": 135.058,
+              "maximum": 136.482,
+              "values": [
+                135.058,
+                135.573,
+                136.482
+              ]
+            }
+          }
+        },
+        "repeat": {
+          "summary_ms": {
+            "before": {
+              "median": 20.425567,
+              "minimum": 20.3806765,
+              "maximum": 20.449178,
+              "values": [
+                20.425567,
+                20.3806765,
+                20.449178
+              ]
+            },
+            "after": {
+              "median": 20.423000000000002,
+              "minimum": 20.356499999999997,
+              "maximum": 20.4585,
+              "values": [
+                20.423000000000002,
+                20.4585,
+                20.356499999999997
+              ]
+            }
+          },
+          "execute_ms": {
+            "before": {
+              "median": 19.334502,
+              "minimum": 19.328621,
+              "maximum": 19.3715985,
+              "values": [
+                19.328621,
+                19.334502,
+                19.3715985
+              ]
+            },
+            "after": {
+              "median": 19.3555,
+              "minimum": 19.329,
+              "maximum": 19.375,
+              "values": [
+                19.3555,
+                19.375,
+                19.329
+              ]
+            }
+          },
+          "fetch_ms": {
+            "before": {
+              "median": 0.9204855000000001,
+              "minimum": 0.8913709999999999,
+              "maximum": 0.953729,
+              "values": [
+                0.9204855000000001,
+                0.8913709999999999,
+                0.953729
+              ]
+            },
+            "after": {
+              "median": 0.9175,
+              "minimum": 0.8875,
+              "maximum": 0.9484999999999999,
+              "values": [
+                0.9175,
+                0.9484999999999999,
+                0.8875
+              ]
+            }
+          }
+        }
+      },
+      "module_sources_byte_equal": false,
+      "sources_equal_without_module_identity": true,
+      "before_modules": 16,
+      "after_modules": 16
+    },
+    {
+      "query": "q41",
+      "phases": {
+        "first": {
+          "summary_ms": {
+            "before": {
+              "median": 3065.331865,
+              "minimum": 3053.280654,
+              "maximum": 3092.250064,
+              "values": [
+                3053.280654,
+                3092.250064,
+                3065.331865
+              ]
+            },
+            "after": {
+              "median": 3067.153,
+              "minimum": 3041.392,
+              "maximum": 3078.447,
+              "values": [
+                3067.153,
+                3041.392,
+                3078.447
+              ]
+            }
+          },
+          "execute_ms": {
+            "before": {
+              "median": 2186.709192,
+              "minimum": 2170.243645,
+              "maximum": 2203.615757,
+              "values": [
+                2170.243645,
+                2203.615757,
+                2186.709192
+              ]
+            },
+            "after": {
+              "median": 2191.201,
+              "minimum": 2175.632,
+              "maximum": 2201.745,
+              "values": [
+                2191.201,
+                2175.632,
+                2201.745
+              ]
+            }
+          },
+          "fetch_ms": {
+            "before": {
+              "median": 133.242017,
+              "minimum": 132.835547,
+              "maximum": 135.291783,
+              "values": [
+                132.835547,
+                135.291783,
+                133.242017
+              ]
+            },
+            "after": {
+              "median": 135.321,
+              "minimum": 133.343,
+              "maximum": 135.746,
+              "values": [
+                135.746,
+                133.343,
+                135.321
+              ]
+            }
+          }
+        },
+        "repeat": {
+          "summary_ms": {
+            "before": {
+              "median": 65.1398795,
+              "minimum": 65.039063,
+              "maximum": 65.212085,
+              "values": [
+                65.1398795,
+                65.212085,
+                65.039063
+              ]
+            },
+            "after": {
+              "median": 64.84649999999999,
+              "minimum": 64.73400000000001,
+              "maximum": 64.96549999999999,
+              "values": [
+                64.84649999999999,
+                64.73400000000001,
+                64.96549999999999
+              ]
+            }
+          },
+          "execute_ms": {
+            "before": {
+              "median": 64.4521205,
+              "minimum": 64.345321,
+              "maximum": 64.5116315,
+              "values": [
+                64.4521205,
+                64.5116315,
+                64.345321
+              ]
+            },
+            "after": {
+              "median": 64.15299999999999,
+              "minimum": 64.04750000000001,
+              "maximum": 64.30799999999999,
+              "values": [
+                64.15299999999999,
+                64.04750000000001,
+                64.30799999999999
+              ]
+            }
+          },
+          "fetch_ms": {
+            "before": {
+              "median": 0.5473785,
+              "minimum": 0.544142,
+              "maximum": 0.5497935,
+              "values": [
+                0.544142,
+                0.5473785,
+                0.5497935
+              ]
+            },
+            "after": {
+              "median": 0.545,
+              "minimum": 0.5395000000000001,
+              "maximum": 0.547,
+              "values": [
+                0.5395000000000001,
+                0.547,
+                0.545
+              ]
+            }
+          }
+        }
+      },
+      "module_sources_byte_equal": false,
+      "sources_equal_without_module_identity": true,
+      "before_modules": 20,
+      "after_modules": 20
+    },
+    {
+      "query": "q42",
+      "phases": {
+        "first": {
+          "summary_ms": {
+            "before": {
+              "median": 3123.491011,
+              "minimum": 3086.956518,
+              "maximum": 3138.574148,
+              "values": [
+                3086.956518,
+                3138.574148,
+                3123.491011
+              ]
+            },
+            "after": {
+              "median": 3106.395,
+              "minimum": 3075.971,
+              "maximum": 3117.426,
+              "values": [
+                3117.426,
+                3075.971,
+                3106.395
+              ]
+            }
+          },
+          "execute_ms": {
+            "before": {
+              "median": 2238.550077,
+              "minimum": 2215.272496,
+              "maximum": 2251.17643,
+              "values": [
+                2215.272496,
+                2251.17643,
+                2238.550077
+              ]
+            },
+            "after": {
+              "median": 2233.912,
+              "minimum": 2211.365,
+              "maximum": 2241.414,
+              "values": [
+                2241.414,
+                2211.365,
+                2233.912
+              ]
+            }
+          },
+          "fetch_ms": {
+            "before": {
+              "median": 138.644667,
+              "minimum": 133.705349,
+              "maximum": 139.00551,
+              "values": [
+                133.705349,
+                139.00551,
+                138.644667
+              ]
+            },
+            "after": {
+              "median": 134.708,
+              "minimum": 134.303,
+              "maximum": 135.744,
+              "values": [
+                134.708,
+                134.303,
+                135.744
+              ]
+            }
+          }
+        },
+        "repeat": {
+          "summary_ms": {
+            "before": {
+              "median": 61.563289,
+              "minimum": 61.3911975,
+              "maximum": 61.663487,
+              "values": [
+                61.663487,
+                61.3911975,
+                61.563289
+              ]
+            },
+            "after": {
+              "median": 61.2405,
+              "minimum": 60.949,
+              "maximum": 61.6595,
+              "values": [
+                61.6595,
+                60.949,
+                61.2405
+              ]
+            }
+          },
+          "execute_ms": {
+            "before": {
+              "median": 60.468057,
+              "minimum": 60.325475999999995,
+              "maximum": 60.5986525,
+              "values": [
+                60.5986525,
+                60.325475999999995,
+                60.468057
+              ]
+            },
+            "after": {
+              "median": 60.1245,
+              "minimum": 59.947,
+              "maximum": 60.535,
+              "values": [
+                60.535,
+                59.947,
+                60.1245
+              ]
+            }
+          },
+          "fetch_ms": {
+            "before": {
+              "median": 0.8965855,
+              "minimum": 0.8798935,
+              "maximum": 0.9038795,
+              "values": [
+                0.8798935,
+                0.8965855,
+                0.9038795
+              ]
+            },
+            "after": {
+              "median": 0.899,
+              "minimum": 0.825,
+              "maximum": 0.9055,
+              "values": [
+                0.9055,
+                0.825,
+                0.899
+              ]
+            }
+          }
+        }
+      },
+      "module_sources_byte_equal": false,
+      "sources_equal_without_module_identity": true,
+      "before_modules": 19,
+      "after_modules": 19
+    },
+    {
+      "query": "q43",
+      "phases": {
+        "first": {
+          "summary_ms": {
+            "before": {
+              "median": 2911.102661,
+              "minimum": 2897.109531,
+              "maximum": 2915.686649,
+              "values": [
+                2915.686649,
+                2897.109531,
+                2911.102661
+              ]
+            },
+            "after": {
+              "median": 2909.141,
+              "minimum": 2866.053,
+              "maximum": 2910.619,
+              "values": [
+                2866.053,
+                2910.619,
+                2909.141
+              ]
+            }
+          },
+          "execute_ms": {
+            "before": {
+              "median": 2031.394962,
+              "minimum": 2026.796233,
+              "maximum": 2043.510558,
+              "values": [
+                2043.510558,
+                2026.796233,
+                2031.394962
+              ]
+            },
+            "after": {
+              "median": 2036.761,
+              "minimum": 2005.748,
+              "maximum": 2037.734,
+              "values": [
+                2005.748,
+                2036.761,
+                2037.734
+              ]
+            }
+          },
+          "fetch_ms": {
+            "before": {
+              "median": 135.089908,
+              "minimum": 134.67717,
+              "maximum": 136.517773,
+              "values": [
+                135.089908,
+                134.67717,
+                136.517773
+              ]
+            },
+            "after": {
+              "median": 135.745,
+              "minimum": 133.383,
+              "maximum": 137.939,
+              "values": [
+                133.383,
+                135.745,
+                137.939
+              ]
+            }
+          }
+        },
+        "repeat": {
+          "summary_ms": {
+            "before": {
+              "median": 33.11455,
+              "minimum": 32.937245000000004,
+              "maximum": 33.221500500000005,
+              "values": [
+                32.937245000000004,
+                33.221500500000005,
+                33.11455
+              ]
+            },
+            "after": {
+              "median": 33.136,
+              "minimum": 32.727000000000004,
+              "maximum": 33.2345,
+              "values": [
+                32.727000000000004,
+                33.136,
+                33.2345
+              ]
+            }
+          },
+          "execute_ms": {
+            "before": {
+              "median": 31.847692000000002,
+              "minimum": 31.790354999999998,
+              "maximum": 31.9875945,
+              "values": [
+                31.790354999999998,
+                31.9875945,
+                31.847692000000002
+              ]
+            },
+            "after": {
+              "median": 31.876,
+              "minimum": 31.587,
+              "maximum": 31.9955,
+              "values": [
+                31.587,
+                31.876,
+                31.9955
+              ]
+            }
+          },
+          "fetch_ms": {
+            "before": {
+              "median": 1.043885,
+              "minimum": 0.947282,
+              "maximum": 1.068612,
+              "values": [
+                0.947282,
+                1.068612,
+                1.043885
+              ]
+            },
+            "after": {
+              "median": 1.022,
+              "minimum": 0.9435,
+              "maximum": 1.0710000000000002,
+              "values": [
+                0.9435,
+                1.0710000000000002,
+                1.022
+              ]
+            }
+          }
+        }
+      },
+      "module_sources_byte_equal": false,
+      "sources_equal_without_module_identity": true,
+      "before_modules": 18,
+      "after_modules": 18
+    },
+    {
+      "query": "custom2",
+      "phases": {
+        "first": {
+          "summary_ms": {
+            "before": {
+              "median": 2262.676206,
+              "minimum": 2262.220587,
+              "maximum": 2269.413357,
+              "values": [
+                2269.413357,
+                2262.220587,
+                2262.676206
+              ]
+            },
+            "after": {
+              "median": 2268.727,
+              "minimum": 2239.164,
+              "maximum": 2274.472,
+              "values": [
+                2239.164,
+                2268.727,
+                2274.472
+              ]
+            }
+          },
+          "execute_ms": {
+            "before": {
+              "median": 1676.675593,
+              "minimum": 1669.894601,
+              "maximum": 1680.033653,
+              "values": [
+                1680.033653,
+                1669.894601,
+                1676.675593
+              ]
+            },
+            "after": {
+              "median": 1676.027,
+              "minimum": 1663.353,
+              "maximum": 1689.781,
+              "values": [
+                1663.353,
+                1676.027,
+                1689.781
+              ]
+            }
+          },
+          "fetch_ms": {
+            "before": {
+              "median": 0.175463,
+              "minimum": 0.173439,
+              "maximum": 0.17911,
+              "values": [
+                0.175463,
+                0.173439,
+                0.17911
+              ]
+            },
+            "after": {
+              "median": 0.177,
+              "minimum": 0.176,
+              "maximum": 0.192,
+              "values": [
+                0.177,
+                0.176,
+                0.192
+              ]
+            }
+          }
+        },
+        "repeat": {
+          "summary_ms": {
+            "before": {
+              "median": 113.857547,
+              "minimum": 113.657252,
+              "maximum": 114.1898755,
+              "values": [
+                113.657252,
+                113.857547,
+                114.1898755
+              ]
+            },
+            "after": {
+              "median": 114.136,
+              "minimum": 112.971,
+              "maximum": 114.18549999999999,
+              "values": [
+                112.971,
+                114.18549999999999,
+                114.136
+              ]
+            }
+          },
+          "execute_ms": {
+            "before": {
+              "median": 113.5820485,
+              "minimum": 113.3807425,
+              "maximum": 113.9306845,
+              "values": [
+                113.3807425,
+                113.5820485,
+                113.9306845
+              ]
+            },
+            "after": {
+              "median": 113.863,
+              "minimum": 112.711,
+              "maximum": 113.895,
+              "values": [
+                112.711,
+                113.895,
+                113.863
+              ]
+            }
+          },
+          "fetch_ms": {
+            "before": {
+              "median": 0.16428700000000002,
+              "minimum": 0.1640565,
+              "maximum": 0.1671625,
+              "values": [
+                0.1671625,
+                0.16428700000000002,
+                0.1640565
+              ]
+            },
+            "after": {
+              "median": 0.165,
+              "minimum": 0.1635,
+              "maximum": 0.169,
+              "values": [
+                0.169,
+                0.165,
+                0.1635
+              ]
+            }
+          }
+        }
+      },
+      "module_sources_byte_equal": false,
+      "sources_equal_without_module_identity": true,
+      "before_modules": 13,
+      "after_modules": 13
+    },
+    {
+      "query": "custom4",
+      "phases": {
+        "first": {
+          "summary_ms": {
+            "before": {
+              "median": 2127.837838,
+              "minimum": 2115.522789,
+              "maximum": 2132.389712,
+              "values": [
+                2127.837838,
+                2115.522789,
+                2132.389712
+              ]
+            },
+            "after": {
+              "median": 2127.879,
+              "minimum": 2118.288,
+              "maximum": 2134.002,
+              "values": [
+                2118.288,
+                2127.879,
+                2134.002
+              ]
+            }
+          },
+          "execute_ms": {
+            "before": {
+              "median": 1542.580012,
+              "minimum": 1534.734304,
+              "maximum": 1547.740522,
+              "values": [
+                1542.580012,
+                1534.734304,
+                1547.740522
+              ]
+            },
+            "after": {
+              "median": 1543.458,
+              "minimum": 1530.7,
+              "maximum": 1549.401,
+              "values": [
+                1530.7,
+                1543.458,
+                1549.401
+              ]
+            }
+          },
+          "fetch_ms": {
+            "before": {
+              "median": 134.240051,
+              "minimum": 133.899968,
+              "maximum": 135.618288,
+              "values": [
+                134.240051,
+                133.899968,
+                135.618288
+              ]
+            },
+            "after": {
+              "median": 135.474,
+              "minimum": 135.132,
+              "maximum": 135.814,
+              "values": [
+                135.132,
+                135.474,
+                135.814
+              ]
+            }
+          }
+        },
+        "repeat": {
+          "summary_ms": {
+            "before": {
+              "median": 103.4319975,
+              "minimum": 103.354141,
+              "maximum": 103.60749799999999,
+              "values": [
+                103.354141,
+                103.60749799999999,
+                103.4319975
+              ]
+            },
+            "after": {
+              "median": 103.2955,
+              "minimum": 103.055,
+              "maximum": 103.445,
+              "values": [
+                103.445,
+                103.2955,
+                103.055
+              ]
+            }
+          },
+          "execute_ms": {
+            "before": {
+              "median": 102.87016700000001,
+              "minimum": 102.7642765,
+              "maximum": 103.04125400000001,
+              "values": [
+                102.7642765,
+                103.04125400000001,
+                102.87016700000001
+              ]
+            },
+            "after": {
+              "median": 102.6885,
+              "minimum": 102.465,
+              "maximum": 102.89099999999999,
+              "values": [
+                102.89099999999999,
+                102.6885,
+                102.465
+              ]
+            }
+          },
+          "fetch_ms": {
+            "before": {
+              "median": 0.49005,
+              "minimum": 0.4435305,
+              "maximum": 0.4993875,
+              "values": [
+                0.4435305,
+                0.4993875,
+                0.49005
+              ]
+            },
+            "after": {
+              "median": 0.494,
+              "minimum": 0.47950000000000004,
+              "maximum": 0.5005,
+              "values": [
+                0.47950000000000004,
+                0.5005,
+                0.494
+              ]
+            }
+          }
+        }
+      },
+      "module_sources_byte_equal": false,
+      "sources_equal_without_module_identity": true,
+      "before_modules": 11,
+      "after_modules": 11
+    },
+    {
+      "query": "having_01_sum_threshold",
+      "phases": {
+        "first": {
+          "summary_ms": {
+            "before": {
+              "median": 526.964984,
+              "minimum": 526.251247,
+              "maximum": 530.632388,
+              "values": [
+                530.632388,
+                526.964984,
+                526.251247
+              ]
+            },
+            "after": {
+              "median": 528.729,
+              "minimum": 526.562,
+              "maximum": 535.42,
+              "values": [
+                526.562,
+                528.729,
+                535.42
+              ]
+            }
+          },
+          "execute_ms": {
+            "before": {
+              "median": 371.674828,
+              "minimum": 370.213472,
+              "maximum": 372.710464,
+              "values": [
+                372.710464,
+                371.674828,
+                370.213472
+              ]
+            },
+            "after": {
+              "median": 373.355,
+              "minimum": 369.235,
+              "maximum": 378.911,
+              "values": [
+                369.235,
+                373.355,
+                378.911
+              ]
+            }
+          },
+          "fetch_ms": {
+            "before": {
+              "median": 0.177326,
+              "minimum": 0.168449,
+              "maximum": 0.190892,
+              "values": [
+                0.190892,
+                0.177326,
+                0.168449
+              ]
+            },
+            "after": {
+              "median": 0.173,
+              "minimum": 0.17,
+              "maximum": 0.179,
+              "values": [
+                0.17,
+                0.173,
+                0.179
+              ]
+            }
+          }
+        },
+        "repeat": {
+          "summary_ms": {
+            "before": {
+              "median": 23.3859335,
+              "minimum": 23.290283,
+              "maximum": 23.386857,
+              "values": [
+                23.290283,
+                23.3859335,
+                23.386857
+              ]
+            },
+            "after": {
+              "median": 23.186999999999998,
+              "minimum": 23.136499999999998,
+              "maximum": 23.3105,
+              "values": [
+                23.136499999999998,
+                23.186999999999998,
+                23.3105
+              ]
+            }
+          },
+          "execute_ms": {
+            "before": {
+              "median": 23.157700499999997,
+              "minimum": 23.0658425,
+              "maximum": 23.1647855,
+              "values": [
+                23.0658425,
+                23.157700499999997,
+                23.1647855
+              ]
+            },
+            "after": {
+              "median": 22.944499999999998,
+              "minimum": 22.9085,
+              "maximum": 23.0835,
+              "values": [
+                22.9085,
+                22.944499999999998,
+                23.0835
+              ]
+            }
+          },
+          "fetch_ms": {
+            "before": {
+              "median": 0.1519185,
+              "minimum": 0.15181250000000002,
+              "maximum": 0.1604795,
+              "values": [
+                0.1604795,
+                0.15181250000000002,
+                0.1519185
+              ]
+            },
+            "after": {
+              "median": 0.1545,
+              "minimum": 0.15,
+              "maximum": 0.1665,
+              "values": [
+                0.15,
+                0.1545,
+                0.1665
+              ]
+            }
+          }
+        }
+      },
+      "module_sources_byte_equal": false,
+      "sources_equal_without_module_identity": false,
+      "before_modules": 3,
+      "after_modules": 3
+    },
+    {
+      "query": "alias_02_table_column_aliases",
+      "phases": {
+        "first": {
+          "summary_ms": {
+            "before": {
+              "median": 547.843764,
+              "minimum": 542.91392,
+              "maximum": 568.403656,
+              "values": [
+                542.91392,
+                547.843764,
+                568.403656
+              ]
+            },
+            "after": {
+              "median": 543.747,
+              "minimum": 542.454,
+              "maximum": 545.695,
+              "values": [
+                543.747,
+                542.454,
+                545.695
+              ]
+            }
+          },
+          "execute_ms": {
+            "before": {
+              "median": 386.691387,
+              "minimum": 385.651283,
+              "maximum": 410.983146,
+              "values": [
+                386.691387,
+                385.651283,
+                410.983146
+              ]
+            },
+            "after": {
+              "median": 388.744,
+              "minimum": 386.377,
+              "maximum": 389.252,
+              "values": [
+                386.377,
+                388.744,
+                389.252
+              ]
+            }
+          },
+          "fetch_ms": {
+            "before": {
+              "median": 0.169432,
+              "minimum": 0.135337,
+              "maximum": 0.176395,
+              "values": [
+                0.176395,
+                0.135337,
+                0.169432
+              ]
+            },
+            "after": {
+              "median": 0.173,
+              "minimum": 0.17,
+              "maximum": 0.192,
+              "values": [
+                0.192,
+                0.173,
+                0.17
+              ]
+            }
+          }
+        },
+        "repeat": {
+          "summary_ms": {
+            "before": {
+              "median": 23.385653,
+              "minimum": 23.371402500000002,
+              "maximum": 23.4331195,
+              "values": [
+                23.4331195,
+                23.385653,
+                23.371402500000002
+              ]
+            },
+            "after": {
+              "median": 23.2865,
+              "minimum": 23.128999999999998,
+              "maximum": 23.302500000000002,
+              "values": [
+                23.302500000000002,
+                23.128999999999998,
+                23.2865
+              ]
+            }
+          },
+          "execute_ms": {
+            "before": {
+              "median": 23.1646935,
+              "minimum": 23.058608999999997,
+              "maximum": 23.2087235,
+              "values": [
+                23.2087235,
+                23.1646935,
+                23.058608999999997
+              ]
+            },
+            "after": {
+              "median": 23.049500000000002,
+              "minimum": 22.9115,
+              "maximum": 23.061999999999998,
+              "values": [
+                23.049500000000002,
+                22.9115,
+                23.061999999999998
+              ]
+            }
+          },
+          "fetch_ms": {
+            "before": {
+              "median": 0.1605495,
+              "minimum": 0.157684,
+              "maximum": 0.21512799999999999,
+              "values": [
+                0.157684,
+                0.1605495,
+                0.21512799999999999
+              ]
+            },
+            "after": {
+              "median": 0.157,
+              "minimum": 0.1535,
+              "maximum": 0.1595,
+              "values": [
+                0.1535,
+                0.1595,
+                0.157
+              ]
+            }
+          }
+        }
+      },
+      "module_sources_byte_equal": false,
+      "sources_equal_without_module_identity": false,
+      "before_modules": 3,
+      "after_modules": 3
+    },
+    {
+      "query": "stress_02_wide_star_customer_supplier",
+      "phases": {
+        "first": {
+          "summary_ms": {
+            "before": {
+              "median": 2149.444863,
+              "minimum": 2134.60169,
+              "maximum": 2158.139291,
+              "values": [
+                2149.444863,
+                2134.60169,
+                2158.139291
+              ]
+            },
+            "after": {
+              "median": 2134.937,
+              "minimum": 2115.864,
+              "maximum": 2147.529,
+              "values": [
+                2134.937,
+                2115.864,
+                2147.529
+              ]
+            }
+          },
+          "execute_ms": {
+            "before": {
+              "median": 1543.404345,
+              "minimum": 1528.614353,
+              "maximum": 1545.132259,
+              "values": [
+                1543.404345,
+                1528.614353,
+                1545.132259
+              ]
+            },
+            "after": {
+              "median": 1534.061,
+              "minimum": 1517.88,
+              "maximum": 1541.76,
+              "values": [
+                1534.061,
+                1517.88,
+                1541.76
+              ]
+            }
+          },
+          "fetch_ms": {
+            "before": {
+              "median": 142.025383,
+              "minimum": 140.664994,
+              "maximum": 142.754256,
+              "values": [
+                142.754256,
+                140.664994,
+                142.025383
+              ]
+            },
+            "after": {
+              "median": 142.144,
+              "minimum": 139.293,
+              "maximum": 142.751,
+              "values": [
+                142.144,
+                139.293,
+                142.751
+              ]
+            }
+          }
+        },
+        "repeat": {
+          "summary_ms": {
+            "before": {
+              "median": 184.281763,
+              "minimum": 183.3817345,
+              "maximum": 185.2451775,
+              "values": [
+                184.281763,
+                185.2451775,
+                183.3817345
+              ]
+            },
+            "after": {
+              "median": 183.677,
+              "minimum": 183.08800000000002,
+              "maximum": 183.7245,
+              "values": [
+                183.7245,
+                183.08800000000002,
+                183.677
+              ]
+            }
+          },
+          "execute_ms": {
+            "before": {
+              "median": 175.6909875,
+              "minimum": 175.204532,
+              "maximum": 177.30717950000002,
+              "values": [
+                175.6909875,
+                177.30717950000002,
+                175.204532
+              ]
+            },
+            "after": {
+              "median": 175.6085,
+              "minimum": 174.97500000000002,
+              "maximum": 175.7575,
+              "values": [
+                175.6085,
+                174.97500000000002,
+                175.7575
+              ]
+            }
+          },
+          "fetch_ms": {
+            "before": {
+              "median": 8.002449,
+              "minimum": 7.8113485,
+              "maximum": 8.2373425,
+              "values": [
+                8.002449,
+                7.8113485,
+                8.2373425
+              ]
+            },
+            "after": {
+              "median": 7.902,
+              "minimum": 7.838,
+              "maximum": 7.994999999999999,
+              "values": [
+                7.994999999999999,
+                7.838,
+                7.902
+              ]
+            }
+          }
+        }
+      },
+      "module_sources_byte_equal": false,
+      "sources_equal_without_module_identity": true,
+      "before_modules": 9,
+      "after_modules": 9
+    }
+  ],
+  "startup": [
+    {
+      "query": "q11",
+      "traces": false,
+      "median": 9819.620639,
+      "minimum": 9812.533618,
+      "maximum": 9839.305034,
+      "values": [
+        9812.533618,
+        9819.620639,
+        9839.305034
+      ]
+    },
+    {
+      "query": "q11",
+      "traces": true,
+      "median": 9754.309469,
+      "minimum": 9747.797786,
+      "maximum": 9835.425007,
+      "values": [
+        9835.425007,
+        9747.797786,
+        9754.309469
+      ]
+    },
+    {
+      "query": "q12",
+      "traces": false,
+      "median": 9796.870894,
+      "minimum": 9732.061289,
+      "maximum": 9920.562485,
+      "values": [
+        9920.562485,
+        9796.870894,
+        9732.061289
+      ]
+    },
+    {
+      "query": "q12",
+      "traces": true,
+      "median": 9767.924519,
+      "minimum": 9739.183872,
+      "maximum": 9849.55909,
+      "values": [
+        9767.924519,
+        9739.183872,
+        9849.55909
+      ]
+    },
+    {
+      "query": "q13",
+      "traces": false,
+      "median": 9729.352768,
+      "minimum": 9719.921019,
+      "maximum": 9775.066241,
+      "values": [
+        9775.066241,
+        9729.352768,
+        9719.921019
+      ]
+    },
+    {
+      "query": "q13",
+      "traces": true,
+      "median": 9765.516553,
+      "minimum": 9653.982453,
+      "maximum": 9827.021317,
+      "values": [
+        9827.021317,
+        9765.516553,
+        9653.982453
+      ]
+    },
+    {
+      "query": "q21",
+      "traces": false,
+      "median": 11857.390837,
+      "minimum": 11761.989237,
+      "maximum": 11998.320756,
+      "values": [
+        11998.320756,
+        11857.390837,
+        11761.989237
+      ]
+    },
+    {
+      "query": "q21",
+      "traces": true,
+      "median": 11860.639131,
+      "minimum": 11811.886063,
+      "maximum": 11929.343283,
+      "values": [
+        11811.886063,
+        11929.343283,
+        11860.639131
+      ]
+    },
+    {
+      "query": "q22",
+      "traces": false,
+      "median": 12194.349766,
+      "minimum": 12065.864995,
+      "maximum": 12212.474823,
+      "values": [
+        12194.349766,
+        12065.864995,
+        12212.474823
+      ]
+    },
+    {
+      "query": "q22",
+      "traces": true,
+      "median": 12136.730492,
+      "minimum": 12098.031126,
+      "maximum": 12378.897611,
+      "values": [
+        12136.730492,
+        12098.031126,
+        12378.897611
+      ]
+    },
+    {
+      "query": "q23",
+      "traces": false,
+      "median": 11972.405657,
+      "minimum": 11907.628497,
+      "maximum": 12062.830737,
+      "values": [
+        12062.830737,
+        11907.628497,
+        11972.405657
+      ]
+    },
+    {
+      "query": "q23",
+      "traces": true,
+      "median": 11945.391429,
+      "minimum": 11898.922764,
+      "maximum": 11979.140519,
+      "values": [
+        11945.391429,
+        11898.922764,
+        11979.140519
+      ]
+    },
+    {
+      "query": "q31",
+      "traces": false,
+      "median": 11905.388435,
+      "minimum": 11866.84521,
+      "maximum": 11928.400501,
+      "values": [
+        11928.400501,
+        11905.388435,
+        11866.84521
+      ]
+    },
+    {
+      "query": "q31",
+      "traces": true,
+      "median": 11947.743592,
+      "minimum": 11898.111307,
+      "maximum": 11950.765653,
+      "values": [
+        11898.111307,
+        11950.765653,
+        11947.743592
+      ]
+    },
+    {
+      "query": "q32",
+      "traces": false,
+      "median": 11933.233132,
+      "minimum": 11812.171246,
+      "maximum": 11959.88491,
+      "values": [
+        11933.233132,
+        11812.171246,
+        11959.88491
+      ]
+    },
+    {
+      "query": "q32",
+      "traces": true,
+      "median": 11913.395245,
+      "minimum": 11909.569044,
+      "maximum": 12036.514582,
+      "values": [
+        11913.395245,
+        12036.514582,
+        11909.569044
+      ]
+    },
+    {
+      "query": "q33",
+      "traces": false,
+      "median": 11857.502621,
+      "minimum": 11805.509154,
+      "maximum": 11933.739447,
+      "values": [
+        11933.739447,
+        11805.509154,
+        11857.502621
+      ]
+    },
+    {
+      "query": "q33",
+      "traces": true,
+      "median": 11852.295852,
+      "minimum": 11821.411469,
+      "maximum": 12022.762059,
+      "values": [
+        12022.762059,
+        11821.411469,
+        11852.295852
+      ]
+    },
+    {
+      "query": "q34",
+      "traces": false,
+      "median": 11900.548969,
+      "minimum": 11826.955365,
+      "maximum": 11961.921075,
+      "values": [
+        11826.955365,
+        11961.921075,
+        11900.548969
+      ]
+    },
+    {
+      "query": "q34",
+      "traces": true,
+      "median": 11952.403209,
+      "minimum": 11829.639912,
+      "maximum": 12121.015128,
+      "values": [
+        12121.015128,
+        11829.639912,
+        11952.403209
+      ]
+    },
+    {
+      "query": "q41",
+      "traces": false,
+      "median": 12319.980554,
+      "minimum": 12235.750548,
+      "maximum": 12397.603832,
+      "values": [
+        12235.750548,
+        12397.603832,
+        12319.980554
+      ]
+    },
+    {
+      "query": "q41",
+      "traces": true,
+      "median": 12218.260511,
+      "minimum": 12211.715515,
+      "maximum": 12407.76208,
+      "values": [
+        12211.715515,
+        12218.260511,
+        12407.76208
+      ]
+    },
+    {
+      "query": "q42",
+      "traces": false,
+      "median": 12313.318621,
+      "minimum": 12309.01211,
+      "maximum": 12445.922332,
+      "values": [
+        12313.318621,
+        12309.01211,
+        12445.922332
+      ]
+    },
+    {
+      "query": "q42",
+      "traces": true,
+      "median": 12359.8538,
+      "minimum": 12109.804121,
+      "maximum": 12365.157843,
+      "values": [
+        12359.8538,
+        12109.804121,
+        12365.157843
+      ]
+    },
+    {
+      "query": "q43",
+      "traces": false,
+      "median": 12141.266046,
+      "minimum": 12079.958224,
+      "maximum": 12145.568141,
+      "values": [
+        12145.568141,
+        12079.958224,
+        12141.266046
+      ]
+    },
+    {
+      "query": "q43",
+      "traces": true,
+      "median": 12170.447594,
+      "minimum": 12136.062042,
+      "maximum": 12233.751008,
+      "values": [
+        12170.447594,
+        12136.062042,
+        12233.751008
+      ]
+    },
+    {
+      "query": "custom2",
+      "traces": false,
+      "median": 11490.895327,
+      "minimum": 11361.456194,
+      "maximum": 11604.628459,
+      "values": [
+        11361.456194,
+        11490.895327,
+        11604.628459
+      ]
+    },
+    {
+      "query": "custom2",
+      "traces": true,
+      "median": 11491.273505,
+      "minimum": 11428.719549,
+      "maximum": 11525.078856,
+      "values": [
+        11428.719549,
+        11525.078856,
+        11491.273505
+      ]
+    },
+    {
+      "query": "custom4",
+      "traces": false,
+      "median": 11335.679375,
+      "minimum": 11327.496391,
+      "maximum": 11397.087368,
+      "values": [
+        11327.496391,
+        11397.087368,
+        11335.679375
+      ]
+    },
+    {
+      "query": "custom4",
+      "traces": true,
+      "median": 11300.202998,
+      "minimum": 11294.538311,
+      "maximum": 11341.446252,
+      "values": [
+        11294.538311,
+        11341.446252,
+        11300.202998
+      ]
+    },
+    {
+      "query": "having_01_sum_threshold",
+      "traces": false,
+      "median": 9725.36757,
+      "minimum": 9692.203881,
+      "maximum": 9804.591893,
+      "values": [
+        9692.203881,
+        9804.591893,
+        9725.36757
+      ]
+    },
+    {
+      "query": "having_01_sum_threshold",
+      "traces": true,
+      "median": 9804.474602,
+      "minimum": 9652.380503,
+      "maximum": 9823.897004,
+      "values": [
+        9804.474602,
+        9823.897004,
+        9652.380503
+      ]
+    },
+    {
+      "query": "alias_02_table_column_aliases",
+      "traces": false,
+      "median": 9770.942624,
+      "minimum": 9662.937768,
+      "maximum": 9805.938834,
+      "values": [
+        9662.937768,
+        9805.938834,
+        9770.942624
+      ]
+    },
+    {
+      "query": "alias_02_table_column_aliases",
+      "traces": true,
+      "median": 9717.39212,
+      "minimum": 9709.081464,
+      "maximum": 9834.562404,
+      "values": [
+        9709.081464,
+        9834.562404,
+        9717.39212
+      ]
+    },
+    {
+      "query": "stress_02_wide_star_customer_supplier",
+      "traces": false,
+      "median": 11393.155767,
+      "minimum": 11297.807687,
+      "maximum": 11467.753538,
+      "values": [
+        11467.753538,
+        11297.807687,
+        11393.155767
+      ]
+    },
+    {
+      "query": "stress_02_wide_star_customer_supplier",
+      "traces": true,
+      "median": 11380.11845,
+      "minimum": 11342.071095,
+      "maximum": 11455.40858,
+      "values": [
+        11342.071095,
+        11380.11845,
+        11455.40858
+      ]
+    }
+  ],
+  "scope": "Те же SQL/native SF10/устройство/reuse/окно, разные серии и host binaries. Старый bench печатал double, нынешний CLI — 0,001 мс. Это не парный причинный замер и не доказательство общего ускорения."
+}

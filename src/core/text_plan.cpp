@@ -82,7 +82,7 @@ Batch Builder::compact(Batch input, const std::string& counts) {
     std::string code = "if(!" + counts + "[r]) return; const auto p=" + offsets + "[r];\n";
     for (const auto& table : input.rows) {
         const auto buffer = name("row_ids");
-        scratch(buffer, DB_TYPE_UINT64, variable(total));
+        scratch(buffer, sourceRowIdType(catalog.getTableMetadata(table.first).getSize()), variable(total));
         output.rows.emplace(table.first, buffer);
         code += buffer + "[p]=" + row(input, table.first, "r") + ";\n";
     }
@@ -158,7 +158,10 @@ PlannedQuery Builder::finish(const OperatorNode& root) {
         columns = aggregate(static_cast<const AggregateNode&>(producer), input);
     else throw std::runtime_error("Text plan requires a projection or aggregation");
     output(columns, sorting);
-    return coalesceScratch(physical.finish(output_width_, 1, schema));
+    auto query = coalesceScratch(physical.finish(output_width_, 1, schema));
+    if (producer.getType() == OperatorType::AGGREGATE)
+        boundGroupCapacity(query, static_cast<const AggregateNode&>(producer), catalog);
+    return query;
 }
 }} // namespace db::text_plan
 

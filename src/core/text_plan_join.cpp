@@ -117,7 +117,7 @@ Batch Builder::join(const HashJoinNode& node) {
     output.count = total;
     for (auto& table : output.rows) {
         table.second = name("joined_row_ids");
-        scratch(table.second, DB_TYPE_UINT64, variable(total));
+        scratch(table.second, sourceRowIdType(catalog.getTableMetadata(table.first).getSize()), variable(total));
     }
     launch("probe_write", probeCode(*this, build, probe, branches, indexes, offsets, &output), variable(probe.count), {capacity});
     return output;

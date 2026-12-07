@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "inputs": ["include", "deps/include", "src/core/size_expression.cpp", "test/olap_repair_analysis/memory"],
+  "build": [
+    ["{cxx}", "-std=c++17", "-O0", "-g", "-UNDEBUG", "{flags}", "-I{root}/include", "-I{root}/deps/include",
+     "{root}/test/olap_repair_analysis/memory/full_result_dump.cpp",
+     "{root}/test/olap_repair_analysis/memory/test_full_dump.cpp", "{root}/src/core/size_expression.cpp",
+     "-o", "{out}/dump-checks"]
+  ],
+  "test": [["{out}/dump-checks", "{out}/files"]],
+  "objects": ["{out}/dump-checks"],
+  "mutations": [
+    {"id":"partial-result-called-complete", "file":"test/olap_repair_analysis/memory/full_result_dump.cpp",
+     "before":"result.partial_result", "after":"false"},
+    {"id":"wrong-materialized-count-accepted", "file":"test/olap_repair_analysis/memory/full_result_dump.cpp",
+     "before":"result.materialized_row_count != result.row_count", "after":"false"},
+    {"id":"incomplete-column-accepted", "file":"test/olap_repair_analysis/memory/full_result_dump.cpp",
+     "before":"values.at(index).size() != rows", "after":"false"},
+    {"id":"nullable-without-bitmap", "file":"test/olap_repair_analysis/memory/full_result_dump.cpp",
+     "before":"if (descriptor.nullable)", "after":"if (false)"},
+    {"id":"old-output-overwritten", "file":"test/olap_repair_analysis/memory/full_result_dump.cpp",
+     "before":"if (!std::filesystem::create_directory(directory))", "after":"if (false)"},
+    {"id":"unsafe-column-identifier", "file":"test/olap_repair_analysis/memory/full_result_dump.cpp",
+     "before":"std::quoted(identifier(result.column_names[index]))", "after":"std::quoted(result.column_names[index])"},
+    {"id":"nonzero-first-text-offset", "file":"test/olap_repair_analysis/memory/full_result_dump.cpp",
+     "before":"offsets{0}", "after":"offsets{1}"},
+    {"id":"last-text-byte-lost", "file":"test/olap_repair_analysis/memory/full_result_dump.cpp",
+     "before":"bytes.write(value.data(), static_cast<std::streamsize>(value.size()));",
+     "after":"if (!value.empty()) bytes.write(value.data(), static_cast<std::streamsize>(value.size() - 1));"}
+  ]
+}

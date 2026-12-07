@@ -1,6 +1,7 @@
 #pragma once
 /** @file @brief Internal typed lowering vocabulary; no runtime pointers or parameter values. */
 #include "core/text_plan.h"
+#include "core/text_plan_memory.h"
 #include "core/result_layout.h"
 #include <map>
 #include <sstream>

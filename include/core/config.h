@@ -2,6 +2,7 @@
 
 #include <cstddef>
 #include <string>
+#include "core/jit_jobs.h"
 #include "storage/ssb_dataset.h"
 
 namespace db {
@@ -16,11 +17,11 @@ struct CrystalConfig {
     std::string pcuda_manifest;
     /** @brief Parent of private session artifacts; empty uses the platform temporary directory. */
     std::string jit_artifact_dir;
-    std::size_t jit_jobs = 4;
+    std::size_t jit_jobs = defaultJitJobs();
     bool jit_keep_artifacts = false;
     bool jit_traces = false;
-    /** @brief Research-only S1/execution overlap; disabled by default and uses a non-additive timing model. */
-    bool jit_overlap_experiment = false;
+    /** @brief Overlap module builds with execution; off restores the additive barrier timing model. */
+    bool jit_overlap_experiment = true;
 
     /** @brief Empty selects the first enumerated GPU; otherwise require one case-insensitive name match. */
     std::string device_name;

@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "inputs": ["include/core/size_expression.h", "src/core/size_expression.cpp",
+             "test/olap_repair_analysis/memory", "test/olap_repair_analysis/test_main.h",
+             "test/olap_repair_analysis/positive_uint.h"],
+  "build": [
+    ["{cxx}", "-std=c++17", "-O0", "-g", "-UNDEBUG", "{flags}", "-I{root}/include",
+     "{root}/test/olap_repair_analysis/memory/test_ledger.cpp", "{root}/src/core/size_expression.cpp",
+     "-o", "{out}/ledger-checks"],
+    ["{cxx}", "-std=c++17", "-O0", "-g", "-UNDEBUG", "{flags}", "-I{root}/include",
+     "{root}/test/olap_repair_analysis/memory/allocation_observer.cpp",
+     "{root}/test/olap_repair_analysis/memory/test_observer.cpp", "{root}/src/core/size_expression.cpp",
+     "-pthread", "-o", "{out}/observer-checks"]
+  ],
+  "test": [["{out}/ledger-checks"], ["{out}/observer-checks", "{out}/allocations.jsonl"]],
+  "objects": ["{out}/ledger-checks", "{out}/observer-checks"],
+  "mutations": [
+    {"id":"growth-peak-underreported", "file":"test/olap_repair_analysis/memory/allocation_ledger.h",
+     "before":"std::max(value.peak, live)", "after":"std::min(value.peak, live)"},
+    {"id":"free-counted-as-allocation", "file":"test/olap_repair_analysis/memory/allocation_ledger.h",
+     "before":"value.live -= owner.bytes;", "after":"value.live += owner.bytes;"},
+    {"id":"duplicate-pointer-accepted", "file":"test/olap_repair_analysis/memory/allocation_ledger.h",
+     "before":"if (!pointer || owners_.count(pointer))", "after":"if (!pointer)"},
+    {"id":"wrong-kind-free-accepted", "file":"test/olap_repair_analysis/memory/allocation_ledger.h",
+     "before":"if (owner.kind != kind)", "after":"if (false)"},
+    {"id":"injected-refusal-repeats", "file":"test/olap_repair_analysis/memory/allocation_observer.cpp",
+     "before":"device_attempt_ == fail_", "after":"device_attempt_ >= fail_"},
+    {"id":"failed-allocation-counted-live", "file":"test/olap_repair_analysis/memory/allocation_observer.cpp",
+     "before":"if (status == pcudaSuccess) ledger_.allocated", "after":"if (true) ledger_.allocated"},
+    {"id":"successful-free-not-recorded", "file":"test/olap_repair_analysis/memory/allocation_observer.cpp",
+     "before":"ledger_.freed(pointer, kind)", "after":"0"},
+    {"id":"real-status-hidden", "file":"test/olap_repair_analysis/memory/allocation_observer.cpp",
+     "before":"write(\"allocate\", kind, status == pcudaSuccess ? *pointer : nullptr, bytes, status, injected);\n        return status;",
+     "after":"write(\"allocate\", kind, status == pcudaSuccess ? *pointer : nullptr, bytes, status, injected);\n        return pcudaSuccess;"}
+  ]
+}

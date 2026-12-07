@@ -196,7 +196,7 @@ static void partialReadiness() {
         }
     }
     HostCompiler compiler;ProcessModuleCache cache;ModuleCounters counters;ModuleBuildTiming timing;
-    for (size_t jobs:{size_t(0),size_t(5)}) rejects([&]{cache.prepareOverlapped(query,compiler,counters,timing,jobs,[](const KernelLookup&){});});
+    for (size_t jobs:{size_t(0),jitJobLimit()+1}) rejects([&]{cache.prepareOverlapped(query,compiler,counters,timing,jobs,[](const KernelLookup&){});});
     rejects([&]{cache.prepareOverlapped(query,compiler,counters,timing,1,{});});
     assert(cache.size()==0 && counters.compiler==0 && counters.module_codegen==0);
     for (unsigned mask=0;mask<16;++mask)
@@ -229,7 +229,7 @@ static void buildSequenceContract() {
     HostCompiler compiler;ModuleCounters counters;ModuleBuildTiming timing;
     const auto query=plan();
     const std::vector<KernelModuleSource> sources{generatePcudacode(query.plan.kernels[0],query.bodies[0],compiler.fingerprint())};
-    for (size_t jobs:{size_t(0),size_t(5)}) rejects([&]{ModuleBuildSequence invalid(compiler,sources,jobs,counters,timing);});
+    for (size_t jobs:{size_t(0),jitJobLimit()+1}) rejects([&]{ModuleBuildSequence invalid(compiler,sources,jobs,counters,timing);});
     compiler.fail=true;
     ModuleBuildSequence build(compiler,sources,1,counters,timing);
     rejects([&]{build.finish();});

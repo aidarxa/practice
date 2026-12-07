@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "inputs": ["include", "src/core", "src/storage", "deps", "test/olap_repair_analysis/having", "test/olap_repair_analysis/test_main.h"],
+  "build": [
+    ["{cxx}", "-std=c++17", "-O0", "-g", "-UNDEBUG", "{flags}", "-I{root}/include", "-I{root}/deps/include",
+     "{root}/test/olap_repair_analysis/having/variants.cpp", "{root}/test/olap_repair_analysis/having/test_variants.cpp",
+     "{root}/src/core/translator.cpp", "{root}/src/core/query_template.cpp", "{root}/src/core/optimizer_rules.cpp",
+     "{root}/src/core/visitor.cpp", "{root}/src/core/parameter_value.cpp", "{root}/src/core/expression_codegen.cpp",
+     "{root}/src/core/result_layout.cpp", "{root}/src/core/size_expression.cpp", "{root}/src/core/execution_plan.cpp",
+     "{root}/src/core/physical_planner.cpp", "{root}/src/core/content_hash.cpp", "{root}/src/core/code_symbols.cpp",
+     "{root}/src/core/module_codegen.cpp", "{root}/src/core/aggregate_codegen.cpp", "{root}/src/core/text_plan.cpp",
+     "{root}/src/core/text_plan_join.cpp", "{root}/src/core/text_plan_group.cpp", "{root}/src/core/text_plan_sort.cpp",
+     "{root}/src/core/text_plan_memory.cpp", "{root}/src/storage/ssb_dataset.cpp", "{root}/src/storage/text_column.cpp",
+     "-L{root}/deps/lib", "-Wl,-rpath,{root}/deps/lib", "-lsqlparser", "-o", "{out}/checks"]
+  ],
+  "test": [["{out}/checks"]],
+  "objects": ["{out}/checks"],
+  "mutations": [
+    {"id":"control-is-changed", "file":"test/olap_repair_analysis/having/variants.cpp",
+     "before":"if (variant == HavingVariant::Original) return result;", "after":"if (false) return result;"},
+    {"id":"nullable-accepted", "file":"test/olap_repair_analysis/having/variants.cpp",
+     "before":"!table.isColumnNullable(column.column_name)", "after":"true"},
+    {"id":"count-accepted", "file":"test/olap_repair_analysis/having/variants.cpp",
+     "before":"node.aggregates.front().isSum()", "after":"true"},
+    {"id":"binding-wrong-type", "file":"test/olap_repair_analysis/having/variants.cpp",
+     "before":"{DB_ARG_BUFFER, DB_TYPE_UINT64, DB_ACCESS_READ_WRITE, 0}", "after":"{DB_ARG_BUFFER, DB_TYPE_INT32, DB_ACCESS_READ_WRITE, 0}"},
+    {"id":"ambiguous-accepted", "file":"test/olap_repair_analysis/having/variants.cpp",
+     "before":"if (code.find(needle, at+needle.size()) != std::string::npos)", "after":"if (false)"},
+    {"id":"missing-flags-accepted", "file":"test/olap_repair_analysis/having/variants.cpp",
+     "before":"found->role != BufferRole::ResultValidity || found->type != DB_TYPE_UINT64",
+     "after":"false"},
+    {"id":"skip-producer-change", "file":"test/olap_repair_analysis/having/variants.cpp",
+     "before":"recordFlags(result);", "after":"(void)result;"},
+    {"id":"skip-index-workaround", "file":"test/olap_repair_analysis/having/variants.cpp",
+     "before":"preserveGroupIndices(result);", "after":"(void)result;"}
+  ]
+}

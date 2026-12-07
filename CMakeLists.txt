@@ -65,11 +65,12 @@ add_library(physical_execution STATIC
     src/core/text_plan_group.cpp
     src/core/text_plan_sort.cpp
     src/core/text_plan_memory.cpp
+    src/core/text_scratch_lifetime.cpp
 )
 target_include_directories(physical_execution PUBLIC include)
 target_link_libraries(physical_execution PUBLIC query_values)
 find_package(Threads REQUIRED)
-add_library(pcuda_modules STATIC src/core/module_compiler.cpp src/core/module_cache.cpp src/core/module_build.cpp src/core/config.cpp)
+add_library(pcuda_modules STATIC src/core/module_compiler.cpp src/core/module_cache.cpp src/core/module_build.cpp src/core/module_jobs.cpp src/core/config.cpp)
 target_link_libraries(pcuda_modules PUBLIC physical_execution ${CMAKE_DL_LIBS} Threads::Threads)
 
 if(CRYSTAL_BUILD_GPU)
@@ -213,6 +214,9 @@ add_dependencies(test_pcuda_text_gpu pcuda_jit_pch)
 add_executable(test_pcuda_text_resources test/pcuda_stage7_text/test_resources.cpp)
 target_link_libraries(test_pcuda_text_resources PRIVATE pcuda_text_fetch query_values)
 target_compile_options(test_pcuda_text_resources PRIVATE -UNDEBUG)
+add_executable(test_pcuda_workspace test/pcuda_jit_scheduling/test_workspace_gpu.cpp)
+target_link_libraries(test_pcuda_workspace PRIVATE pcuda_plan_runtime pcuda_text_fetch)
+target_compile_options(test_pcuda_workspace PRIVATE -UNDEBUG)
 endif()
 
 # --- Test target (AST → CodeGen, no SYCL) ---
@@ -362,7 +366,12 @@ add_executable(test_module_abi test/test_module_abi.cpp)
 target_include_directories(test_module_abi PRIVATE include)
 add_executable(test_execution_plan test/test_execution_plan.cpp)
 target_link_libraries(test_execution_plan PRIVATE physical_execution)
-foreach(test_target test_translator test_optimizer test_nullable_semantics test_sql_3vl test_query_template test_module_abi test_execution_plan)
+add_executable(test_text_plan_memory test/test_text_plan_memory.cpp
+    src/core/translator.cpp src/core/query_template.cpp src/core/visitor.cpp)
+target_include_directories(test_text_plan_memory PRIVATE deps/include)
+target_link_directories(test_text_plan_memory PRIVATE "${CMAKE_SOURCE_DIR}/deps/lib")
+target_link_libraries(test_text_plan_memory PRIVATE physical_execution sqlparser)
+foreach(test_target test_translator test_optimizer test_nullable_semantics test_sql_3vl test_query_template test_module_abi test_execution_plan test_text_plan_memory)
     target_compile_options(${test_target} PRIVATE -UNDEBUG)
     add_test(NAME ${test_target} COMMAND ${test_target})
 endforeach()
@@ -379,6 +388,10 @@ target_link_libraries(test_pcuda_modules PRIVATE pcuda_modules)
 target_compile_options(test_pcuda_modules PRIVATE -UNDEBUG)
 target_compile_definitions(test_pcuda_modules PRIVATE DB_TEST_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
 add_test(NAME test_pcuda_modules COMMAND test_pcuda_modules)
+add_executable(test_pcuda_jit_jobs test/pcuda_jit_scheduling/test_jobs.cpp)
+target_link_libraries(test_pcuda_jit_jobs PRIVATE pcuda_modules)
+target_compile_options(test_pcuda_jit_jobs PRIVATE -UNDEBUG)
+add_test(NAME test_pcuda_jit_jobs COMMAND test_pcuda_jit_jobs)
 add_executable(test_pcuda_runtime_contracts test/pcuda_stage6/test_contracts.cpp
     src/core/translator.cpp src/core/query_template.cpp src/core/optimizer_rules.cpp src/core/visitor.cpp)
 target_include_directories(test_pcuda_runtime_contracts PRIVATE include deps/include)

@@ -989,7 +989,103 @@ static void test_native_ssb_plan_schema() {
     }
 }
 
+/** @brief HAVING must receive the validity that its producer actually publishes. */
+static PlannedQuery nativePlanForSql(const std::string& sql, const std::shared_ptr<Catalog>& catalog) {
+    hsql::SQLParserResult ast;
+    const auto* statement = parseSQL(sql, ast);
+    assert(statement);
+    auto prepared = QueryTranslator{}.prepare(statement, *catalog);
+    prepared.query.plan = Optimizer{}.optimize(std::move(prepared.query.plan));
+    if (usesTextPlan(*prepared.query.plan, *catalog, prepared.query.parameter_schema))
+        return lowerTextPlan(*prepared.query.plan, *catalog, prepared.query.parameter_schema);
+    JITContext context;
+    context.parameter_schema = prepared.query.parameter_schema;
+    JITOperatorVisitor visitor(context, *catalog);
+    prepared.query.plan->accept(visitor);
+    return visitor.buildPhysicalPlan();
+}
+
+static void test_grouped_having_producer_validity_contract() {
+    const auto plan = nativePlanForSql(
+        "SELECT d_year,SUM(lo_revenue) FROM lineorder,ddate "
+        "WHERE lo_orderdate=d_datekey GROUP BY d_year HAVING SUM(lo_revenue)>1000000000000",
+        buildTestCatalog());
+    bool producer = false;
+    bool materializer = false;
+    for (size_t i = 0; i < plan.bodies.size(); ++i) {
+        if (plan.bodies[i].name == "AggregateSmallFusedMaterialize") {
+            materializer = true;
+            assert(plan.bodies[i].code.find("volatile std::uint64_t aggregate_indices[") != std::string::npos);
+        }
+        if (plan.bodies[i].code.find("local_agg_0[") == std::string::npos) continue;
+        producer = true;
+        assert(plan.bodies[i].code.find(
+            "db::atomic_set_valid_bit(d_result_validity, (unsigned long long)aggregate_group * 2 + 0)") != std::string::npos);
+        assert(plan.bodies[i].code.find(
+            "db::atomic_set_valid_bit(d_result_validity, (unsigned long long)aggregate_group * 2 + 1)") != std::string::npos);
+        const auto& arguments = plan.plan.kernels.at(i).arguments;
+        assert(std::any_of(arguments.begin(), arguments.end(), [](const auto& argument) {
+            return argument.name == "d_result_validity" && argument.schema.kind == DB_ARG_BUFFER &&
+                   argument.schema.type == DB_TYPE_UINT64 && argument.schema.access == DB_ACCESS_READ_WRITE;
+        }));
+    }
+    assert(producer && materializer);
+}
+
+/** @brief Source row IDs may be Int32; tuple counts/offsets and SQL values must not narrow. */
+static void test_text_source_row_id_width_contract() {
+    for (const uint64_t rows : {uint64_t{17}, uint64_t{INT32_MAX} + 1, uint64_t{INT32_MAX} + 2}) {
+        auto catalog = std::make_shared<Catalog>();
+        TableMetadata customer("CUSTOMER", {"c_custkey", "c_name"}, rows, false);
+        customer.setColumnStorage("c_name", {PhysicalEncoding::FixedText, 25});
+        catalog->pushTableMetadata(customer);
+        const auto query = nativePlanForSql("SELECT c_name FROM customer WHERE c_name>'A'", catalog);
+        const auto type = rows <= uint64_t{INT32_MAX} + 1 ? DB_TYPE_INT32 : DB_TYPE_UINT64;
+        bool compact = false;
+        for (size_t i = 0; i < query.bodies.size(); ++i) {
+            if (query.bodies[i].name.find("text_compact_") != 0) continue;
+            compact = true;
+            bool output = false;
+            for (const auto& argument : query.plan.kernels.at(i).arguments) {
+                if (query.bodies[i].code.find(argument.name + "[p]=") == std::string::npos) continue;
+                output = true;
+                assert(argument.schema.kind == DB_ARG_BUFFER && argument.schema.type == type);
+            }
+            assert(output);
+        }
+        assert(compact);
+    }
+}
+
+/** @brief A direct Text grouping cannot contain more distinct source keys than source rows. */
+static void test_text_group_source_row_capacity_contract() {
+    auto catalog = std::make_shared<Catalog>();
+    TableMetadata customer("CUSTOMER", {"c_custkey", "c_region"}, 17, false);
+    customer.setColumnStorage("c_region", {PhysicalEncoding::FixedText, 12});
+    catalog->pushTableMetadata(customer);
+    catalog->pushTableMetadata(TableMetadata("LINEORDER", {"lo_custkey", "lo_revenue"}, 1000, true));
+    const auto query = nativePlanForSql(
+        "SELECT c_region,SUM(lo_revenue) FROM lineorder,customer "
+        "WHERE lo_custkey=c_custkey GROUP BY c_region", catalog);
+    PlanScalars values;
+    for (const auto& step : query.plan.steps) {
+        if (const auto* scalar = std::get_if<SetScalar>(&step.operation)) values[scalar->name] = 1000;
+        if (const auto* prefix = std::get_if<DevicePrefix>(&step.operation)) values[prefix->total] = 1000;
+    }
+    bool capacity = false;
+    for (const auto& step : query.plan.steps) {
+        const auto* scalar = std::get_if<SetScalar>(&step.operation);
+        if (!scalar || scalar->name.find("text_group_capacity_") != 0) continue;
+        capacity = true;
+        assert(scalar->value.evaluate(values) == 34);
+    }
+    assert(capacity);
+}
+
 int main() {
+    test_grouped_having_producer_validity_contract();
+    test_text_source_row_id_width_contract();
+    test_text_group_source_row_capacity_contract();
     test_native_ssb_plan_schema();
     test_value_free_cross_plan_modules();
     test_text_parameterized_physical_plan();

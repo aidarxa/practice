@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "inputs": ["include", "src/core", "src/storage", "deps", "test/olap_repair_analysis/memory", "test/olap_repair_analysis/test_main.h"],
+  "build": [
+    ["{cxx}", "-std=c++17", "-O0", "-g", "-UNDEBUG", "{flags}", "-I{root}/include", "-I{root}/deps/include",
+     "{root}/test/olap_repair_analysis/memory/plan_policy.cpp", "{root}/test/olap_repair_analysis/memory/test_policy.cpp",
+     "{root}/src/core/translator.cpp", "{root}/src/core/query_template.cpp", "{root}/src/core/optimizer_rules.cpp",
+     "{root}/src/core/visitor.cpp", "{root}/src/core/parameter_value.cpp", "{root}/src/core/expression_codegen.cpp",
+     "{root}/src/core/result_layout.cpp", "{root}/src/core/size_expression.cpp", "{root}/src/core/execution_plan.cpp",
+     "{root}/src/core/physical_planner.cpp", "{root}/src/core/content_hash.cpp", "{root}/src/core/code_symbols.cpp",
+     "{root}/src/core/module_codegen.cpp", "{root}/src/core/aggregate_codegen.cpp", "{root}/src/core/text_plan.cpp",
+     "{root}/src/core/text_plan_join.cpp", "{root}/src/core/text_plan_group.cpp", "{root}/src/core/text_plan_sort.cpp",
+     "{root}/src/core/text_plan_memory.cpp", "{root}/src/storage/ssb_dataset.cpp", "{root}/src/storage/text_column.cpp",
+     "-L{root}/deps/lib", "-Wl,-rpath,{root}/deps/lib", "-lsqlparser", "-o", "{out}/checks"]
+  ],
+  "test": [["{out}/checks"]],
+  "objects": ["{out}/checks"],
+  "mutations": [
+    {"id":"source-rows-overflow-narrows", "file":"test/olap_repair_analysis/memory/plan_policy.cpp",
+     "before":"compact && source_rows <= limit", "after":"compact && source_rows >= limit"},
+    {"id":"width-also-changes-control", "file":"test/olap_repair_analysis/memory/plan_policy.cpp",
+     "before":"return compact && source_rows <= limit", "after":"return source_rows <= limit"},
+    {"id":"last-valid-int32-id-is-rejected", "file":"test/olap_repair_analysis/memory/plan_policy.cpp",
+     "before":"source_rows <= limit", "after":"source_rows < limit"},
+    {"id":"release-before-generation-exists", "file":"test/olap_repair_analysis/memory/plan_policy.cpp",
+     "before":"return last < point.step;", "after":"return last <= point.step;"},
+    {"id":"forget-copy-source", "file":"test/olap_repair_analysis/memory/plan_policy.cpp",
+     "before":"return {op.source, op.destination};", "after":"return {op.destination};"},
+    {"id":"forget-kernel-inputs", "file":"test/olap_repair_analysis/memory/plan_policy.cpp",
+     "before":"if (const auto* name = std::get_if<std::string>(&argument.value))", "after":"if (const auto* name = static_cast<const std::string*>(nullptr))"},
+    {"id":"numeric-discard-enabled", "file":"test/olap_repair_analysis/memory/plan_policy.cpp",
+     "before":"enabled_(enabled && textLowering(plan))", "after":"enabled_(enabled)"},
+    {"id":"wrong-group-bound", "file":"test/olap_repair_analysis/memory/plan_policy.cpp",
+     "before":"checkedSizeMultiply(rows, 2)", "after":"checkedSizeMultiply(rows, 1)"},
+    {"id":"minimum-is-maximum", "file":"test/olap_repair_analysis/memory/plan_policy.cpp",
+     "before":"minimum(capacity->value, SizeExpr{*bound})", "after":"maximum(capacity->value, SizeExpr{*bound})"},
+    {"id":"cursor-advances-after-rejected-order", "file":"test/olap_repair_analysis/memory/plan_policy.cpp",
+     "before":"const auto& point = points_.at(next_);", "after":"const auto& point = points_.at(next_++);"},
+    {"id":"ambiguous-group-capacity-accepted", "file":"test/olap_repair_analysis/memory/plan_policy.cpp",
+     "before":"if (capacity) throw std::runtime_error(\"Ambiguous Text group capacity in M1 experiment\");",
+     "after":"if (false) throw std::runtime_error(\"Ambiguous Text group capacity in M1 experiment\");"}
+  ]
+}

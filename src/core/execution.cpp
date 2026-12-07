@@ -360,6 +360,7 @@ void QueryEngine::executeQuery(const std::string& sql, ExecutionContext* ctx) {
     const auto engine_start = Clock::now();
     if (sql.empty()) throw std::runtime_error("Empty query");
     if (!ctx || !ctx->runtime_) throw std::runtime_error("missing PCUDA execution context");
+    QueryWorkspaceGuard cleanup(*ctx);
     ctx->resetForQuery();
     const bool overlap=ctx->config_.jit_overlap_experiment;
     if (overlap) ctx->timing_.model="pcuda-modules-overlap-exp-v1";

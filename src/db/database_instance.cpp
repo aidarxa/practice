@@ -3,6 +3,7 @@
 #include "crystal/utils.h"
 #include "core/pcuda_services.h"
 #include "core/text_fetch.h"
+#include "core/pcuda_plan_runtime.h"
 
 #include <iostream>
 #include <iomanip>
@@ -143,6 +144,7 @@ QueryResult DatabaseInstance::executeQuery(const std::string& sql) {
 
 QueryResult DatabaseInstance::executeQuery(const std::string& sql, const QueryFetchOptions& fetch_options) {
     const auto total_query_start = Clock::now();
+    QueryWorkspaceGuard cleanup(*ctx_);
 
     // QueryEngine::executeQuery самостоятельно вызовет ensureCapacity и zero
     // на основе рассчитанного expected_result_size_.

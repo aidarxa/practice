@@ -1,8 +1,10 @@
 #include "core/pcuda_plan_runtime.h"
 #include "core/module_contract_v2.h"
 #include "core/pcuda_plan_services.h"
+#include "core/text_plan_memory.h"
 #include <limits>
 #include <algorithm>
+#include <exception>
 #include <stdexcept>
 
 namespace db {
@@ -38,6 +40,11 @@ public:
         context_.runtime_->activate();
         context_.runtime_->setMemoryPolicy(context_.config_);
     }
+    ~PcudaplanBackend() noexcept {
+        // executePlan drains before returning or unwinding; allocation RAII also
+        // waits before free. Do not retain the last generation into the next run.
+        if (releases_.enabled()) context_.plan_scratch_buffers_.clear();
+    }
     BufferView resolve(const PlanBuffer&) override;
     BufferView ensure(const PlanBuffer&,uint64_t) override;
     void fill(void* p,uint8_t value,size_t bytes) override {context_.runtime_->fillAsync(p,value,bytes);}
@@ -62,6 +69,7 @@ private:
     const LoadedKernels* kernels_;
     const KernelLookup* ready_;
     const ParameterValues& parameters_;
+    text_plan::ScratchReleaseCursor releases_{plan_};
     std::vector<uint64_t> parameter_offsets_;
     bool text_uploaded_ = false;
     std::unordered_map<std::string,std::unique_ptr<DynamicDeviceBuffer<uint8_t>>> temporary_;
@@ -100,6 +108,7 @@ BufferView PcudaplanBackend::resolve(const PlanBuffer& buffer) {
 BufferView PcudaplanBackend::ensure(const PlanBuffer& buffer,uint64_t elements) {
     const auto bytes=hostSize(checkedSizeMultiply(elements,abi2::kernelTypeBytes(buffer.type)));
     auto& map=context_.config_.reuse_scratch_buffers?context_.plan_scratch_buffers_:temporary_;
+    for (const auto& name : releases_.beforeEnsure(buffer.name)) map.erase(name);
     auto& allocation=map[buffer.name];
     if (!allocation) allocation=std::make_unique<DynamicDeviceBuffer<uint8_t>>(context_.runtime_,0);
     allocation->ensureCapacity(bytes);
@@ -182,26 +191,45 @@ void retainWorkspace(ExecutionContext& context,const std::string& identity) {
     if (context.active_plan_identity_==identity) return;
     // Previous execution/fetch is complete. RAII also drains before release on an
     // exceptional earlier exit; no outstanding view escapes into CPU QueryResult.
-    context.plan_scratch_buffers_.clear();
-    context.result_column_storage_.clear();
-    context.result_buffer_=std::make_unique<DynamicDeviceBuffer<unsigned long long>>(context.runtime_,0);
-    context.result_validity_buffer_=std::make_unique<DynamicDeviceBuffer<uint64_t>>(context.runtime_,0);
+    discardPcudaplanWorkspace(context);
     context.active_plan_identity_=identity;
 }
 } // namespace
+void discardPcudaplanWorkspace(ExecutionContext& context) noexcept {
+    if (context.runtime_) context.runtime_->waitNoThrow();
+    context.plan_scratch_buffers_.clear();
+    context.scratch_i32_buffers_.clear();
+    context.scratch_u64_buffers_.clear();
+    context.prefix_service_.reset();
+    context.text_fetch_.reset();
+    context.text_parameter_arena_.reset();
+    context.result_column_storage_.clear();
+    context.result_buffer_.reset();
+    context.result_validity_buffer_.reset();
+    context.active_plan_identity_.clear();
+}
+QueryWorkspaceGuard::QueryWorkspaceGuard(ExecutionContext& context) noexcept
+    : context_(context),exceptions_(std::uncaught_exceptions()) {}
+QueryWorkspaceGuard::~QueryWorkspaceGuard() noexcept {
+    if (std::uncaught_exceptions()>exceptions_) discardPcudaplanWorkspace(context_);
+}
 void preparePcudaplanResult(ExecutionContext& context,size_t elements,const std::string& plan_identity) {
-    if (!context.runtime_ || !context.result_buffer_ || !context.result_validity_buffer_) throw std::runtime_error("missing PCUDA runtime/result storage");
-    context.runtime_->setMemoryPolicy(context.config_);
+    if (!context.runtime_) throw std::runtime_error("missing PCUDA runtime");
     retainWorkspace(context,plan_identity);
+    context.runtime_->setMemoryPolicy(context.config_);
+    if (!context.result_buffer_) context.result_buffer_=std::make_unique<DynamicDeviceBuffer<unsigned long long>>(context.runtime_,0);
+    if (!context.result_validity_buffer_) context.result_validity_buffer_=std::make_unique<DynamicDeviceBuffer<uint64_t>>(context.runtime_,0);
     context.result_buffer_->ensureCapacity(elements);
     context.ensureResultValidityCapacity(elements,false);
 }
 void executePcudaplan(const ExecutionPlan& plan,const ParameterValues& values,const LoadedKernels& kernels,ExecutionContext& context) {
+    QueryWorkspaceGuard cleanup(context);
     PcudaplanBackend backend(context,plan,values,&kernels);
     context.tuple_size_=plan.tuple_size;
     executePlan(plan,backend,values);
 }
 void executePcudaplan(const ExecutionPlan& plan,const ParameterValues& values,const KernelLookup& ready,ExecutionContext& context) {
+    QueryWorkspaceGuard cleanup(context);
     PcudaplanBackend backend(context,plan,values,nullptr,&ready);
     context.tuple_size_=plan.tuple_size;
     executePlan(plan,backend,values);

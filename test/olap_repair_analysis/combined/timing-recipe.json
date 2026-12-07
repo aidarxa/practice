@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "inputs": ["include", "deps/include", "test/olap_repair_analysis/combined",
+             "test/olap_repair_analysis/rowrefs"],
+  "build": [
+    ["{cxx}", "-std=c++17", "-O0", "-g", "-UNDEBUG", "{flags}", "-I{root}/include", "-I{root}/deps/include",
+     "{root}/test/olap_repair_analysis/combined/timing_record.cpp",
+     "{root}/test/olap_repair_analysis/combined/test_timing.cpp", "-o", "{out}/checks"]
+  ],
+  "test": [["python3", "-B", "{root}/test/olap_repair_analysis/combined/check_timing.py", "{out}/checks", "{out}"]],
+  "objects": ["{out}/checks"],
+  "mutations": [
+    {"id":"summary-replaced-by-engine", "file":"test/olap_repair_analysis/combined/timing_record.cpp",
+     "before":"<< t.total_query_ms", "after":"<< t.engine_ms"},
+    {"id":"execute-replaced-by-fetch", "file":"test/olap_repair_analysis/combined/timing_record.cpp",
+     "before":"<< t.generated_execute_ms", "after":"<< t.host_fetch_ms"},
+    {"id":"compile-wall-replaced-by-user", "file":"test/olap_repair_analysis/combined/timing_record.cpp",
+     "before":"<< b.compile_wall_ms", "after":"<< b.compile_user_ms"},
+    {"id":"logical-count-replaced-by-window", "file":"test/olap_repair_analysis/combined/timing_record.cpp",
+     "before":"<< result.row_count", "after":"<< result.materialized_row_count"},
+    {"id":"large-counter-rounded", "file":"test/olap_repair_analysis/combined/timing_record.cpp",
+     "before":"<< e.symbols", "after":"<< static_cast<double>(e.symbols)"}
+  ]
+}

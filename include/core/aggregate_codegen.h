@@ -24,4 +24,9 @@ private:
 /** @brief Emit one fused scalar aggregation, with a validity count independent of its numeric identity. */
 std::string emitScalarAggregate(const AggregateNode& node, const ParameterSchema& schema,
                                 const std::vector<ExpressionCode>& inputs);
+/** @brief Called only for a block with non-null inputs; sparse eligibility proves nonnullable keys. */
+std::string emitGroupedLocalValidity(const AggregateNode& node, int storage_width,
+                                     size_t aggregate_slot, bool skip_hot_validity);
+/** @brief Preserve UInt64 group indices under the installed GPU compiler's HAVING lowering. */
+std::string emitAggregateIndexArray(const AggregateNode& node, uint64_t elements);
 } // namespace db
