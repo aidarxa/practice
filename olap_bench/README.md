@@ -1,5 +1,7 @@
 # Crystal-SYCL OLAP benchmark suite
 
+[Методика для практики: холодный запуск, горячие повторы и длинная сессия в Crystal-PCUDA, ClickHouse, DuckDB и HeavyDB](METHODOLOGY.md).
+
 This benchmark suite is organized by OLAP functionality class. It contains two categories of SQL:
 
 - `current`: expected to run on the current engine.

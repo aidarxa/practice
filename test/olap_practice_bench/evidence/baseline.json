@@ -1,0 +1,1997 @@
+{
+  "version": "olap-practice-1cold-3hot-v1",
+  "source_directory": "build/olap-practice-bench/run-20261209-v1",
+  "timing_model": "pcuda-modules-overlap-exp-v1",
+  "jobs": 12,
+  "overlap": true,
+  "reuse": true,
+  "traces": false,
+  "output_limit": "all",
+  "outcomes": {
+    "executed": 320,
+    "memory-rejected": 10
+  },
+  "correctness": {
+    "oracle-pass": 270,
+    "execution-only": 50,
+    "no-result": 10
+  },
+  "ssb_checks": {
+    "oracle-pass": 65
+  },
+  "attempts": 330,
+  "processes": 67,
+  "hot_without_module_work": 192,
+  "native_build_statuses": {
+    ".compile.status": {
+      "count": 635,
+      "statuses": {
+        "0": 635
+      }
+    },
+    ".link.status": {
+      "count": 635,
+      "statuses": {
+        "0": 635
+      }
+    }
+  },
+  "protected_sha256": {
+    "/home/aidar/Проекты/practice/build/pcuda-release/bench/loader/ssb_reference": "4baf3041573d23354c2fe89363a9869547bc3184304f07ed45caa435ab971c91",
+    "/home/aidar/Проекты/practice/build/pcuda-release/db_cli": "1a2a29d326fefdd20495262af23226f2a2737684a54d60d6e59e22d68777bce3",
+    "/home/aidar/Проекты/practice/build/pcuda-release/pcuda-jit/jit_headers.pch": "c93376201ab210f7517a2d765388c707cbedf7f4ad119b7e6c96dd7dbb3be47a",
+    "/home/aidar/Проекты/practice/build/pcuda-release/pcuda-jit/toolchain.manifest": "0843231081e2ede3db6762e32962343ac14b3815b0fd699d0a8426a702ae99fd",
+    "/home/aidar/Проекты/practice/cmake/install_pcuda_jit.cmake.in": "8e3a575d9e810416037f6bc4548250a8701bb04293ab98057e4adcf64b49a04b",
+    "/home/aidar/Проекты/practice/cmake/pcuda_jit.cmake": "788c270b339d874103e1f55f5b0520d116c906b8160d5df5213dc2c252f771b0",
+    "/home/aidar/Проекты/practice/crystal.conf": "dd2ff7f78e67ee62644abc1bbf6c74a2a2fc321bdd7a014dbf34c327b265aa81",
+    "/home/aidar/Проекты/practice/data/ssb/sf10/CUSTOMER0": "5f1574dc752808007fbb7c331b134fd72c0a0569c6205009b862d9a22c89cfbc",
+    "/home/aidar/Проекты/practice/data/ssb/sf10/CUSTOMER1": "a93a16342bc5c569e63c54ed368d6d9bc09e1bda9b49f5c2841cd61980cf7740",
+    "/home/aidar/Проекты/practice/data/ssb/sf10/CUSTOMER2": "d6300f8af737ca743bc83a144743c8bb032163155af0806f7a52f793424383cc",
+    "/home/aidar/Проекты/practice/data/ssb/sf10/CUSTOMER3": "7112b1c05e7d73311af6c7a4789efcaf6595a5a88e55385092f815c1027c22e1",
+    "/home/aidar/Проекты/practice/data/ssb/sf10/CUSTOMER4": "32e6c797471cf18137721908c308eeb0de3d1c0b7d0f5c2f5aba697d98364160",
+    "/home/aidar/Проекты/practice/data/ssb/sf10/CUSTOMER5": "4fcf81682ae5e12536aea9646a15b520cb90d52f6fa9b50b0ce3b126f5df33be",
+    "/home/aidar/Проекты/practice/data/ssb/sf10/CUSTOMER6": "c6d7870180bb1c1493f4ba8ca696ed51c1f8fafaef80fdcc7ac140bdb52fe0dc",
+    "/home/aidar/Проекты/practice/data/ssb/sf10/CUSTOMER7": "9295ab9917cfa96388bc31d8e44d6c2fab748848613606cc33ba55c63c78f1a4",
+    "/home/aidar/Проекты/practice/data/ssb/sf10/DDATE0": "cec196013e7c916e9512a22c0d9ec115ed3932d2126e0b6b4ea21d183990d369",
+    "/home/aidar/Проекты/practice/data/ssb/sf10/DDATE1": "b7b8f2c614ea7c6a2f9560cbf1424475db478759e5629e89c25a560d5606e056",
+    "/home/aidar/Проекты/practice/data/ssb/sf10/DDATE10": "fdc62b5b154170663df4ddc85f4b931978c71a8c8d063bc4071bc1c25fe1ed46",
+    "/home/aidar/Проекты/practice/data/ssb/sf10/DDATE11": "f276fc28419535580c5c590b5991755b07379647a98c1c860b46b09e572d799e",
+    "/home/aidar/Проекты/practice/data/ssb/sf10/DDATE12": "515c4f662ff47a966f317652219b1c8956bcf19bc3a50fcda16bfcc2a619456d",
+    "/home/aidar/Проекты/practice/data/ssb/sf10/DDATE13": "09ed4458afcb33d1138c06ed352e05c3bc0908e71a9989403fbebb5b28bba45f",
+    "/home/aidar/Проекты/practice/data/ssb/sf10/DDATE14": "6c9475b60809b9a3cb88bdac8f380dbdcb2414890a02f644f4a61557be808cc1",
+    "/home/aidar/Проекты/practice/data/ssb/sf10/DDATE15": "b667fe40e2e18eb3b8f4d373ce3617e726c39aad97828478228ea52af7078a82",
+    "/home/aidar/Проекты/practice/data/ssb/sf10/DDATE16": "43154f0e9cfcdeaeb7b1355b6cdef7b4bd3ea4c2222fbdfbfcfd4e8d7cdb91fb",
+    "/home/aidar/Проекты/practice/data/ssb/sf10/DDATE2": "a848efcd1b6cdf914d100304c0cdcdf47890c758edc99f7f14cc6a59c9089ed9",
+    "/home/aidar/Проекты/practice/data/ssb/sf10/DDATE3": "5f0954d452562759d5b5af0b8379ad157b22a98a651983fe519d55c7b59e2812",
+    "/home/aidar/Проекты/practice/data/ssb/sf10/DDATE4": "4649b2a3afeba22a94f89ba9977646a09a9481f9f1e183d7e75601b2c60ae41f",
+    "/home/aidar/Проекты/practice/data/ssb/sf10/DDATE5": "5ff7bfaaac22cfb10e2fa5011bcb993cc066ba8b9019fb461cbdec396782a85a",
+    "/home/aidar/Проекты/practice/data/ssb/sf10/DDATE6": "0ca21056edb04eb67d29fa9bb6f7f7cd47e124af049a3a80ddc66165f61e254e",
+    "/home/aidar/Проекты/practice/data/ssb/sf10/DDATE7": "55347711718a6c41d05430ae24c0ffe907674097a670910e9caa74c9ca2a01c8",
+    "/home/aidar/Проекты/practice/data/ssb/sf10/DDATE8": "9f6e21aa68979342bad24caae17c579756ca2fcddb732f62d33ee0a9288388aa",
+    "/home/aidar/Проекты/practice/data/ssb/sf10/DDATE9": "e6235214a7ad18b8cf8a21ff37a4c7c0ec3e5a697e4b056490188eff85c102e0",
+    "/home/aidar/Проекты/practice/data/ssb/sf10/LINEORDER0": "a38a2bef018cd20db4c9c5dd5843dd71f47af669326c0de1d5458487c7b3306e",
+    "/home/aidar/Проекты/practice/data/ssb/sf10/LINEORDER1": "20d3fdaab4bda47d3103cd8117fbcf89141191ae0adb821e62b28eb1403e8dfe",
+    "/home/aidar/Проекты/practice/data/ssb/sf10/LINEORDER10": "46bff27a35681d85035054c56dc4d8be4e705409a116a35a8b64f4471e6ea271",
+    "/home/aidar/Проекты/practice/data/ssb/sf10/LINEORDER11": "1b332c19e17479ed474d17d3bb0b3dabff81b6eb574ec9802d300ba05abb5ed4",
+    "/home/aidar/Проекты/practice/data/ssb/sf10/LINEORDER12": "5a65c3668eea599b53b525569f047be35e1dc109f714519d784bc3ef12d63311",
+    "/home/aidar/Проекты/practice/data/ssb/sf10/LINEORDER13": "7c87c7089a08ad5a18a3f291b4edbba076ef7f74f03a786cfd34394df4f31415",
+    "/home/aidar/Проекты/practice/data/ssb/sf10/LINEORDER14": "809d52799974c723cc03d1e88c2065a77148cc9a6c9aacf1a946972a9108edd2",
+    "/home/aidar/Проекты/practice/data/ssb/sf10/LINEORDER15": "548835d00e7f6d7ad18a6626c7af633f5bba89448804c243586bbd5a37d1ab3f",
+    "/home/aidar/Проекты/practice/data/ssb/sf10/LINEORDER16": "8f27b0b91611a6157a1a8bd0fb0d220a21d84225ddb857b48c8e4d43e96f3736",
+    "/home/aidar/Проекты/practice/data/ssb/sf10/LINEORDER2": "e5398f4e283a4a1b070de0dcd423fdeb857ec3b09e5fde60e0dd0bfb5abbce0a",
+    "/home/aidar/Проекты/practice/data/ssb/sf10/LINEORDER3": "9cab06d2382e7d4b2b564aa1f1b916ebdb6636eda9f28913133c50b3fc006d30",
+    "/home/aidar/Проекты/practice/data/ssb/sf10/LINEORDER4": "6400a66238274e192eeedf426d2b5fb7048b2f2006828118da6f028febb3b20c",
+    "/home/aidar/Проекты/practice/data/ssb/sf10/LINEORDER5": "bbc106818f4c1fc00b279fc5df67ce0a445cd6adcffb0b74391100d656c117d4",
+    "/home/aidar/Проекты/practice/data/ssb/sf10/LINEORDER6": "2b30abb6c84059448f84cc1d7488468b2476e83229fd038e578c828d030115be",
+    "/home/aidar/Проекты/practice/data/ssb/sf10/LINEORDER7": "a5d2090544cd237f99ec1cc3c05fae58c06d8b6c844ac5254aa256502c1383f9",
+    "/home/aidar/Проекты/practice/data/ssb/sf10/LINEORDER8": "6736a0c679321e686d7ee3e7d925dcc555a293db947c523db49a5d725b114fbb",
+    "/home/aidar/Проекты/practice/data/ssb/sf10/LINEORDER9": "37545833ce44b0c99297497b37fca3cd2f836597397ed536da47d79d65174e65",
+    "/home/aidar/Проекты/practice/data/ssb/sf10/PART0": "37a23683bbd54f27d1845b533573d9640a2645e9de6f195668f97c81d90cbd05",
+    "/home/aidar/Проекты/practice/data/ssb/sf10/PART1": "dd52fd855138d5f31a30923068b65649ef5122cb54772c744c41c376b07c290b",
+    "/home/aidar/Проекты/practice/data/ssb/sf10/PART2": "8ec368b0c8726156ecc8394d763d58ace1b6b031792dffefe6c4000481f88e7d",
+    "/home/aidar/Проекты/practice/data/ssb/sf10/PART3": "303a3dc2e100f83c55b7f06a55d3b77884afe2a0f5a5e1e15d782b20d41353f4",
+    "/home/aidar/Проекты/practice/data/ssb/sf10/PART4": "f4b3d318f6367606ede79415d9c965f86084cf850628da85c96d3012c102d7d7",
+    "/home/aidar/Проекты/practice/data/ssb/sf10/PART5": "8beae888c66ce1e4b481a6102b3efcd7f21012d1d2d1a9f508da34b57ed6bcc9",
+    "/home/aidar/Проекты/practice/data/ssb/sf10/PART6": "42a98afd1cf93ad9568dbec248b83e4b6fb42e46f8b92325f752e745f91ebebc",
+    "/home/aidar/Проекты/practice/data/ssb/sf10/PART7": "82b02967c7f01ce087f256ff515772296b888c6dea00fe4bd5fa6e3e7bb655ca",
+    "/home/aidar/Проекты/practice/data/ssb/sf10/PART8": "6c2f6625c504359f17f26255784a38d0c6f523956fdc2d6fccf7b3fbd4ee5f1e",
+    "/home/aidar/Проекты/practice/data/ssb/sf10/SUPPLIER0": "03e94c651b539796ff1ccfbc5381baae44adac14f1f3d42c2e012e7478909d83",
+    "/home/aidar/Проекты/practice/data/ssb/sf10/SUPPLIER1": "33f3dee8e60771410e337098450c957921bd6eb5758efe46a92beb9c04c6ceea",
+    "/home/aidar/Проекты/practice/data/ssb/sf10/SUPPLIER2": "b07c4d7149c76becaef14693296de8649f15f0dfb99e40824591b69918bb23bd",
+    "/home/aidar/Проекты/practice/data/ssb/sf10/SUPPLIER3": "b3c93053aa1b06a94fe2c8b3cbdd1d9a14bdbc410c20e0bfbb3dfd37ff22d12b",
+    "/home/aidar/Проекты/practice/data/ssb/sf10/SUPPLIER4": "5fad49d492428790850311ff8a7f6cfe3b2048c0e3c506c87ccf1803807fafa4",
+    "/home/aidar/Проекты/practice/data/ssb/sf10/SUPPLIER5": "5dbc470ae7fb6cb5bed2d1c3ca1655578f6b1d9a54018618465f343a7aefbbce",
+    "/home/aidar/Проекты/practice/data/ssb/sf10/SUPPLIER6": "1bef9f53c70493f2de694d9f83f3a277a8267d63a421113c8737343bc67d7dbd",
+    "/home/aidar/Проекты/practice/data/ssb/sf10/dataset.manifest": "0fea1e269af2e3689357f5709af3dd3976a785cc536bb79d99eae2653d4016a5",
+    "/home/aidar/Проекты/practice/deps/lib/libsqlparser.so": "36796d47a0bb8c8e96004a85b43751b5ad688cf9ab67151517b10c550e8c6935",
+    "/home/aidar/Проекты/practice/include/cli/meta_command_handler.h": "52d8c0942f68b2ac27916a252887b8f97382901184dccd9dd90d9c8567ed5691",
+    "/home/aidar/Проекты/practice/include/cli/session_context.h": "0a069b6bc44905ec365ead6a4b50839f9e599bc97a2c96ee538380c0bb687edf",
+    "/home/aidar/Проекты/practice/include/cli/sql_input.h": "d588a1a83d7b19d37cd8ad1caa2392c1eb822de241cfc1cd5fc98c2896de2e07",
+    "/home/aidar/Проекты/practice/include/cli/startup_timing.h": "a34ec04d274e546470731f9a010ae69f2a57be7942f6aecc98052154643f0f97",
+    "/home/aidar/Проекты/practice/include/cli/terminal_app.h": "0c0f80fd09006ba7abc331d8a96e15fec4ca92f5b38baf1060eee0212b8d13b9",
+    "/home/aidar/Проекты/practice/include/cli/text_format.h": "db273087ce501058deaebf7fcdbf86f431c01c088d72df7d5b49c6f84c8b8986",
+    "/home/aidar/Проекты/practice/include/core/aggregate_codegen.h": "0e9853709345ad65fc63505c32201df55c3c6c7c130a78bcf3484d81ce0dab75",
+    "/home/aidar/Проекты/practice/include/core/aggregate_numeric.h": "4dd100125bbb7f75f76c476c36847a4e5cb4c576e8af1842e03492630cb11624",
+    "/home/aidar/Проекты/practice/include/core/catalog_cache.h": "48c355d3da765ea21a8b1f23483376f18d0e7b51b31d0eee9755329a049dbbcf",
+    "/home/aidar/Проекты/practice/include/core/code_symbols.h": "49fdb0556ced4660278c26bb27bdd2a281015a11919a70f04eb34a31fa88cd7b",
+    "/home/aidar/Проекты/practice/include/core/config.h": "28122efca8db53cb6c892d5d4c6a90355faefb3f6d791514f982c1df4722a0cf",
+    "/home/aidar/Проекты/practice/include/core/content_hash.h": "138da464fc7c8fe6adc7f6fc72e2b934efe605af2a532b815566f380285c9d1a",
+    "/home/aidar/Проекты/practice/include/core/device_atomics.h": "f94091413f528821a0505a281a5dfdd013e5219ac30e50f60de8527b53c99220",
+    "/home/aidar/Проекты/practice/include/core/device_buffer.h": "97008a740b7374484bc3e8150788e5c09876b62c5e7e5af3981b8c7bea794e18",
+    "/home/aidar/Проекты/practice/include/core/execution.h": "bbfa7317b65a430ff2928a84bdb60f9f08564426256d709b4a973e7ffb3351fc",
+    "/home/aidar/Проекты/practice/include/core/execution_plan.h": "e96e776e21be2427c107e2cf709ef4c008793c8f29d9630bfef5827c2446b963",
+    "/home/aidar/Проекты/practice/include/core/expression_codegen.h": "3a12c294f963c045e61bf8ebc18751952583dedb8f79ee11182aa0964a45d69a",
+    "/home/aidar/Проекты/practice/include/core/expressions.h": "a323617ef92f2c9266e86c537ede3f1bcfc9c7befe0af15d050b01c89b6e1f7c",
+    "/home/aidar/Проекты/practice/include/core/inline_math.h": "adf07fc1024bf3890558bbe11da04a51f73caae6df0c7321d567821887f46380",
+    "/home/aidar/Проекты/practice/include/core/jit_jobs.h": "be1605e1a5cafe0cbb1f314d6f0870c5b0ce8bb9da692bab531f0ea97f5f61a3",
+    "/home/aidar/Проекты/practice/include/core/legacy_plan_runtime.h": "0ca88141c83b9676532581026c72e89118d372bfd33645bb4eff5f16779fb073",
+    "/home/aidar/Проекты/practice/include/core/legacy_queue.h": "26b3a03aeebd5daa9e8707c5ee150c8254eb658d74357d7303e49073f67b02eb",
+    "/home/aidar/Проекты/practice/include/core/memory.h": "9e7723fcdd68098ffbaeef668c620d36b396f7c66f27e58d960d7d2c9f8a8dab",
+    "/home/aidar/Проекты/practice/include/core/memory_guard.h": "00e18b243c3262399cd1c3c9184372868a9520a7c9d86bd40e81545df58f60e6",
+    "/home/aidar/Проекты/practice/include/core/module_abi.h": "13443df157f598a50d53437ea989fa0280f8a3838fc66b96b8a1d399e59aee5e",
+    "/home/aidar/Проекты/practice/include/core/module_abi_v2.h": "6f0edef2a17cfc5cf4171edcc8572227ada4db5562b1342ed0793894ddb47370",
+    "/home/aidar/Проекты/practice/include/core/module_build.h": "b390664c2b641cb24215e2225991292da276981f9748129768373938570ccf64",
+    "/home/aidar/Проекты/practice/include/core/module_cache.h": "7801157d8c98ed5d63ec92d7c8ee1910916e2ec1f5fcf1e053063b8b2cd46794",
+    "/home/aidar/Проекты/practice/include/core/module_codegen.h": "6e06422e83c64c8c48104947d1a395c70e3b13be6932b1273492aa0638d7ff21",
+    "/home/aidar/Проекты/practice/include/core/module_contract.h": "b58a5c673834be2d4fd0ebc446ffb95387859b15d9b07e8b39562cc5ff4cc0c4",
+    "/home/aidar/Проекты/practice/include/core/module_contract_v2.h": "061829762da82fd42163ae8d8d2c591c9244b2e95837f6c426edeecf00814365",
+    "/home/aidar/Проекты/practice/include/core/module_jobs.h": "96f7a458e5c753216de47ad5a9719e7f773da5df7d4a2b538b2ccbc8ea1717e2",
+    "/home/aidar/Проекты/practice/include/core/operators.h": "702ec1b0a73d53733c876700ba11cc73f35b7ae8df90639a2c0ff6148090d6dc",
+    "/home/aidar/Проекты/practice/include/core/optimizer_rules.h": "f74bbd32e9cd1c1c37c1eb0e79a1b6452ba627affa291962437f854e837bcd6d",
+    "/home/aidar/Проекты/practice/include/core/parameter_value.h": "8f840db062d77739316bac1b5258f9caabb83dfa8dacd84e34be7658fc12ec1d",
+    "/home/aidar/Проекты/practice/include/core/pcuda_index.h": "059249c2d0b30f2bd38d5f123fdb2ac5466cba78892637f52778317238572208",
+    "/home/aidar/Проекты/practice/include/core/pcuda_plan_runtime.h": "e699eab88d9b3dfa44f8adcb8834564ce653f41953cb6f1cb01ef47853d886b3",
+    "/home/aidar/Проекты/practice/include/core/pcuda_plan_services.h": "d30d958c6bb3ff62181455fe6cf44e764a4fd2c05c17e21b4d046dd2634c0f0e",
+    "/home/aidar/Проекты/practice/include/core/pcuda_runtime.h": "73fad918256472d61cb6ea934236fc341648ec0a234563d398d018a5a59a0c0b",
+    "/home/aidar/Проекты/practice/include/core/pcuda_scan.h": "b95f91c8cfda2c5c34d1ebf75179178fff06e5c04c2edfe04bc073557993a48d",
+    "/home/aidar/Проекты/practice/include/core/pcuda_services.h": "3a80a4d33e2bb26aa90961fae6be0717e7691c7e1ae1cacda17634d765d60a75",
+    "/home/aidar/Проекты/practice/include/core/physical_planner.h": "68905fac238f3ba27193c04d50ab52d604a727ca220c18f0a8d65eefff7d53ff",
+    "/home/aidar/Проекты/practice/include/core/query_template.h": "f41b0d765f5cb736039d7509bfb958a5817db83431c9949146d71aaa54071450",
+    "/home/aidar/Проекты/practice/include/core/result_layout.h": "1ce5b3b8011bcb2ce2480207f0dba2712ceaeeafa8d9317df9e0903ad3f37f88",
+    "/home/aidar/Проекты/practice/include/core/scan_layout.h": "1cc66a5550203c8add789fb2b4865df3f631a755c37328ee6d6b498954e1d35e",
+    "/home/aidar/Проекты/practice/include/core/size_expression.h": "f8d184fd9cc7d76e0a339ac7db8b37685ad417bf275d11a15049e9845035d329",
+    "/home/aidar/Проекты/practice/include/core/tagged_numeric.h": "c7439a329ef91a976d4e360d4c56fa78b27ed16af0fd1b774cc5b8aa30cd740c",
+    "/home/aidar/Проекты/practice/include/core/text.h": "4cf143c33ab12f0f6752f128c9a6bfa9e20424c724de9b7a5edd3312ca5afd3e",
+    "/home/aidar/Проекты/practice/include/core/text_fetch.h": "f3019233db987b6f646fba02708198353749d81bbac55d49c5e6bedd44464980",
+    "/home/aidar/Проекты/practice/include/core/text_plan.h": "b7388fec081cf19a55887cbf8acac1af02f249e8ad69a299ef30700c22361ecf",
+    "/home/aidar/Проекты/practice/include/core/text_plan_memory.h": "505827ca330bc7c8431e24a4dc33ec7750e7583319b824a32ce9e72ae0d7b333",
+    "/home/aidar/Проекты/practice/include/core/text_storage.h": "b8eea416f081ef9605970bbce2cb71c304438274ad2559b81820de92b7e40e63",
+    "/home/aidar/Проекты/practice/include/core/translator.h": "c1a5ae77f999fc3c5ab414b3e4ed0e2dc8b5ca0137e54aaf218f73e4008ec0ce",
+    "/home/aidar/Проекты/practice/include/core/utils.h": "6f226cdb110d2832ed29157cbe91a6e1b016fce886e96634d4eb67a6ebd44f67",
+    "/home/aidar/Проекты/practice/include/core/visitor.h": "d1f2652be9171e8c97dcc308a4cb99f5fc2cebdaf33d0c64767d68a527ec0146",
+    "/home/aidar/Проекты/practice/include/crystal/collectives.h": "f37612912e3760e684855097dadfcd14a29e51a73111266c90346d888a15de59",
+    "/home/aidar/Проекты/practice/include/crystal/crystal.h": "1d69f500f4575d9977273b55b1f6bd36eca8638a73730f882b9dd10dcf860e0f",
+    "/home/aidar/Проекты/practice/include/crystal/device.h": "85a5a80fb4a209589a10689a472ffade06971a0b1ae6663c8373f189ffd22910",
+    "/home/aidar/Проекты/practice/include/crystal/hash.h": "7c479fa1a85e2b487299462759f9537f8ca6d941d6a6495941461c13c46446eb",
+    "/home/aidar/Проекты/practice/include/crystal/join.h": "95c21cbb2b35f7d77c2ca0f814f1b57a7dba5e9cb29965fe9dde68e6ef7eb1ec",
+    "/home/aidar/Проекты/practice/include/crystal/load.h": "87b292e0b7696fb340df39fa61e0affb8348d2dd176a9287d992a059cdaf0722",
+    "/home/aidar/Проекты/practice/include/crystal/pred.h": "c56c6cd55346208b47c699cbd59ce9f111d390d9fc08ec455cca75219cbdde3e",
+    "/home/aidar/Проекты/practice/include/crystal/utils.h": "86d88947b74dcbdb6a5bded40fb9069a1353d0b52d7bfb296089f7611e3cd773",
+    "/home/aidar/Проекты/practice/include/db/database_instance.h": "2938554ab3f460726af8cb63f4a765f339673e79e1d8445ff4c0aa46efad1e6b",
+    "/home/aidar/Проекты/practice/include/jit_headers.h": "23cf488b345adf0dd00e2a323604b0792f75a2a16752854d2f093e61cb1f21ed",
+    "/home/aidar/Проекты/practice/include/storage/column.h": "2992f430bfb8904e0449ccd7f18f095aaec05736054ccba102fb96014cbf829d",
+    "/home/aidar/Проекты/practice/include/storage/column_loader.h": "72b3c63885ec3795557481b558f311cfddf93e71fe29ba4528b8d208b0ccc99e",
+    "/home/aidar/Проекты/practice/include/storage/ssb_dataset.h": "7a23600da2f03103b26cba3046857816099c3ba84fb56f1724a77f75123d0ac6",
+    "/home/aidar/Проекты/practice/include/storage/ssb_import.h": "77722393186111ca613279db1a459209e806363261a9046dd9782e1adc58f28e",
+    "/home/aidar/Проекты/practice/include/storage/ssb_schema.h": "82d32eac43d323cf010592c8a8e2a51fdbcda50253ed7403b790e435d3818165",
+    "/home/aidar/Проекты/practice/include/storage/text_column.h": "97b4feee1dd2563c39c24cdc54a7323c0457f5c9f9c5ab1ae70d5dbd4c29de93",
+    "/home/aidar/Проекты/practice/olap_bench/manifest.json": "bf73af504dbe40301173a3e9aa828baee0cd2b9e403f1a552f1170cacacea883",
+    "/home/aidar/Проекты/practice/olap_bench/sql/00_health/health_01_count_lineorder.sql": "287c8610a39b5e1e740b256e04da46255a395680676921d28a8b097da2159755",
+    "/home/aidar/Проекты/practice/olap_bench/sql/00_health/health_02_count_customer.sql": "c4a6cf36f98dc008b6628b516b1c220fe2b130485b3060f272529751491135de",
+    "/home/aidar/Проекты/practice/olap_bench/sql/00_health/health_03_count_part.sql": "fbc322b37e7eb5855109eae192b507f0a2f9be8cead1e80f86e2ef694b5f7dfc",
+    "/home/aidar/Проекты/practice/olap_bench/sql/00_health/health_04_count_supplier.sql": "6816246d0b06ad40e12b01f2ce802be4fd43812fd670e22698d4ab55a7762f67",
+    "/home/aidar/Проекты/practice/olap_bench/sql/00_health/health_05_count_ddate.sql": "787d968bdeab8652af1efa97932cddcb6d54136386f5b2d2c2f51207e4fb16c8",
+    "/home/aidar/Проекты/practice/olap_bench/sql/01_scan_filter/filter_01_eq.sql": "f062bbc99ec3344944c6d315c93d013ac510e7c0d88c745df8984d3d1b3b6582",
+    "/home/aidar/Проекты/practice/olap_bench/sql/01_scan_filter/filter_02_range.sql": "f642b930ca673971de823dd76236a424f0274a9c6579ae748bb7db0bb4696e74",
+    "/home/aidar/Проекты/practice/olap_bench/sql/01_scan_filter/filter_03_or.sql": "d1826163258b6fa17b9ef1ce808518d47e3bf2941d564403d6da126bd2c8dac6",
+    "/home/aidar/Проекты/practice/olap_bench/sql/01_scan_filter/filter_04_arithmetic.sql": "90c353b711ef555f938565fdcd7899112c3589e4b13d091176ea292501f52a36",
+    "/home/aidar/Проекты/practice/olap_bench/sql/01_scan_filter/filter_05_not_is_null.sql": "997d9ed73cce14e49e3a192f44576b6defba5bad3ac6bbd1e23d53d4bd253611",
+    "/home/aidar/Проекты/practice/olap_bench/sql/01_scan_filter/filter_06_complex_boolean.sql": "4b7c7bc766a75ae41fe6d8c3a287fa5bb5a7451f8fdcee149f1f4691198d4913",
+    "/home/aidar/Проекты/practice/olap_bench/sql/02_projection/proj_01_single_column.sql": "e1f64381bf28a05f64259186c980c112e101ab90111331fdf8e0b80f473651b3",
+    "/home/aidar/Проекты/practice/olap_bench/sql/02_projection/proj_02_two_columns.sql": "8bce8ad1c30b136c7da928fe49c21282e60b6799150444b91adee1b2b77a18bd",
+    "/home/aidar/Проекты/practice/olap_bench/sql/02_projection/proj_03_arithmetic_expr.sql": "0f53b1ad2bbaa6eca99d9fb8230e9e86149b885b42aeb7f26252c7f83c51caac",
+    "/home/aidar/Проекты/practice/olap_bench/sql/02_projection/proj_04_boolean_expr.sql": "68b328b451c2dab08b81656cddee9a6c7954534fdb5f461165658f749a1d82f9",
+    "/home/aidar/Проекты/practice/olap_bench/sql/02_projection/proj_05_select_star_small_dimension.sql": "ca0e5cbe42aa1d983b8bf0743f91218059745268f1839d0d181f130a055fc60f",
+    "/home/aidar/Проекты/practice/olap_bench/sql/03_aggregate_scalar/agg_01_count_star.sql": "287c8610a39b5e1e740b256e04da46255a395680676921d28a8b097da2159755",
+    "/home/aidar/Проекты/practice/olap_bench/sql/03_aggregate_scalar/agg_02_count_expr.sql": "fd52f9c77074e2d0731aa9c6377eccedc891b9aeac707d0ad652d0be97c88579",
+    "/home/aidar/Проекты/practice/olap_bench/sql/03_aggregate_scalar/agg_03_sum_min_max.sql": "31a297173d89b0ff9012001b325b03fe21a1f297041cdeeb6766a0dbf0fa3431",
+    "/home/aidar/Проекты/practice/olap_bench/sql/03_aggregate_scalar/agg_04_avg.sql": "aba3866d1103851e7d9bf41c6975cfdd20fd7b153af8621e8e4abd861bb6a77f",
+    "/home/aidar/Проекты/practice/olap_bench/sql/03_aggregate_scalar/agg_05_all_basic_aggs.sql": "6290dd7e5c3d6a7c99638e667d2de260efa5db8f575ba23374f5a36c98665bc2",
+    "/home/aidar/Проекты/practice/olap_bench/sql/03_aggregate_scalar/agg_06_aggregate_expression.sql": "34500fb991bc11e99b7b7f97fb7d935aa490f2ded6f4fa11794b5a2cd8f9b1ed",
+    "/home/aidar/Проекты/practice/olap_bench/sql/04_group_by/group_01_year_sum.sql": "05cc96be617c33bfe61061b8f0c09ad400f8c2fbe1da67c7008114295ffc27f8",
+    "/home/aidar/Проекты/practice/olap_bench/sql/04_group_by/group_02_year_brand_sum_q21_shape.sql": "5207950871d0a477286a63805ef2545c948e883162dd9c4ae53d9d8be5e7d7f9",
+    "/home/aidar/Проекты/practice/olap_bench/sql/04_group_by/group_03_customer_nation_supplier_nation.sql": "f4fafb80dbb47bf25674a6e3f80465d1f92ae8d1621af6362adf764b8b937823",
+    "/home/aidar/Проекты/practice/olap_bench/sql/05_join_pk_fk/join_01_customer_filter.sql": "5f5d51042d85d011064ef9431c6a32568fbeb59f372998a1ccd0fdddd910a561",
+    "/home/aidar/Проекты/practice/olap_bench/sql/05_join_pk_fk/join_02_supplier_filter.sql": "942ebb6a96e87d691120be28289cd196013588b8d9b02bdb047daf7f38fa51ca",
+    "/home/aidar/Проекты/practice/olap_bench/sql/05_join_pk_fk/join_03_part_filter.sql": "2ca875ec118608f38ac95512e74bf7cccffe4caf93a149052df205cd871b656e",
+    "/home/aidar/Проекты/practice/olap_bench/sql/05_join_pk_fk/join_04_date_filter.sql": "5833181178a158923c09907dd2665eac95e6f73fdc3ebdb0dcf79fe5cd9e995d",
+    "/home/aidar/Проекты/practice/olap_bench/sql/05_join_pk_fk/join_05_four_table_count.sql": "7572819d8884ebd78e69342b594dc33730299bb4bd15941a88f02db83c2aa5a4",
+    "/home/aidar/Проекты/practice/olap_bench/sql/06_projection_join/proj_join_01_selected_columns.sql": "62dfd59c4090e8bea48932829f5937918a28c2fe327547882625a2477f9aa2b9",
+    "/home/aidar/Проекты/practice/olap_bench/sql/06_projection_join/proj_join_02_star_customer.sql": "3d5e971a4ceced1f84571ca9e1dd3584eb5740a2de03e747d34fa33901af0f76",
+    "/home/aidar/Проекты/practice/olap_bench/sql/06_projection_join/proj_join_03_three_table_selected.sql": "fddad3b1cce909fca3d4d0b400c8097994e360932ec5e3aeadce5635791316ed",
+    "/home/aidar/Проекты/practice/olap_bench/sql/06_projection_join/proj_join_04_expression_after_join.sql": "82dec04e7f50786bf8eb8562995f295498d3fe4d8d487cb522569775e56e452f",
+    "/home/aidar/Проекты/practice/olap_bench/sql/07_ssb_standard/q11.sql": "57724a9c41da4c8acde049b4f4fad40ecf2a92768f030cb756b9407bed4ba6d6",
+    "/home/aidar/Проекты/practice/olap_bench/sql/07_ssb_standard/q12.sql": "4360d75cd3bdc13925513de52fdea85dedcb80b18b2a69c99364116cc6f0ffd3",
+    "/home/aidar/Проекты/practice/olap_bench/sql/07_ssb_standard/q13.sql": "9566d3829dc6eb1ead98cbe1e28553a60b965688402f4320971591565b612ceb",
+    "/home/aidar/Проекты/practice/olap_bench/sql/07_ssb_standard/q21.sql": "9355855214480baeb7aec94f37b06e22e53f3b7da2995d6d95ebd009b0846af4",
+    "/home/aidar/Проекты/practice/olap_bench/sql/07_ssb_standard/q22.sql": "201590e11d3a8fb2c9ba70ec27e3a3bcd868d0a4fe91f9167929f418be3714f4",
+    "/home/aidar/Проекты/practice/olap_bench/sql/07_ssb_standard/q23.sql": "a31d15180b922df0433692e83ac654a5d3bb264dba533b9654fbfd48e65c8135",
+    "/home/aidar/Проекты/practice/olap_bench/sql/07_ssb_standard/q31.sql": "268102b31835583017bf250e6191fc0e88b4a542c096e466b936522e124d7b39",
+    "/home/aidar/Проекты/practice/olap_bench/sql/07_ssb_standard/q32.sql": "b4dba87d83f690e7ee12011b996b128d3e7757d082b6eac7a8002281224e9e7a",
+    "/home/aidar/Проекты/practice/olap_bench/sql/07_ssb_standard/q33.sql": "70a5876d2ed43330632cf898542e9f59d9002de091441402336676963d13a8c7",
+    "/home/aidar/Проекты/practice/olap_bench/sql/07_ssb_standard/q34.sql": "3f0d2c2ce45ddea029026775ed2c9480b60fbee341e0679dfc33c88249071342",
+    "/home/aidar/Проекты/practice/olap_bench/sql/07_ssb_standard/q41.sql": "968a76ac51c5fab78674cdb93afb9292d279b662f4a77e7c45d2f32841c6d554",
+    "/home/aidar/Проекты/practice/olap_bench/sql/07_ssb_standard/q42.sql": "14f99976456b6fcf416f6dc2ca8e0104264d63af0fbc609bedbe4d85b69e7352",
+    "/home/aidar/Проекты/practice/olap_bench/sql/07_ssb_standard/q43.sql": "8f4153bdad9da4f1ec525123c3b79f2841c4ae46c2bd3fdeca3d65ff0b17ab68",
+    "/home/aidar/Проекты/practice/olap_bench/sql/08_custom/custom1.sql": "331924dcacc953603ff6eaa8c2f24c5015251d994f763d75f8c26548c8606fa6",
+    "/home/aidar/Проекты/practice/olap_bench/sql/08_custom/custom2.sql": "54c101ad70bb755f46deea63022a08f0f8fa36bab174d046360133d29c25bdbd",
+    "/home/aidar/Проекты/practice/olap_bench/sql/08_custom/custom3.sql": "ce3aa5da80eeb415d0b5c9630f83b6aa86b59eedd547a7b13454e8153b268011",
+    "/home/aidar/Проекты/practice/olap_bench/sql/08_custom/custom4.sql": "69d854075a992d6c25c653264a058884e1095815f76d50a767885472f2dfdc7d",
+    "/home/aidar/Проекты/practice/olap_bench/sql/08_custom/custom5.sql": "6d184ca1402d7a952127a2d01b1977c2652b041b2da31fb551a83aeccb63223e",
+    "/home/aidar/Проекты/practice/olap_bench/sql/09_nullable/nullable_agg.sql": "2d846b84a8c4df066350bd5b9db0a83d845941d16b32b5d0cf1ecb88b6861c97",
+    "/home/aidar/Проекты/practice/olap_bench/sql/09_nullable/nullable_is_null.sql": "5a87af62fc1d8b7268f688237d03f125b0b57fbbef037f0f1b077d55ad896968",
+    "/home/aidar/Проекты/practice/olap_bench/sql/09_nullable/nullable_where.sql": "b04703955a54a4906a066189667773a06759db665aa677631788ecae2e7e2fe3",
+    "/home/aidar/Проекты/practice/olap_bench/sql/09_nullable/three_valued_logic.sql": "fc41bc28eab02c7b5beef4fad9daed510b764dc6f5e6d15d57a08d68a537e85b",
+    "/home/aidar/Проекты/practice/olap_bench/sql/10_order_limit_topn_future/topn_01_order_by_sum_desc_limit.sql": "70f3162858e3ab434e1a447f72d22ebb40649f0ddfd09bc07bdab3fc847b0ddf",
+    "/home/aidar/Проекты/practice/olap_bench/sql/10_order_limit_topn_future/topn_02_order_by_projection.sql": "c33f79ae958423c4534d3497f1d9fba77706bdee302c0b4ef270c5179ef47aa4",
+    "/home/aidar/Проекты/practice/olap_bench/sql/11_having_future/having_01_sum_threshold.sql": "334b86ecdee015c9d545fa039a3fcecbf5f36fea9ca292e2f32c5b9e23bda529",
+    "/home/aidar/Проекты/practice/olap_bench/sql/16_case_future/case_01_bucketed_sum.sql": "59f8033412eeef8b40e99c990cffe7cf36179c334a928755b61c5c66cd560439",
+    "/home/aidar/Проекты/practice/olap_bench/sql/16_case_future/case_02_conditional_sum.sql": "7461dc2962ec64fa6df1c2002d32171c36f6b3b06ab10047c47f37af92aafb46",
+    "/home/aidar/Проекты/practice/olap_bench/sql/17_alias_selfjoin_future/alias_02_table_column_aliases.sql": "635e672e80ea79e2ca3928130b26fd8bf3c7bf58d29048389c1bd65baa5fd09a",
+    "/home/aidar/Проекты/practice/olap_bench/sql/20_memory_stress/stress_01_wide_star_customer.sql": "3d5e971a4ceced1f84571ca9e1dd3584eb5740a2de03e747d34fa33901af0f76",
+    "/home/aidar/Проекты/practice/olap_bench/sql/20_memory_stress/stress_02_wide_star_customer_supplier.sql": "80b58160fe4d32e9612f0830d580dd55b254c58cb1295324a231feab047bc730",
+    "/home/aidar/Проекты/practice/src/cli/meta_command_handler.cpp": "fa0f1f9b1cd50e9d7d042cd0be495f982f27507c673d94d7e8f2ec386f8a0831",
+    "/home/aidar/Проекты/practice/src/cli/startup_timing.cpp": "8a463a09fb5b44e13a3953bc5f239e570228826e1c1b89c639d3ebeef4c8f1c2",
+    "/home/aidar/Проекты/practice/src/cli/terminal_app.cpp": "2c2ecfef647b53c6a7687fd40d8e1fea459718db47fa766fe15b9132a966bfce",
+    "/home/aidar/Проекты/practice/src/core/aggregate_codegen.cpp": "3f381863a987d5ee74d0903ae778366ec279c278b319fccb6e5fd94ea703c427",
+    "/home/aidar/Проекты/practice/src/core/code_symbols.cpp": "bb0d2f593756de6fbc169a43540c4dd7aaadb0e4ff1e7d98b27f78fe0b134d4e",
+    "/home/aidar/Проекты/practice/src/core/config.cpp": "ce835d2dab9c5edfcce762254075d77b565371416a2fc1425fb6a7948d442537",
+    "/home/aidar/Проекты/practice/src/core/content_hash.cpp": "20c2230b17fa74c54b843f49e15d226e2d9e0b41f14c541d8c07dbb254f9c258",
+    "/home/aidar/Проекты/practice/src/core/execution.cpp": "ed3b841968611f9ed3173738ebba72e1d541f134d5867768179029b8e7fd3bfa",
+    "/home/aidar/Проекты/practice/src/core/execution_plan.cpp": "c2011d6bf3505bd376e03bc12031cc169fdda5ec118b740a9c5071e2f449d686",
+    "/home/aidar/Проекты/practice/src/core/expression_codegen.cpp": "7a8cf13fb6c612ca186ceddb33600de0acd086ada2831cc3cf1868c655038c9d",
+    "/home/aidar/Проекты/practice/src/core/legacy_plan_runtime.cpp": "b33a91e7624ffa78ae4b6143723e4a03cdcbd8c69fef732dbfd1ccb3d0126b34",
+    "/home/aidar/Проекты/practice/src/core/memory_guard.cpp": "51ba948d469f47833415b5bc45557a84d64bd5f42bff81eb7c1a9173c3a56d3e",
+    "/home/aidar/Проекты/practice/src/core/module_build.cpp": "e89406e383234b966978b62402f317f3b693d0b928c7a4f371baaa8dbf8738f5",
+    "/home/aidar/Проекты/practice/src/core/module_cache.cpp": "298c7a94893eaa7ee54451049c48c2668955d79baa4d2aa31e930ef9cf487d86",
+    "/home/aidar/Проекты/practice/src/core/module_codegen.cpp": "362e9298809d6d744a1e91350d4455fd5c4c63090bebf70b2411efbfd8d3ec23",
+    "/home/aidar/Проекты/practice/src/core/module_compiler.cpp": "2d63557774a1b6a1e4eb9803cf0e5bf8d1f1513cef9a9fe68668555c24c3082b",
+    "/home/aidar/Проекты/practice/src/core/module_jobs.cpp": "7e0d5a8a714d09818370af70840639594eca4486d51c7826b6500781f4d4dd1e",
+    "/home/aidar/Проекты/practice/src/core/optimizer_rules.cpp": "4c9d5fb850b3ddd39be24d70d26c869868e7bd749829cf3acc60948e40ce4408",
+    "/home/aidar/Проекты/practice/src/core/parameter_value.cpp": "f47d06f044cad12e3b9da8b909e7f862312a1e0f42ed7e14063e01d824adc97e",
+    "/home/aidar/Проекты/practice/src/core/pcuda_compat.cpp": "912495322d5736bb9d24913879ac793fc6477ef96998b9fa6e1a1bea1fc77d2f",
+    "/home/aidar/Проекты/practice/src/core/pcuda_compat.h": "d9a1448f3344885aa0a07280a16786bc045186c3fd7b8af59e6b190ceba5d675",
+    "/home/aidar/Проекты/practice/src/core/pcuda_plan_runtime.cpp": "f34b4c924c49471712794889737422c5d52ad18c7aa0a3b4f965cc8b4e148dba",
+    "/home/aidar/Проекты/practice/src/core/pcuda_plan_services.cpp": "ca1e97a80fe043619826977522c6a8cf3e1ab935b2a0bb59bfd2175a7190e788",
+    "/home/aidar/Проекты/practice/src/core/pcuda_runtime.cpp": "c8a1c9592d87133f4bf33eda73db5c9eccce3ba32d5ef6e514e914e17a226631",
+    "/home/aidar/Проекты/practice/src/core/pcuda_scan.cpp": "2bf5efadd14cb520ccd3cd8abf39512a4e45ec04dc2e4993cdb65f89dada2027",
+    "/home/aidar/Проекты/practice/src/core/pcuda_services.cpp": "a14c34835a07356727301a1f7f4f938f65e1fb940062528d6f6f162747c059c3",
+    "/home/aidar/Проекты/practice/src/core/physical_planner.cpp": "2a9512e677537b7c7332907d3bd3ea18a5a17f72a7125cc4c2211b54115681c2",
+    "/home/aidar/Проекты/practice/src/core/query_template.cpp": "55756a0c5913bb2fe0f53168b25994b3a67ca7a072ec0733e958b5b9dd723b31",
+    "/home/aidar/Проекты/practice/src/core/result_layout.cpp": "32c5b4904768faf858023d5d836e4e375986251af2aa4a1e581938c4833ef5a2",
+    "/home/aidar/Проекты/practice/src/core/size_expression.cpp": "7db01c91fbdbfc1605ee09c9ae0792b053a77c6373d037412b84041e21f74dab",
+    "/home/aidar/Проекты/practice/src/core/text_fetch.cpp": "132ac69ca57bc1d0167596a03de05cd71950168a19e6d65038d190bf37023f31",
+    "/home/aidar/Проекты/practice/src/core/text_plan.cpp": "1e00b225b4eaf0836aa28b27ca7b70f39d17de289ecf573f00b31f367c175920",
+    "/home/aidar/Проекты/practice/src/core/text_plan_detail.h": "2194cc5c3239d0b258ff6389e38ada02be24e56882d3c2a20a89cddeb2076997",
+    "/home/aidar/Проекты/practice/src/core/text_plan_group.cpp": "8b89ab972939b3c90a79881f7a065804c55a0a75fe83d6a21be5509807276632",
+    "/home/aidar/Проекты/practice/src/core/text_plan_join.cpp": "0495acda43fdefbd785846797d5ac024e8078ca2258224ce7ba5426cc6b20bb8",
+    "/home/aidar/Проекты/practice/src/core/text_plan_memory.cpp": "20d34d6d103318c2fd75ab80982cf2be872184c1339bd722038fbc59ca04d786",
+    "/home/aidar/Проекты/practice/src/core/text_plan_sort.cpp": "790495f9aa8aca2fd0a5661e5c23921cb43f3916f5e56bd6d63af686ac518956",
+    "/home/aidar/Проекты/practice/src/core/text_scratch_lifetime.cpp": "494b229a53a14c6d1d4a3e0a1d6f2830ecc7ea12eb46df811863d6344b719b6d",
+    "/home/aidar/Проекты/practice/src/core/text_storage.cpp": "1bb89d67ff9003486ae5c56590766743489ee856b91f5f723e950af347df0f81",
+    "/home/aidar/Проекты/practice/src/core/translator.cpp": "f09eb8d0c754a29413d0f078b20187e939e4be5bf5df0c5cf0bfe85fe6c4d26b",
+    "/home/aidar/Проекты/practice/src/core/visitor.cpp": "760c35a5aa67bde8a0e18ce5c31c722f2bfda6501686f4c08150ef3c2e1b2187",
+    "/home/aidar/Проекты/practice/src/db/database_instance.cpp": "5adde10d6e173234d8a03db6dbdc5d01233b9570c29755194096551456ef54ea",
+    "/home/aidar/Проекты/practice/src/main.cpp": "0701ec38cf45389cd073f9ddfdf86d370d3f69b76f935d6b742c98ef46c6446f",
+    "/home/aidar/Проекты/practice/src/storage/ssb_dataset.cpp": "4d77ab604bb832501f6bec3bfb473d99152ae16e6db3bbb51493ec39a6c34f25",
+    "/home/aidar/Проекты/practice/src/storage/ssb_import.cpp": "aefe310d7761a42c81ce67c29294b644afa0cc61b3834468103aa8f2c443bff7",
+    "/home/aidar/Проекты/practice/src/storage/ssb_parse.h": "886050878957b887f6c8ff719ec17fa88b9727e6c7f0f1e79a5422e11c854081",
+    "/home/aidar/Проекты/practice/src/storage/text_column.cpp": "315c83d9d3ffdc13253fccb28058a2acd32554ac79ea6782e76b2108306dc37e",
+    "/opt/AdaptiveCpp/bin/acpp": "b9e0c0a16545e3ca90299b0fc5e67f1ca59b00954de7940b75faf15c07778fcf",
+    "/opt/AdaptiveCpp/etc/AdaptiveCpp/acpp-core.json": "b7a638bb7c052afe5baaec6636e28d381324203c18c729cf7805d2a85a92121e",
+    "/opt/AdaptiveCpp/etc/AdaptiveCpp/acpp-rocm.json": "90c61faf250e2a1679f35767b8e8a9d4b0a86f7690b73d792237af026ea128a7",
+    "/opt/AdaptiveCpp/include/AdaptiveCpp/hipSYCL/glue/llvm-sscp/ir_constants.hpp": "dbfcc854d9f6231c61de3169a3318e87825a33307c6ad7ca1468e34b1c90f000",
+    "/opt/AdaptiveCpp/include/AdaptiveCpp/hipSYCL/glue/llvm-sscp/jit-reflection/queries.hpp": "2268c2a7e3172f097da983c470e6114ba5cfc024827141fcd6301fd5982433cd",
+    "/opt/AdaptiveCpp/include/AdaptiveCpp/hipSYCL/glue/llvm-sscp/s1_ir_constants.hpp": "04190e151bd3cdd1df8eefa5598d88e3b6ea8c4526fa5c249d20c45b06620fd1",
+    "/opt/AdaptiveCpp/include/AdaptiveCpp/hipSYCL/pcuda/detail/atomic.hpp": "f016b793feec14fe3ba1bdc69c156d2c7c600a37f87b0f1d2205dfb1b1e6bc41",
+    "/opt/AdaptiveCpp/include/AdaptiveCpp/hipSYCL/pcuda/detail/builtin_call.hpp": "886b27b055972bf6b59df716b35435292d0405cd16c1b27d9691582c240e1359",
+    "/opt/AdaptiveCpp/include/AdaptiveCpp/hipSYCL/pcuda/detail/dim3.hpp": "d80f4bb9783a319a734a0ca07203d1fead0ad3a21db6bc5491a5b6daf5454f39",
+    "/opt/AdaptiveCpp/include/AdaptiveCpp/hipSYCL/pcuda/detail/math.hpp": "caa1d4014a66fbd2cd13cac3478b9c80aca71ea1980d65d7ce18e7ad48f471c5",
+    "/opt/AdaptiveCpp/include/AdaptiveCpp/hipSYCL/pcuda/detail/vec.hpp": "16611f854b7f16ac0bc2fedb2c2a07d8e27052188f72364a7c426247eedfee28",
+    "/opt/AdaptiveCpp/include/AdaptiveCpp/hipSYCL/pcuda/pcuda.hpp": "40756658177b1b70fde8d7894e94de58615c7764aceea384abf51646730ae41a",
+    "/opt/AdaptiveCpp/include/AdaptiveCpp/hipSYCL/pcuda/pcuda_runtime.hpp": "b6bc20a0f6caa1e1b0e72e36d9ceee706aa807a4d403ae44a85b4dec75006821",
+    "/opt/AdaptiveCpp/include/AdaptiveCpp/hipSYCL/sycl/libkernel/backend.hpp": "f302f6862a4d7d43a48d0cf3e2d35f62ebddaa453f7094c09cd03876c3e1df22",
+    "/opt/AdaptiveCpp/include/AdaptiveCpp/hipSYCL/sycl/libkernel/cuda/cuda_backend.hpp": "0e3046d545a2647a04051c48ddec412030ac75177dd81efed0e71a3311f0d6e0",
+    "/opt/AdaptiveCpp/include/AdaptiveCpp/hipSYCL/sycl/libkernel/detail/bit_cast.hpp": "679685e9680105477c70554b4c8265849c4604d1e48b1a4527a773b172cac835",
+    "/opt/AdaptiveCpp/include/AdaptiveCpp/hipSYCL/sycl/libkernel/detail/fp16/bitcasts.h": "e3da337edf9b292bfc5dd72341d7dbc51f5f254c8ede61bfcf971da86c6cbd75",
+    "/opt/AdaptiveCpp/include/AdaptiveCpp/hipSYCL/sycl/libkernel/detail/fp16/fp16.h": "c79e8d61e3200070cfcdcfceeaae99428d4d1a59731f883fcf040697130edf87",
+    "/opt/AdaptiveCpp/include/AdaptiveCpp/hipSYCL/sycl/libkernel/detail/half_representation.hpp": "2820dc2142c8084809580e49de0d6c8c574ee3a492ede1cdc94b32910f275b26",
+    "/opt/AdaptiveCpp/include/AdaptiveCpp/hipSYCL/sycl/libkernel/detail/int_types.hpp": "503a69c261725edc33c2826c03216e5f07482613b34293613bccd2b887ee799f",
+    "/opt/AdaptiveCpp/include/AdaptiveCpp/hipSYCL/sycl/libkernel/hip/hip_backend.hpp": "27becfe8251b79a6cbda17b759e5b150e1999a0db07fb6e969abbba531bdcacf",
+    "/opt/AdaptiveCpp/include/AdaptiveCpp/hipSYCL/sycl/libkernel/host/host_backend.hpp": "aae5fcff3c3be5dd8375e3530de0aeff757b47487875217b33e53feff15b5591",
+    "/opt/AdaptiveCpp/include/AdaptiveCpp/hipSYCL/sycl/libkernel/memory.hpp": "83e6ac0f3fd9094b16e8354f663594e773b90a21bd48e545e589fe8d2183e370",
+    "/opt/AdaptiveCpp/include/AdaptiveCpp/hipSYCL/sycl/libkernel/sscp/builtins/atomic.hpp": "c8d26037fdd3ef513de96affece4258eb4eebc81b3f90d00b951c38b64b98d6c",
+    "/opt/AdaptiveCpp/include/AdaptiveCpp/hipSYCL/sycl/libkernel/sscp/builtins/barrier.hpp": "89721fef2c91ad6b0aa54c3a5d8daddcb119ae4411d4f8ffa80d6f71cb2a698b",
+    "/opt/AdaptiveCpp/include/AdaptiveCpp/hipSYCL/sycl/libkernel/sscp/builtins/builtin_config.hpp": "b1b769be398aadceccdac652505f8b6f6ea152b33bf6463c1ab0faeb48f37688",
+    "/opt/AdaptiveCpp/include/AdaptiveCpp/hipSYCL/sycl/libkernel/sscp/builtins/core.hpp": "216fee608b8bd12e099cf6c1c0bf1e95a0892588b12175a094c647a88fd9dd18",
+    "/opt/AdaptiveCpp/include/AdaptiveCpp/hipSYCL/sycl/libkernel/sscp/builtins/core_typed.hpp": "c203e3ebfcb200215b3e5145c302976debbfa6e3be4e55f75558402f94ba7d95",
+    "/opt/AdaptiveCpp/include/AdaptiveCpp/hipSYCL/sycl/libkernel/sscp/builtins/global_id.hpp": "c1de7eb82dfec79748f57ec21d90e36b28da8a5566f87c0838dc82b7f020c558",
+    "/opt/AdaptiveCpp/include/AdaptiveCpp/hipSYCL/sycl/libkernel/sscp/builtins/linear_id.hpp": "5e931991d9c18953db9a8c6c42b5d2e4cae72e3764cc1e96deea0eeb5966a61b",
+    "/opt/AdaptiveCpp/include/AdaptiveCpp/hipSYCL/sycl/libkernel/sscp/builtins/subgroup.hpp": "056dd02cda687bc51bc1983986d84a9a6763f9700a1cc60a55640d9f63bfab4a",
+    "/opt/AdaptiveCpp/include/AdaptiveCpp/hipSYCL/sycl/libkernel/sscp/sscp_backend.hpp": "22dee2ea360d117abfd236ccc49a8031b3ea2bebcdbcf67aaaa20f9826a65ecc",
+    "/opt/AdaptiveCpp/lib/libacpp-clang.so": "bba4f8cd5e44ea9474d1e15bf4cc680cc92d6065236989f85bb1190c7e0f31aa",
+    "/opt/AdaptiveCpp/lib/libacpp-common.so": "c74186680240379de271c3604a0d3c12654e368648ec977ce82acb90722f03f5",
+    "/opt/AdaptiveCpp/lib/libacpp-rt.so": "8195c3ac6311a9c7eb204c689f53e56e06153491011c3bb43af6e8056d4f88f0",
+    "/opt/rocm_sdk_612/bin/clang-17": "1b939f7e862d4f79f506390492ac98adc99da77f1b0a8d4e853837b1028e68ac",
+    "/opt/rocm_sdk_612/lib/clang/17/include/__stddef_max_align_t.h": "b38b5b55e82e831eb0895d9ad96c10e492c2165cab82e7b402e5fb2d1b5757ff",
+    "/opt/rocm_sdk_612/lib/clang/17/include/limits.h": "c4c31a1dc48c734a5de2d3711bced3936d174db0a83bf546713993c27d5c3ac8",
+    "/opt/rocm_sdk_612/lib/clang/17/include/stddef.h": "52f19e57625c1257389b7ed338724935806e4963aed2f5f301b02ddb686b6870",
+    "/opt/rocm_sdk_612/lib/clang/17/include/stdint.h": "217b5f30a428cb15c1580735c9ca8b2e4d7db3624bfb294a2a8a3e62872ebe9d",
+    "/usr/include/alloca.h": "cb5ea6285def24864da9698db30ba6fbff156e263625e1be33064f94a8dc64b3",
+    "/usr/include/bits/atomic_wide_counter.h": "7d508b02d7ed3a94c1a556779fdd590fd2e0668a34b0d736e40eab6df7d60154",
+    "/usr/include/bits/byteswap.h": "6462236f7c0743d1fd371e12fd318c7f65595604744bbd564d2942096e96fd07",
+    "/usr/include/bits/endian.h": "112b43d5b891adcb526fbbbd582625d1d92d68612f8251dc2ee5b47ba488899f",
+    "/usr/include/bits/endianness.h": "659a7060004eda113671a38852c4d1e9cb97a35932bcd1d8540f98c09c180747",
+    "/usr/include/bits/floatn-common.h": "8d5c5517e58c6d7ac4c915037f3af518fadc41ceb47999ee3387e4fb91cb4eaa",
+    "/usr/include/bits/floatn.h": "00524c02db9c4aa6dce6cdee90183bfca40fb254a93f0ea22a397f3355711d1f",
+    "/usr/include/bits/flt-eval-method.h": "a6f8c3b06e50fc4f0df226abbab5bdcfe73a596b0a22b4ade08fb2fd2293b8d1",
+    "/usr/include/bits/fp-fast.h": "e779cf7b858bc3bb506b0145832f66dc31bef4a75dd00edd64f290c81cfcf331",
+    "/usr/include/bits/fp-logb.h": "44fb675f5fd2fee75005ede827719e61fd169f31d27bb9f8de3a42e3fb6b79dc",
+    "/usr/include/bits/iscanonical.h": "6d36b036d25df4e90d0a98b474a572836fc00d13862b288bbea9135cf33e7d3c",
+    "/usr/include/bits/libc-header-start.h": "9ec1af1a58b5d6431708a7ca71ef65944622921ca6fce878ae2ab486f3145296",
+    "/usr/include/bits/libm-simd-decl-stubs.h": "bff48d9c0882ed7b833047e463d6f56878c7827cff13b9e9720bbc6a88467bf9",
+    "/usr/include/bits/local_lim.h": "a925303c7eb6dc10aefead6580f721c77b97c04b9c9ce0b4b2bbcde5e185c1f9",
+    "/usr/include/bits/long-double.h": "9b3fe370666b72e74d2c19c9fa44bd18a72f671e5ca24fbf4cca6a29b114459d",
+    "/usr/include/bits/math-vector.h": "fcf87dafedf439e56ba593a614b78216e3d7a51a661528ee4c6749ef52fda04a",
+    "/usr/include/bits/mathcalls-helper-functions.h": "7587e45507eb8280820251e66530b1341d8eac5d1347a5ee5d99d9bdbf3c58b0",
+    "/usr/include/bits/mathcalls-macros.h": "502a8c7704161110b71b5533d39a20ee986c4abd9ea3321a3e6ebab7c0480d6a",
+    "/usr/include/bits/mathcalls-narrow.h": "a1b6bb2f135f2b90e69f525a0b6bb53854403d104efabeeacb22ea3167a5a454",
+    "/usr/include/bits/mathcalls.h": "2cd79b60f1e381ef50d2d9aac13f0a780025f14ac88f04aba50c880b50c06376",
+    "/usr/include/bits/posix1_lim.h": "7ea61c3da402843e85e830259c7b911f5330b1708981a5461e16c95b375fc0a7",
+    "/usr/include/bits/posix2_lim.h": "c60d757837eda19102c5ad7085c97fba283b4891e43bb906ce3d8a7d4426dc22",
+    "/usr/include/bits/pthread_stack_min-dynamic.h": "e0b0204279c085ebe23ee9f6b374d2cdf2f6bdb233f2fae179104eddfac2827f",
+    "/usr/include/bits/pthreadtypes-arch.h": "1e4016c31b2b5412c4984f7f12f6659cf93ec5c55cad21dfb0ecf2813ba3116c",
+    "/usr/include/bits/pthreadtypes.h": "aa3af8683d56aa08f5fcedf866212c48f227f1f9f7045944f7977c0ad58ffe81",
+    "/usr/include/bits/select.h": "e879dad16c60061ac0ef11e917ddcb39b0ccb6fa082f7033479c3ce96fc18eef",
+    "/usr/include/bits/stdint-intn.h": "ed15fd5be7a39b8145b2beb08fd4a316bb72f0bd5ebca707399b4f5b0c0bf304",
+    "/usr/include/bits/stdint-least.h": "24c527a005947517a1d3032fdf161577e5a62184f4419066a2112a79ab2da788",
+    "/usr/include/bits/stdint-uintn.h": "f0d1ad8c0effab436bebd7a4c177a28a567f0faaae69877e9ccbe3d631a7cd68",
+    "/usr/include/bits/stdlib-float.h": "8900ab8d754778a6df25a040202726097d29f65954c4525de4542abef79c0c01",
+    "/usr/include/bits/struct_mutex.h": "dca410963a519c04fa3ed4175b13d0baaf20c22723c67414cf2433b00237d1e3",
+    "/usr/include/bits/struct_rwlock.h": "309124e37fac2b64a00fd0a93973fef769943cfeb36e8fc8678f83f705635255",
+    "/usr/include/bits/thread-shared-types.h": "2c1bcabe7b6b7e9192feb703d888f4e871749070b8fb30f96878386e869ff21b",
+    "/usr/include/bits/time64.h": "c502af2b2d265699b53ccb52e7a20521ab3ec4d346deb1366f494d1e22354ff9",
+    "/usr/include/bits/timesize.h": "9d075412fa9c84e68a59e22944daad36905cb2eb19c3a7613d652b85ece4f207",
+    "/usr/include/bits/types/__locale_t.h": "293f874c654c206b3f18021510b2612487177d9010a333b9313991ae1877fc96",
+    "/usr/include/bits/types/__sigset_t.h": "05291a7d38bb1d0da1ed01c09fe85fa2b1f4d5bc708e06bb930efec672db08d5",
+    "/usr/include/bits/types/clock_t.h": "81e60e8a8d99b28bc723c14b156d7f7fc8ff663d98a857a3f5aea90431f577e3",
+    "/usr/include/bits/types/clockid_t.h": "dcd64d184855b245e5c7acf21910a0aaca590f1faf094e400da5d30551d11eb0",
+    "/usr/include/bits/types/locale_t.h": "8675fb9fc99a2763f278421e4adf57ecc8838ac5668b2db3cac52fabb440d802",
+    "/usr/include/bits/types/sigset_t.h": "3db5ded9d98a694e8c7196a06690b2e816ec6bb82689940d281f6504533f37e1",
+    "/usr/include/bits/types/struct_timespec.h": "798e773d0c7f3796033c043910db2b093d1e43116c4b3d2cf3be85f8c4304cf1",
+    "/usr/include/bits/types/struct_timeval.h": "6585bf0dcd3d5a780d6246da841031f9b314ceb7400a3210f34815f5da93b1fa",
+    "/usr/include/bits/types/time_t.h": "d1cc45e24a80009117f61ee4ae9cae5d12f69f38d691e0a933f989f7a1d27bb0",
+    "/usr/include/bits/types/timer_t.h": "d96a2452da0d933941273d11d1048ea525f033306892835b0a7a0999b13853aa",
+    "/usr/include/bits/types.h": "3fcf066dbf9fac9c5a15ff6327ca6a437e955e9aa571de1c3347cd0f4da4f93d",
+    "/usr/include/bits/typesizes.h": "a52fb9d6cca3d305618b036183fe11fbb1789afea64f5436197bbb058e5edf0f",
+    "/usr/include/bits/uintn-identity.h": "9546f287d641234edb1dc1082032b7256f9dae76b2244cef63d0769d5b4d536b",
+    "/usr/include/bits/uio_lim.h": "abdee1164222c9831cd5f9994c89ab736d05444ff9fa4ae9c329098f5e19c1dd",
+    "/usr/include/bits/waitflags.h": "e9d5a8255131a9b555f35b04c5a1596bb3cdc96e6fd518cf43c473cbf41b6016",
+    "/usr/include/bits/waitstatus.h": "cc93cc0c23d21e2695414318d79124a5ca08e1a0ea60f81c2842a7a566b06711",
+    "/usr/include/bits/wchar.h": "9a3e6e246753da1e142227f6a81a9d0064cbb3189073c367263a491b4044373f",
+    "/usr/include/bits/wordsize.h": "948177c0fc84c4746588f62252029880ec4c6f88b743ba55d952f980303ebfbb",
+    "/usr/include/bits/xopen_lim.h": "29dcc96d2565ec4e4959eb068e1b6255cac7286b539ca771d142ddb0cb139574",
+    "/usr/include/endian.h": "5eef32c1a3965adcc0f4a838c8b631f4f42541e0de1692bb424de75d22b656ff",
+    "/usr/include/features-time64.h": "c7c33cddd4ffbbca1eb0de042131a51201a42f29139820d0a36c1e1dd0d16ba5",
+    "/usr/include/features.h": "5ac21294ba6a85013ead693eba6b5587ddbb8afd6922e4fb351e858b14833a12",
+    "/usr/include/gnu/stubs-64.h": "3836bee19ddace5e06e967be88015d8492335daa08ce39a236618f520ccc40db",
+    "/usr/include/gnu/stubs.h": "ef444295a0a9e8f5c40918399a00cc91ba0bd79774110cdf6e652baa6cfadb2e",
+    "/usr/include/limits.h": "7505220f742ab30ef635baa0849f26e1dfdb4fb22f2b506f4f2b0f4879f82dfb",
+    "/usr/include/linux/limits.h": "567dbb4893d20bb986996f0a8b8f774b02ca6cb7df8e4b642895eade7e7ffcd9",
+    "/usr/include/math.h": "c727536544246f3c48d2d116cae82e02539bdec1b905799bf93579ba35527ecf",
+    "/usr/include/stdc-predef.h": "383ff8bd7dcc87deefedd062637f4afe28f85f8be443beda8b41d15e45ef1679",
+    "/usr/include/stdint.h": "fbd21c7a64b876eddd4e179172fb58a4921fd616d103b8107a28a54cf687289b",
+    "/usr/include/stdlib.h": "936ffcdf6161aa702d9fe433879e59b039731effebea7a9c02506da183a99d02",
+    "/usr/include/string.h": "6284f89702acd61ff489bc6d20b38f6a942c438783076b9b64633d073be3337d",
+    "/usr/include/strings.h": "9103b78ed40bae6ad74f43ea4536f96d2f1405adcd52c070a66614207f1429dd",
+    "/usr/include/sys/cdefs.h": "a5a71b01109709190529d0c3532751869d05db6a5e8ce01c8c73229b797cfb83",
+    "/usr/include/sys/select.h": "9becffb0018558dd368e025bffb8cb75d6b531cb8d18806e859172991a41f1a5",
+    "/usr/include/sys/types.h": "25d29436b206e2b36e3fbe7057fa8b9822fa9f0f7823659c489a8fc71c8cd1db",
+    "/usr/include/tbb/tbb.h": "cc07208ee166a217f747030dde1f40880c6249e963e7d3cba1e6515c3789ca8c",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/14.3.1/include/c++/bit": "6cc90e4f1095d4ef8f682c1bf81f55a967373b56c5304db3de10052fe8d080de",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/14.3.1/include/c++/bits/concept_check.h": "1521f15b06dfe8f9644d809e9ae4ac5287bfde853cdb452958d64d97320f746f",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/14.3.1/include/c++/bits/cpp_type_traits.h": "3affd0d64f9a3a50565f05fc743c8e075e4ea59462c3b3db1c089323452cad06",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/14.3.1/include/c++/bits/cxxabi_init_exception.h": "e85d5fb4543ea09f3cf9c7ab6f9c2d7f92cd97fdf0e93b55d65728791ceedff9",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/14.3.1/include/c++/bits/exception.h": "58815b0f379a37954ea1cb7831c719d25eeb28c3c443746a6d9020c461871728",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/14.3.1/include/c++/bits/exception_defines.h": "7b63d08bfbb52ba3bc83d85a5df40f2e4af917e7cf35c8f5fc05865fd310a1f2",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/14.3.1/include/c++/bits/exception_ptr.h": "c962967c939ef564709ea2e520aba7bb3e6ff9c75858103726d987ccab7070aa",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/14.3.1/include/c++/bits/functexcept.h": "67b574b32ae99b7e4736d976e45fcdc16d7cd1a078afa999a724395dd258f6c5",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/14.3.1/include/c++/bits/hash_bytes.h": "6a7fde7d1de6b516248501b82bb0187919ec2d52e9c4997e958198ad914ffd3b",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/14.3.1/include/c++/bits/move.h": "c4da61c8ee45d76b73cc7d778c758086d68d170097d47ea13f468cf8003b2071",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/14.3.1/include/c++/bits/nested_exception.h": "1b84981fd76fac57b681aae2e3c1a20a0bdd45cb7699f74a41b74c820b6ce6fd",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/14.3.1/include/c++/bits/predefined_ops.h": "25478342b5d993b09ebfcc1ee1e372e7391ea160e9222e704cd0b1835558d404",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/14.3.1/include/c++/bits/ptr_traits.h": "dee11a657a744b120c7ccbe0889e5caec6d6c1c87f8c419b30d87e371d9ee090",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/14.3.1/include/c++/bits/requires_hosted.h": "e3a41079a079eb22fe7e9b45271ab5e8e2a051b3fff4cd4e971ecdc2ab874fe2",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/14.3.1/include/c++/bits/specfun.h": "d1ff7fdf196c64abdeb87d9952e80eb3e7462b77dfb869fc1d822c63d3b900dd",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/14.3.1/include/c++/bits/std_abs.h": "5ef9afc3cc6766e4eeb2e0c63b4f9a7ecaf43ef10f7d3b997f39b6a6bce04a26",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/14.3.1/include/c++/bits/stl_algobase.h": "0ec2358cc592e8397f13fb77260f208ea922796d7bba7f202400e88ac511b332",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/14.3.1/include/c++/bits/stl_iterator.h": "181110a295141e12e01e325ad77923b0d61b754b7c7dba9e047cb604d5c1874a",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/14.3.1/include/c++/bits/stl_iterator_base_funcs.h": "60157d6c530f0021175adeaa0c199716eb3c547f3b5480c325cfb1e5fc727cce",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/14.3.1/include/c++/bits/stl_iterator_base_types.h": "54297bb3d97c8220ba59c52a7d9355b357cbafb32432bd813c342bcb08f1e0e3",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/14.3.1/include/c++/bits/stl_pair.h": "d326b30dc6325a8aa08f0e3b333d6de8ccbd013a339a80b8ae56120a5c721449",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/14.3.1/include/c++/bits/utility.h": "bd9cf887825f7f0d157c2379665e81eaa0c4720c5ac542e89966a70663ddcf23",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/14.3.1/include/c++/bits/version.h": "5b3ac18ca9745fb80d199168c1e128338850dc8e917244ba4d5d44e93b46aea4",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/14.3.1/include/c++/climits": "8cd51f6f37e1fb5dc453c3ac76c9d82cd79933011d2824d8f8ffb60d6f73cb83",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/14.3.1/include/c++/cmath": "73fce120e95557aa35d6ff4d8b2a9988aebfcb2f7d2ed5e6cd90d0f40695ec47",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/14.3.1/include/c++/concepts": "fd0ee5549ff24bab8efb0d99e0d8f8babd9df4fc7da2be760e51b0f3b478d170",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/14.3.1/include/c++/cstddef": "5bab063802439c257d607c2e427b3740f6cf212c07ca2c257182535d138f01f9",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/14.3.1/include/c++/cstdint": "132a07733242bd2a89079029fc16c786a64da490cee70c73febfa2d00b831186",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/14.3.1/include/c++/cstdlib": "b35f145f8ab87ae44987d7f26bb755f0f79c859452e8c8753d321cf3e2bf20b7",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/14.3.1/include/c++/cstring": "8d3ed04b4df6bc5b9110c52bd25e83eb1285c17ea3228609fc937c414dd2b4f3",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/14.3.1/include/c++/debug/assertions.h": "97e5c8a9401b6736efe231bd8044fa3e28ecf3f1f735f80728f8dd4ad0ebe22f",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/14.3.1/include/c++/debug/debug.h": "254137a19dd5794b36fa5f4c28c5f26ed72c455b596c91ef2ebc864f7949e0c1",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/14.3.1/include/c++/exception": "6d3df8e388329602940bbfb27371fcccd7a691cc1c16bde94fd2ccf358a288e5",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/14.3.1/include/c++/ext/numeric_traits.h": "c7f980283e4faca756afa6bfaa9f696b4279e730f49cde0b1880a39ee0d0444a",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/14.3.1/include/c++/ext/type_traits.h": "99ad765980f1d7165b0b49ce8f30e52e4defeb83eb0e9be4601a2e7672bd524c",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/14.3.1/include/c++/limits": "5a8e919ba1b893da94fc6d80d822b30354a56a4981a081204c82181ac4e207cc",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/14.3.1/include/c++/new": "322cbd903ef1ebe6521d318f450d9e2f302add0f28d4a8484aed616b2f58f985",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/14.3.1/include/c++/pstl/pstl_config.h": "bb345f04a06da82729897739105e8b69a01fcfaf58c608db36f2fd310a36ccd5",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/14.3.1/include/c++/tr1/bessel_function.tcc": "40c0b367051a07499509ee5392fc99ed87d4dcd6f220e748ec253b73e78f5288",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/14.3.1/include/c++/tr1/beta_function.tcc": "101ba4334e53d2b6fe84c1ef85991659581fbcf3364d9907b6c5f5c77bdb2514",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/14.3.1/include/c++/tr1/ell_integral.tcc": "00557e2a59b56dcd656ddfe64a39ed3eb2b0c6a44442208c92542da8b25a07a1",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/14.3.1/include/c++/tr1/exp_integral.tcc": "2e79160df80c29d82da78e107c491842c811354dc41094f96b835a3c35032205",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/14.3.1/include/c++/tr1/gamma.tcc": "e041ff46b7a3bc9dfcf9f0f71b15e5fa52abe114790316c2d63aa70699712df5",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/14.3.1/include/c++/tr1/hypergeometric.tcc": "1233898cbe80bcaccefd5b9a363a658bb032bf2f8e12f1065c038830f978a3bf",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/14.3.1/include/c++/tr1/legendre_function.tcc": "9ed178f9c8256f37d3c96d6117e8e679b8bbff11537c760bfa3b7563c35aa7f0",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/14.3.1/include/c++/tr1/modified_bessel_func.tcc": "9b2d73560ffcf24bd82bdc9577403db94eb5d047686917d700ba135e4c772bbc",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/14.3.1/include/c++/tr1/poly_hermite.tcc": "df80e6c0d6362b77c5f9df6f2c56b3b6528f62b9802c0ea0e9320c5f75c54eb1",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/14.3.1/include/c++/tr1/poly_laguerre.tcc": "3dd174ec3d58d900916e9336a3e22ad3d56f44f3a3dd645d4797e9ce605ceb3e",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/14.3.1/include/c++/tr1/riemann_zeta.tcc": "16821b451b60741ae6eb4bf82cde785c608b864f0e4d4546f6e286c948298e45",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/14.3.1/include/c++/tr1/special_function_util.h": "40bf289d195fb68711b87f97defac33c21b3107d592802aeb027d8271cbe40e2",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/14.3.1/include/c++/type_traits": "07f5248ab2ed56933a72f5f6d4aa3bce2aa28abcf24ec767d4a2650a50a3f5d5",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/14.3.1/include/c++/typeinfo": "be08338fc1be6f3c0c1540a28dc96e00eadf63bc46dbce7eef69296346b93174",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/14.3.1/include/c++/x86_64-pc-linux-gnu/bits/c++config.h": "66b37facc9a74fa1e6940d00bb38b70889db9969ea962b027c4d2224c6f6e2e0",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/14.3.1/include/c++/x86_64-pc-linux-gnu/bits/cpu_defines.h": "048c6257a6d3dbff2470a296b06afbf031e4eb7e3eec47014e011518e4facfd9",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/14.3.1/include/c++/x86_64-pc-linux-gnu/bits/os_defines.h": "e2550826f2bd1df806957a3c512f951435b495d27e109b63be632617f9d8173f",
+    "/usr/lib/libc.so.6": "bf1b02689a82ac33c948d5a674bb32b8c8d0e5e03cc857a638655f18dd29d28f",
+    "/usr/lib/libgcc_s.so.1": "9b9ab52d09988d978e19870a1f333fc187debedf4eb119aa09ebb7fb882ceadf",
+    "/usr/lib/libm.so.6": "cc68e144a22abd8c232e7aef5a2a1df6568da04f8366ae75571d8e087273b07c",
+    "/usr/lib/libstdc++.so.6": "4967297f640b28cd68d52624fcf1ddd035d78a91ebdc6f86d753a55436158b17",
+    "/usr/lib64/ld-linux-x86-64.so.2": "5a3438f526790d257a668769bda6c1ce46d094d2ed68da0541ac5600c47270c4"
+  },
+  "answers_verified": 64,
+  "answer_index": [
+    {
+      "id": "q11--s0",
+      "available": true,
+      "file": "answers/q11--s0.txt.zst",
+      "row_count": 1,
+      "columns": [
+        "revenue"
+      ],
+      "correctness": "oracle-pass",
+      "source_process": 0,
+      "source_phase": "cold",
+      "bytes_uncompressed": 63,
+      "sha256_uncompressed": "d829ebe75751c37d5ae0a5bf3ac5dbf6b8687d1aa19109b3275c1105aadd2bc3",
+      "sha256_compressed": "7f4661e05f7226ce32a2d85e27c69b54d5aa72ffdfe8458094b44bb183fde749",
+      "repeated_body_byte_equality": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "q12--s0",
+      "available": true,
+      "file": "answers/q12--s0.txt.zst",
+      "row_count": 1,
+      "columns": [
+        "revenue"
+      ],
+      "correctness": "oracle-pass",
+      "source_process": 1,
+      "source_phase": "cold",
+      "bytes_uncompressed": 62,
+      "sha256_uncompressed": "c2235840c567a3a91c70a7f7444c7a10f65ef8fe33a6667ee366203aa3c1bcd1",
+      "sha256_compressed": "d940743028a7993396cfa5885ddef549e734f792f58134fb182ebd0d33a910f1",
+      "repeated_body_byte_equality": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "q13--s0",
+      "available": true,
+      "file": "answers/q13--s0.txt.zst",
+      "row_count": 1,
+      "columns": [
+        "revenue"
+      ],
+      "correctness": "oracle-pass",
+      "source_process": 2,
+      "source_phase": "cold",
+      "bytes_uncompressed": 62,
+      "sha256_uncompressed": "5b5ca97c52dd40b371a11789fcc4b5d1ab6278e21fc6c2a9ef6c21cd02ea2e84",
+      "sha256_compressed": "f24fd81ba68aa211417c3b66706815ee46cfe90cc24dbec9a060cfca91fd62aa",
+      "repeated_body_byte_equality": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "q21--s0",
+      "available": true,
+      "file": "answers/q21--s0.txt.zst",
+      "row_count": 280,
+      "columns": [
+        "SUM",
+        "d_year",
+        "p_brand1"
+      ],
+      "correctness": "oracle-pass",
+      "source_process": 3,
+      "source_phase": "cold",
+      "bytes_uncompressed": 11374,
+      "sha256_uncompressed": "291da58f47131de5255db01f887d3a1a3b0f61cd6fe9a1c20b930b49b54953fd",
+      "sha256_compressed": "1e2b3b35bded78f8c0d67860a0aa11ee53b5230bf145e8ca47dd5508a3c80a97",
+      "repeated_body_byte_equality": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "q22--s0",
+      "available": true,
+      "file": "answers/q22--s0.txt.zst",
+      "row_count": 56,
+      "columns": [
+        "SUM",
+        "d_year",
+        "p_brand1"
+      ],
+      "correctness": "oracle-pass",
+      "source_process": 4,
+      "source_phase": "cold",
+      "bytes_uncompressed": 2296,
+      "sha256_uncompressed": "8ba481955625e22c5887b0ee2e47e026c89ef674a0c9b20596f8c74d61678f17",
+      "sha256_compressed": "f190f6f053091c4e69ed8140b5649bd0156e061eb5365405263b4f174c4ec674",
+      "repeated_body_byte_equality": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "q23--s0",
+      "available": true,
+      "file": "answers/q23--s0.txt.zst",
+      "row_count": 7,
+      "columns": [
+        "SUM",
+        "d_year",
+        "p_brand1"
+      ],
+      "correctness": "oracle-pass",
+      "source_process": 5,
+      "source_phase": "cold",
+      "bytes_uncompressed": 338,
+      "sha256_uncompressed": "2b7b63dad39f5649ee11e01285ba103fbb7fa7881bea1f8f764b202c3043573b",
+      "sha256_compressed": "8b11f84f6b136fcd93ff9c7310dd3a9749faa1f7a96ffebd73fdb0efdb5d177e",
+      "repeated_body_byte_equality": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "q31--s0",
+      "available": true,
+      "file": "answers/q31--s0.txt.zst",
+      "row_count": 150,
+      "columns": [
+        "c_nation",
+        "s_nation",
+        "d_year",
+        "revenue"
+      ],
+      "correctness": "oracle-pass",
+      "source_process": 6,
+      "source_phase": "cold",
+      "bytes_uncompressed": 7532,
+      "sha256_uncompressed": "ea0207b3493e1a954d479c63cb91f5f0f7b3a91869b04ef76009a076999d81a7",
+      "sha256_compressed": "642c5623bf6b11a0a273cb89d696e5333a56af0b2e2fdb110f53c5995d88d6d7",
+      "repeated_body_byte_equality": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "q32--s0",
+      "available": true,
+      "file": "answers/q32--s0.txt.zst",
+      "row_count": 600,
+      "columns": [
+        "c_city",
+        "s_city",
+        "d_year",
+        "revenue"
+      ],
+      "correctness": "oracle-pass",
+      "source_process": 7,
+      "source_phase": "cold",
+      "bytes_uncompressed": 33568,
+      "sha256_uncompressed": "96489fde5bacc534d4ef4868c847d6d4b9f226f91b56f6bdab09155d5a477e3c",
+      "sha256_compressed": "b28d53643f9998ecf29ca5c583c15967018298b46d2ea0c565face52026ece9f",
+      "repeated_body_byte_equality": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "q33--s0",
+      "available": true,
+      "file": "answers/q33--s0.txt.zst",
+      "row_count": 24,
+      "columns": [
+        "c_city",
+        "s_city",
+        "d_year",
+        "revenue"
+      ],
+      "correctness": "oracle-pass",
+      "source_process": 8,
+      "source_phase": "cold",
+      "bytes_uncompressed": 1387,
+      "sha256_uncompressed": "18fcfb31ce964b3f9ec365baf415a9b3d1de080841fcbaf0bc8a0183674f0803",
+      "sha256_compressed": "1aa2704c810b503418287830efcf81ce941b3dc4ad367d2bdbc1f5d3dafc4584",
+      "repeated_body_byte_equality": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "q34--s0",
+      "available": true,
+      "file": "answers/q34--s0.txt.zst",
+      "row_count": 4,
+      "columns": [
+        "c_city",
+        "s_city",
+        "d_year",
+        "revenue"
+      ],
+      "correctness": "oracle-pass",
+      "source_process": 9,
+      "source_phase": "cold",
+      "bytes_uncompressed": 288,
+      "sha256_uncompressed": "9fc0ddbfe8697428f3b1fb34ad2417df9d225e9b0438a8181e497673ab576abe",
+      "sha256_compressed": "0beaf709fee8c9bc17c964370658ccac34b5beb6d6495d56748300e93f8d3998",
+      "repeated_body_byte_equality": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "q41--s0",
+      "available": true,
+      "file": "answers/q41--s0.txt.zst",
+      "row_count": 35,
+      "columns": [
+        "d_year",
+        "c_nation",
+        "profit"
+      ],
+      "correctness": "oracle-pass",
+      "source_process": 10,
+      "source_phase": "cold",
+      "bytes_uncompressed": 1475,
+      "sha256_uncompressed": "4b95895e7819430992099d2d80222fedba3019d82306ca664520a46729fe1eee",
+      "sha256_compressed": "a6864e7a88bd432c505164e0fc800fac05d3ffed42a9f4dd2ec86b7111225d0f",
+      "repeated_body_byte_equality": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "q42--s0",
+      "available": true,
+      "file": "answers/q42--s0.txt.zst",
+      "row_count": 100,
+      "columns": [
+        "d_year",
+        "s_nation",
+        "p_category",
+        "profit"
+      ],
+      "correctness": "oracle-pass",
+      "source_process": 11,
+      "source_phase": "cold",
+      "bytes_uncompressed": 5182,
+      "sha256_uncompressed": "2010302efe672c4ea8b93d31cb06c67e547f0ef761a1ef266d2b2677bb8f87f1",
+      "sha256_compressed": "d2d99f855b4b2b4e3176dfa65bf35f6f060496a9c8f16f6fa13a2b3d8f12d6c6",
+      "repeated_body_byte_equality": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "q43--s0",
+      "available": true,
+      "file": "answers/q43--s0.txt.zst",
+      "row_count": 795,
+      "columns": [
+        "d_year",
+        "s_city",
+        "p_brand1",
+        "profit"
+      ],
+      "correctness": "oracle-pass",
+      "source_process": 12,
+      "source_phase": "cold",
+      "bytes_uncompressed": 42568,
+      "sha256_uncompressed": "c313ac8802d95337706d76adc5983c4bccbba8eed599a509289944eacc0975cd",
+      "sha256_compressed": "14772b376cd7be70712c46263fdc1e05de40280c34a0cdf350372a1f773c0508",
+      "repeated_body_byte_equality": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": "health_01_count_lineorder--s0",
+      "available": true,
+      "file": "answers/health_01_count_lineorder--s0.txt.zst",
+      "row_count": 1,
+      "columns": [
+        "COUNT"
+      ],
+      "correctness": "oracle-pass",
+      "source_process": 13,
+      "source_phase": "cold",
+      "bytes_uncompressed": 56,
+      "sha256_uncompressed": "3a3f970c2c6b2ee3cc35d22934551e21f9652dfac051553a765e578ad8d6a113",
+      "sha256_compressed": "e2a6d5fd3c2ca8b97f915f23a381ae99c2a678f90c104eccf4e6dfe347de375d",
+      "repeated_body_byte_equality": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "health_02_count_customer--s0",
+      "available": true,
+      "file": "answers/health_02_count_customer--s0.txt.zst",
+      "row_count": 1,
+      "columns": [
+        "COUNT"
+      ],
+      "correctness": "oracle-pass",
+      "source_process": 14,
+      "source_phase": "cold",
+      "bytes_uncompressed": 54,
+      "sha256_uncompressed": "e1b70ead0c889b3c1c04436e54ac5d7522406d10f984f7ac8e755209d4d0dbb7",
+      "sha256_compressed": "53237e71bae8dffd845f570d35b015561d8155ebdd2191e439a8b9521307c539",
+      "repeated_body_byte_equality": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "health_03_count_part--s0",
+      "available": true,
+      "file": "answers/health_03_count_part--s0.txt.zst",
+      "row_count": 1,
+      "columns": [
+        "COUNT"
+      ],
+      "correctness": "oracle-pass",
+      "source_process": 15,
+      "source_phase": "cold",
+      "bytes_uncompressed": 54,
+      "sha256_uncompressed": "082fc224bc4565c1fa27f272425363cc47bece2f34191c6d4f892f0b5911446f",
+      "sha256_compressed": "1114f303f2f95e7e47fff0b6215af83496bf7687a79d3294455d65d6acf26d96",
+      "repeated_body_byte_equality": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "health_04_count_supplier--s0",
+      "available": true,
+      "file": "answers/health_04_count_supplier--s0.txt.zst",
+      "row_count": 1,
+      "columns": [
+        "COUNT"
+      ],
+      "correctness": "oracle-pass",
+      "source_process": 16,
+      "source_phase": "cold",
+      "bytes_uncompressed": 53,
+      "sha256_uncompressed": "c1532e191a6149e08cd1a51b72621cc3059e2c2cd249cb8fba2d73e71dd78025",
+      "sha256_compressed": "b350cb9bbb28461cd1af3a54e1d26883a1a422d7db16a7672efa4ad0a9d463f9",
+      "repeated_body_byte_equality": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "health_05_count_ddate--s0",
+      "available": true,
+      "file": "answers/health_05_count_ddate--s0.txt.zst",
+      "row_count": 1,
+      "columns": [
+        "COUNT"
+      ],
+      "correctness": "oracle-pass",
+      "source_process": 17,
+      "source_phase": "cold",
+      "bytes_uncompressed": 52,
+      "sha256_uncompressed": "a82d32ba0fedb9f51e2771427277810df2331878200b86923e9a082c1175af27",
+      "sha256_compressed": "7aeb5f8dcb27b1f7971e3ede592920d22375e4d92ff28622bd7b3110beb7a724",
+      "repeated_body_byte_equality": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "filter_01_eq--s0",
+      "available": true,
+      "file": "answers/filter_01_eq--s0.txt.zst",
+      "row_count": 1,
+      "columns": [
+        "COUNT"
+      ],
+      "correctness": "oracle-pass",
+      "source_process": 18,
+      "source_phase": "cold",
+      "bytes_uncompressed": 55,
+      "sha256_uncompressed": "b1f5f36dc08a8dfb51380e4c55100736b4b5f80dde19438b3b5b4ca78e90816b",
+      "sha256_compressed": "e3625296954b9604764f4eb53a2088f1a81a7fc65d496489cb26e2202f20b70b",
+      "repeated_body_byte_equality": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "filter_02_range--s0",
+      "available": true,
+      "file": "answers/filter_02_range--s0.txt.zst",
+      "row_count": 1,
+      "columns": [
+        "COUNT"
+      ],
+      "correctness": "oracle-pass",
+      "source_process": 19,
+      "source_phase": "cold",
+      "bytes_uncompressed": 56,
+      "sha256_uncompressed": "3a402f7e2a6dd7970bc1d2f907105be59fd51945475517c377372484497736ef",
+      "sha256_compressed": "9f2d3201f4eee9e4641069dc2df6bc36e89e665095a04a9a5efae733e463d829",
+      "repeated_body_byte_equality": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "filter_03_or--s0",
+      "available": true,
+      "file": "answers/filter_03_or--s0.txt.zst",
+      "row_count": 1,
+      "columns": [
+        "COUNT"
+      ],
+      "correctness": "oracle-pass",
+      "source_process": 20,
+      "source_phase": "cold",
+      "bytes_uncompressed": 56,
+      "sha256_uncompressed": "cf08b5a10de416590b0517ad5065e32d75ce1de00989adfbed10e37c269964e8",
+      "sha256_compressed": "8aa15952c4a93aa5427336200e5870647e4da0624ec0125ab45bd166dd4e2ea9",
+      "repeated_body_byte_equality": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "filter_04_arithmetic--s0",
+      "available": true,
+      "file": "answers/filter_04_arithmetic--s0.txt.zst",
+      "row_count": 1,
+      "columns": [
+        "COUNT"
+      ],
+      "correctness": "oracle-pass",
+      "source_process": 21,
+      "source_phase": "cold",
+      "bytes_uncompressed": 56,
+      "sha256_uncompressed": "c7eeda7a4968025b3c9ebb326e6bbfbec4957118c047544d41b1a56fea6e0023",
+      "sha256_compressed": "080e86db0c490ec3dbbed460396c710e549afa9a02eedfcb1175c9566d4fa4fb",
+      "repeated_body_byte_equality": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "filter_05_not_is_null--s0",
+      "available": true,
+      "file": "answers/filter_05_not_is_null--s0.txt.zst",
+      "row_count": 1,
+      "columns": [
+        "COUNT"
+      ],
+      "correctness": "oracle-pass",
+      "source_process": 22,
+      "source_phase": "cold",
+      "bytes_uncompressed": 56,
+      "sha256_uncompressed": "3a3f970c2c6b2ee3cc35d22934551e21f9652dfac051553a765e578ad8d6a113",
+      "sha256_compressed": "e2a6d5fd3c2ca8b97f915f23a381ae99c2a678f90c104eccf4e6dfe347de375d",
+      "repeated_body_byte_equality": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "filter_06_complex_boolean--s0",
+      "available": true,
+      "file": "answers/filter_06_complex_boolean--s0.txt.zst",
+      "row_count": 1,
+      "columns": [
+        "COUNT"
+      ],
+      "correctness": "oracle-pass",
+      "source_process": 23,
+      "source_phase": "cold",
+      "bytes_uncompressed": 56,
+      "sha256_uncompressed": "898173e31706347a9ecd92b73103383ecccec8c3c0cab69ddd4b5b1cc28ae6e6",
+      "sha256_compressed": "95114176becb13d15644a7c02390d2df7d87aea6615fedfa0c9e0ff166b51dd6",
+      "repeated_body_byte_equality": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "proj_01_single_column--s0",
+      "available": true,
+      "file": "answers/proj_01_single_column--s0.txt.zst",
+      "row_count": 59986217,
+      "columns": [
+        "lo_orderkey"
+      ],
+      "correctness": "execution-only",
+      "source_process": 24,
+      "source_phase": "cold",
+      "bytes_uncompressed": 528764477,
+      "sha256_uncompressed": "ae8de4edc9231d14e72213684946c7bad43b1afb890b092715d41073b348b2d2",
+      "sha256_compressed": "d4d258d6a50411ba6b86e828f91963f359e9493451eeb6339638110ed1dd3e17",
+      "repeated_body_byte_equality": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "proj_02_two_columns--s0",
+      "available": true,
+      "file": "answers/proj_02_two_columns--s0.txt.zst",
+      "row_count": 59986217,
+      "columns": [
+        "lo_orderkey",
+        "lo_revenue"
+      ],
+      "correctness": "execution-only",
+      "source_process": 25,
+      "source_phase": "cold",
+      "bytes_uncompressed": 1949070402,
+      "sha256_uncompressed": "516759fad260d56ea24d0f0d8bc6588f5566a2c1a8c7e8d11e76928bf8f90487",
+      "sha256_compressed": "84f0cd87858b7f0d1ff760b29da6230b53ebebdaa041b3c64958225333260a64",
+      "repeated_body_byte_equality": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "proj_03_arithmetic_expr--s0",
+      "available": true,
+      "file": "answers/proj_03_arithmetic_expr--s0.txt.zst",
+      "row_count": 59986217,
+      "columns": [
+        "expr"
+      ],
+      "correctness": "execution-only",
+      "source_process": 26,
+      "source_phase": "cold",
+      "bytes_uncompressed": 469749188,
+      "sha256_uncompressed": "729c5d5dae8ba61f30350f0843a037513608bcce3efbfab8d119675288393e1c",
+      "sha256_compressed": "e8b16417d9654309c704503e6768a6aa3a90b2bf8cfe7cb8145d7865288d2485",
+      "repeated_body_byte_equality": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "proj_04_boolean_expr--s0",
+      "available": true,
+      "file": "answers/proj_04_boolean_expr--s0.txt.zst",
+      "row_count": 59986217,
+      "columns": [
+        "expr"
+      ],
+      "correctness": "oracle-pass",
+      "source_process": 27,
+      "source_phase": "cold",
+      "bytes_uncompressed": 119972487,
+      "sha256_uncompressed": "511d3e6cc9b964c803e745be5a159a2a041141c5532c64ac48ea8c5218deca01",
+      "sha256_compressed": "2208e6c4086b79e2c712f677f7fea6da07f86edd381d3071368a7d635097e25a",
+      "repeated_body_byte_equality": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "proj_05_select_star_small_dimension--s0",
+      "available": true,
+      "file": "answers/proj_05_select_star_small_dimension--s0.txt.zst",
+      "row_count": 2557,
+      "columns": [
+        "d_datekey",
+        "d_date",
+        "d_dayofweek",
+        "d_month",
+        "d_year",
+        "d_yearmonthnum",
+        "d_yearmonth",
+        "d_daynuminweek",
+        "d_daynuminmonth",
+        "d_daynuminyear",
+        "d_monthnuminyear",
+        "d_weeknuminyear",
+        "d_sellingseason",
+        "d_lastdayinweekfl",
+        "d_lastdayinmonthfl",
+        "d_holidayfl",
+        "d_weekdayfl"
+      ],
+      "correctness": "oracle-pass",
+      "source_process": 28,
+      "source_phase": "cold",
+      "bytes_uncompressed": 359228,
+      "sha256_uncompressed": "cef65b5e403f588e3a4657c7f92be82a9af71a69d2b72461c6e26ebd30d33391",
+      "sha256_compressed": "5436d28672f0fc855acd3fe50799fc5d5fcab2c87854ec0e3b3bafc91272b51a",
+      "repeated_body_byte_equality": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "agg_01_count_star--s0",
+      "available": true,
+      "file": "answers/agg_01_count_star--s0.txt.zst",
+      "row_count": 1,
+      "columns": [
+        "COUNT"
+      ],
+      "correctness": "oracle-pass",
+      "source_process": 29,
+      "source_phase": "cold",
+      "bytes_uncompressed": 56,
+      "sha256_uncompressed": "3a3f970c2c6b2ee3cc35d22934551e21f9652dfac051553a765e578ad8d6a113",
+      "sha256_compressed": "e2a6d5fd3c2ca8b97f915f23a381ae99c2a678f90c104eccf4e6dfe347de375d",
+      "repeated_body_byte_equality": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "agg_02_count_expr--s0",
+      "available": true,
+      "file": "answers/agg_02_count_expr--s0.txt.zst",
+      "row_count": 1,
+      "columns": [
+        "COUNT"
+      ],
+      "correctness": "oracle-pass",
+      "source_process": 30,
+      "source_phase": "cold",
+      "bytes_uncompressed": 56,
+      "sha256_uncompressed": "3a3f970c2c6b2ee3cc35d22934551e21f9652dfac051553a765e578ad8d6a113",
+      "sha256_compressed": "e2a6d5fd3c2ca8b97f915f23a381ae99c2a678f90c104eccf4e6dfe347de375d",
+      "repeated_body_byte_equality": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "agg_03_sum_min_max--s0",
+      "available": true,
+      "file": "answers/agg_03_sum_min_max--s0.txt.zst",
+      "row_count": 1,
+      "columns": [
+        "SUM",
+        "MIN",
+        "MAX"
+      ],
+      "correctness": "oracle-pass",
+      "source_process": 31,
+      "source_phase": "cold",
+      "bytes_uncompressed": 99,
+      "sha256_uncompressed": "a1bb13ed0b1e0cbd340a8e71b74d43a0907f2e30e556eeb16345f5effe4a9777",
+      "sha256_compressed": "168ae022a31166753ad565441c0c494cf01965620bfba2303c1df3a306f43055",
+      "repeated_body_byte_equality": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "agg_04_avg--s0",
+      "available": true,
+      "file": "answers/agg_04_avg--s0.txt.zst",
+      "row_count": 1,
+      "columns": [
+        "AVG"
+      ],
+      "correctness": "oracle-pass",
+      "source_process": 32,
+      "source_phase": "cold",
+      "bytes_uncompressed": 62,
+      "sha256_uncompressed": "95b73d1c7d8a3978dc143e5fd67fbb34e781909cfeee828141db1ed45ce869ac",
+      "sha256_compressed": "98e9e3b0f38dde5b14af5d315a5380f552e404993017c9e9fd8aab1dce0b2a33",
+      "repeated_body_byte_equality": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "agg_05_all_basic_aggs--s0",
+      "available": true,
+      "file": "answers/agg_05_all_basic_aggs--s0.txt.zst",
+      "row_count": 1,
+      "columns": [
+        "COUNT",
+        "COUNT",
+        "SUM",
+        "MIN",
+        "MAX",
+        "AVG"
+      ],
+      "correctness": "oracle-pass",
+      "source_process": 33,
+      "source_phase": "cold",
+      "bytes_uncompressed": 162,
+      "sha256_uncompressed": "5d27bbe8da795bcb783fad6a5b5164cf65f635e57e6f410e88d1cf309496162f",
+      "sha256_compressed": "f4118e92ecfa06c4493d4b0ba016fe7c69aa52deafe0033a9571dd05542e295f",
+      "repeated_body_byte_equality": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "agg_06_aggregate_expression--s0",
+      "available": true,
+      "file": "answers/agg_06_aggregate_expression--s0.txt.zst",
+      "row_count": 1,
+      "columns": [
+        "SUM",
+        "AVG"
+      ],
+      "correctness": "oracle-pass",
+      "source_process": 34,
+      "source_phase": "cold",
+      "bytes_uncompressed": 94,
+      "sha256_uncompressed": "73438f44e1167f388787393cdf7d93b9faf88c4c8008ef523552c321f0b4ddce",
+      "sha256_compressed": "7f0f8b9701cecd79489e434d86d57ff42d77f1ccfe3176f04d9a701a02d90380",
+      "repeated_body_byte_equality": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "group_01_year_sum--s0",
+      "available": true,
+      "file": "answers/group_01_year_sum--s0.txt.zst",
+      "row_count": 7,
+      "columns": [
+        "d_year",
+        "SUM"
+      ],
+      "correctness": "oracle-pass",
+      "source_process": 35,
+      "source_phase": "cold",
+      "bytes_uncompressed": 257,
+      "sha256_uncompressed": "9a0a5a27294d2bcbdece46ae8495aa3522e57c3ecaffe4f379c668730b61a538",
+      "sha256_compressed": "a3fe1e4d784ce5a02516d584047fd3f2e3d7f42ab210befa898a5717d5799d95",
+      "repeated_body_byte_equality": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "group_02_year_brand_sum_q21_shape--s0",
+      "available": true,
+      "file": "answers/group_02_year_brand_sum_q21_shape--s0.txt.zst",
+      "row_count": 280,
+      "columns": [
+        "SUM",
+        "d_year",
+        "p_brand1"
+      ],
+      "correctness": "oracle-pass",
+      "source_process": 36,
+      "source_phase": "cold",
+      "bytes_uncompressed": 11374,
+      "sha256_uncompressed": "291da58f47131de5255db01f887d3a1a3b0f61cd6fe9a1c20b930b49b54953fd",
+      "sha256_compressed": "1e2b3b35bded78f8c0d67860a0aa11ee53b5230bf145e8ca47dd5508a3c80a97",
+      "repeated_body_byte_equality": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "group_03_customer_nation_supplier_nation--s0",
+      "available": true,
+      "file": "answers/group_03_customer_nation_supplier_nation--s0.txt.zst",
+      "row_count": 25,
+      "columns": [
+        "c_nation",
+        "s_nation",
+        "SUM"
+      ],
+      "correctness": "oracle-pass",
+      "source_process": 37,
+      "source_phase": "cold",
+      "bytes_uncompressed": 1213,
+      "sha256_uncompressed": "ec89591e37ce968fe10b3bd515bd708777ebc4950a3f5a6c61215b9912d20084",
+      "sha256_compressed": "12d4d25d85ac181a6bc72f2e1670391a523283e9edea65f75f89d45570edda06",
+      "repeated_body_byte_equality": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "join_01_customer_filter--s0",
+      "available": true,
+      "file": "answers/join_01_customer_filter--s0.txt.zst",
+      "row_count": 1,
+      "columns": [
+        "COUNT"
+      ],
+      "correctness": "oracle-pass",
+      "source_process": 38,
+      "source_phase": "cold",
+      "bytes_uncompressed": 56,
+      "sha256_uncompressed": "c1d630c943d4fc1b42e34a9277c43eda8ff1c8a2935b5e805f96606063fc1eb1",
+      "sha256_compressed": "7000b6630c7efefb9722ce8807c7e709cdf7084036f3232b64928daa4455c957",
+      "repeated_body_byte_equality": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "join_02_supplier_filter--s0",
+      "available": true,
+      "file": "answers/join_02_supplier_filter--s0.txt.zst",
+      "row_count": 1,
+      "columns": [
+        "COUNT"
+      ],
+      "correctness": "oracle-pass",
+      "source_process": 39,
+      "source_phase": "cold",
+      "bytes_uncompressed": 56,
+      "sha256_uncompressed": "527ad179eb4444fb7830aa2d5cc4535495390e14e74ee986e7fbc562b7363d12",
+      "sha256_compressed": "9ca031ce8d493c1bc53b7a82e519756faaaa3910a6cbbbb48127cc768caf5cb3",
+      "repeated_body_byte_equality": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "join_03_part_filter--s0",
+      "available": true,
+      "file": "answers/join_03_part_filter--s0.txt.zst",
+      "row_count": 1,
+      "columns": [
+        "COUNT"
+      ],
+      "correctness": "oracle-pass",
+      "source_process": 40,
+      "source_phase": "cold",
+      "bytes_uncompressed": 55,
+      "sha256_uncompressed": "ebe13703ed97ebe24a34729b4b2f531af0c2b0a70f293b36fc892d85f4418d2c",
+      "sha256_compressed": "655950d29b391ebfcf05275655bd2c2315f52f3d32016562d62387aeebddafa6",
+      "repeated_body_byte_equality": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "join_04_date_filter--s0",
+      "available": true,
+      "file": "answers/join_04_date_filter--s0.txt.zst",
+      "row_count": 1,
+      "columns": [
+        "COUNT"
+      ],
+      "correctness": "oracle-pass",
+      "source_process": 41,
+      "source_phase": "cold",
+      "bytes_uncompressed": 55,
+      "sha256_uncompressed": "c7ef51e460e732639fe5eb2ee6c681b7e906e18008ee7769fe37772287cf43d9",
+      "sha256_compressed": "2eec5f0ccd0ccaf7c749472d85c8066efe25ac711cf7ac5ad620fdfa15a085b6",
+      "repeated_body_byte_equality": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "join_05_four_table_count--s0",
+      "available": true,
+      "file": "answers/join_05_four_table_count--s0.txt.zst",
+      "row_count": 1,
+      "columns": [
+        "COUNT"
+      ],
+      "correctness": "oracle-pass",
+      "source_process": 42,
+      "source_phase": "cold",
+      "bytes_uncompressed": 54,
+      "sha256_uncompressed": "ef4e0b3158036556500dbe7aa968d4d191181250a852c3a25760a8a63ad255eb",
+      "sha256_compressed": "440978c767e093c453091fb8fcd1f64591ff6dea6654baf997d87c7b80d334d7",
+      "repeated_body_byte_equality": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "proj_join_01_selected_columns--s0",
+      "available": true,
+      "file": "answers/proj_join_01_selected_columns--s0.txt.zst",
+      "row_count": 11916634,
+      "columns": [
+        "lo_orderkey",
+        "c_nation",
+        "c_region"
+      ],
+      "correctness": "execution-only",
+      "source_process": 43,
+      "source_phase": "cold",
+      "bytes_uncompressed": 553883741,
+      "sha256_uncompressed": "6bc59d3a05352ed187ec69f7b811adca28e4c736ef9b6664ae34b41af1fa09f7",
+      "sha256_compressed": "e41fe9d6f003779db5cc14d1cbf0c0f61396b777154ece86f3905c3edf74c5a8",
+      "repeated_body_byte_equality": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "proj_join_02_star_customer--s0",
+      "available": false,
+      "outcomes": [
+        "memory-rejected"
+      ]
+    },
+    {
+      "id": "proj_join_03_three_table_selected--s0",
+      "available": true,
+      "file": "answers/proj_join_03_three_table_selected--s0.txt.zst",
+      "row_count": 2397138,
+      "columns": [
+        "lo_orderkey",
+        "c_nation",
+        "s_nation",
+        "lo_revenue"
+      ],
+      "correctness": "execution-only",
+      "source_process": 45,
+      "source_phase": "cold",
+      "bytes_uncompressed": 132743884,
+      "sha256_uncompressed": "3160b53c376a189627ac2639ac75d9aa6bef35df23ab864351d01e028fd3c6aa",
+      "sha256_compressed": "5b7a01c9830b2c9411c2506fde42008f1faeef990a3df5c4393784931ed7e0c4",
+      "repeated_body_byte_equality": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "proj_join_04_expression_after_join--s0",
+      "available": true,
+      "file": "answers/proj_join_04_expression_after_join--s0.txt.zst",
+      "row_count": 11916634,
+      "columns": [
+        "expr",
+        "c_nation"
+      ],
+      "correctness": "execution-only",
+      "source_process": 46,
+      "source_phase": "cold",
+      "bytes_uncompressed": 399166454,
+      "sha256_uncompressed": "2264772493a8b40fc97fa82ac5283ce8fb486be67bc0cadcada557696e3d7486",
+      "sha256_compressed": "3b5f8db50c859b2f8f9fe278023fb62dde33f746a6ee17cd566f0512e9d707c9",
+      "repeated_body_byte_equality": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "custom1--s0",
+      "available": true,
+      "file": "answers/custom1--s0.txt.zst",
+      "row_count": 6,
+      "columns": [
+        "d_year",
+        "SUM"
+      ],
+      "correctness": "oracle-pass",
+      "source_process": 47,
+      "source_phase": "cold",
+      "bytes_uncompressed": 228,
+      "sha256_uncompressed": "a2ccbc45fa52ae1da6eef1e45878976a87780e07217f6d3bd3fd13b98b495f6f",
+      "sha256_compressed": "d30ceb73d4e7f399c44e76d45a0280d2643c82b4ad533cd95e190f64c140268f",
+      "repeated_body_byte_equality": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "custom2--s0",
+      "available": true,
+      "file": "answers/custom2--s0.txt.zst",
+      "row_count": 2,
+      "columns": [
+        "d_year",
+        "SUM"
+      ],
+      "correctness": "execution-only",
+      "source_process": 48,
+      "source_phase": "cold",
+      "bytes_uncompressed": 110,
+      "sha256_uncompressed": "e1f5d92d23ff34c9adb2efe8934ee8f918889c60f3dc7f41f78b7a166677f204",
+      "sha256_compressed": "6cf978bff50c45516fc06ce68428ae9d7ace3e5e8b6b53398c8b06d9c0b72b06",
+      "repeated_body_byte_equality": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "custom3--s0",
+      "available": true,
+      "file": "answers/custom3--s0.txt.zst",
+      "row_count": 5,
+      "columns": [
+        "c_nation",
+        "SUM"
+      ],
+      "correctness": "oracle-pass",
+      "source_process": 49,
+      "source_phase": "cold",
+      "bytes_uncompressed": 219,
+      "sha256_uncompressed": "9f1f5afb8d9b79fecc370195b8fa077897add49a286f366a2989cbcb3319f76a",
+      "sha256_compressed": "5d5d4a668f2cbbe5cc63db25335ffd998d6a199d733490d4ea34003dfe0478bc",
+      "repeated_body_byte_equality": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "custom4--s0",
+      "available": true,
+      "file": "answers/custom4--s0.txt.zst",
+      "row_count": 5,
+      "columns": [
+        "c_region",
+        "profit"
+      ],
+      "correctness": "execution-only",
+      "source_process": 50,
+      "source_phase": "cold",
+      "bytes_uncompressed": 233,
+      "sha256_uncompressed": "40236884883a79e6bf5a94188935ba77d552cc3fa163fae16dda0f2dcac3462e",
+      "sha256_compressed": "6425401bdfb8d9dc6c4bdabb7113a3947783bd15ee31a68110842e4afa895296",
+      "repeated_body_byte_equality": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "custom5--s0",
+      "available": true,
+      "file": "answers/custom5--s0.txt.zst",
+      "row_count": 1,
+      "columns": [
+        "COUNT"
+      ],
+      "correctness": "oracle-pass",
+      "source_process": 51,
+      "source_phase": "cold",
+      "bytes_uncompressed": 56,
+      "sha256_uncompressed": "fdfed521c59c24bfd55b725fe34340e470a75ba35735a7610844d3431bedfe5a",
+      "sha256_compressed": "d30bd021ec529c2cc8bc984ee91f612fefcb4feb82863304712033689a607ed4",
+      "repeated_body_byte_equality": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "nullable_agg--s0",
+      "available": true,
+      "file": "answers/nullable_agg--s0.txt.zst",
+      "row_count": 1,
+      "columns": [
+        "COUNT",
+        "COUNT",
+        "SUM",
+        "AVG"
+      ],
+      "correctness": "oracle-pass",
+      "source_process": 52,
+      "source_phase": "cold",
+      "bytes_uncompressed": 131,
+      "sha256_uncompressed": "b8adbdc8b841f857e62293fa257e32fd2807eb6b2663df54ade44931ecb70acf",
+      "sha256_compressed": "ae1eb21264c51cef50ce2653dd1f5757ec745d793ff95226cf51445dacc33089",
+      "repeated_body_byte_equality": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "nullable_is_null--s0",
+      "available": true,
+      "file": "answers/nullable_is_null--s0.txt.zst",
+      "row_count": 59986217,
+      "columns": [
+        "expr"
+      ],
+      "correctness": "oracle-pass",
+      "source_process": 53,
+      "source_phase": "cold",
+      "bytes_uncompressed": 119972487,
+      "sha256_uncompressed": "511d3e6cc9b964c803e745be5a159a2a041141c5532c64ac48ea8c5218deca01",
+      "sha256_compressed": "2208e6c4086b79e2c712f677f7fea6da07f86edd381d3071368a7d635097e25a",
+      "repeated_body_byte_equality": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "nullable_where--s0",
+      "available": true,
+      "file": "answers/nullable_where--s0.txt.zst",
+      "row_count": 1,
+      "columns": [
+        "COUNT"
+      ],
+      "correctness": "oracle-pass",
+      "source_process": 54,
+      "source_phase": "cold",
+      "bytes_uncompressed": 49,
+      "sha256_uncompressed": "c273e60d898fb997d6afbd94b114d7b79f47fa058e68210559fdc2d0fd6265ee",
+      "sha256_compressed": "0cfea7aaf21c66e12a9e37ac1a2bf0e4d37c2c0b0f9778869a61939b7b0bc8ba",
+      "repeated_body_byte_equality": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "three_valued_logic--s0",
+      "available": true,
+      "file": "answers/three_valued_logic--s0.txt.zst",
+      "row_count": 1,
+      "columns": [
+        "COUNT"
+      ],
+      "correctness": "oracle-pass",
+      "source_process": 55,
+      "source_phase": "cold",
+      "bytes_uncompressed": 56,
+      "sha256_uncompressed": "3a3f970c2c6b2ee3cc35d22934551e21f9652dfac051553a765e578ad8d6a113",
+      "sha256_compressed": "e2a6d5fd3c2ca8b97f915f23a381ae99c2a678f90c104eccf4e6dfe347de375d",
+      "repeated_body_byte_equality": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "three_valued_logic--s1",
+      "available": true,
+      "file": "answers/three_valued_logic--s1.txt.zst",
+      "row_count": 59986217,
+      "columns": [
+        "expr"
+      ],
+      "correctness": "oracle-pass",
+      "source_process": 56,
+      "source_phase": "cold",
+      "bytes_uncompressed": 119972487,
+      "sha256_uncompressed": "08756317d712f6601392c1e43d12170a5124a397a61fa5413c471af2c7780e6b",
+      "sha256_compressed": "cb7a21c7685b38012f88d2570fe3c9b2c2ea3927bdd6ea4d9d48d9c79cb29f36",
+      "repeated_body_byte_equality": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "three_valued_logic--s2",
+      "available": true,
+      "file": "answers/three_valued_logic--s2.txt.zst",
+      "row_count": 59986217,
+      "columns": [
+        "expr"
+      ],
+      "correctness": "oracle-pass",
+      "source_process": 57,
+      "source_phase": "cold",
+      "bytes_uncompressed": 119972487,
+      "sha256_uncompressed": "511d3e6cc9b964c803e745be5a159a2a041141c5532c64ac48ea8c5218deca01",
+      "sha256_compressed": "2208e6c4086b79e2c712f677f7fea6da07f86edd381d3071368a7d635097e25a",
+      "repeated_body_byte_equality": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "topn_01_order_by_sum_desc_limit--s0",
+      "available": true,
+      "file": "answers/topn_01_order_by_sum_desc_limit--s0.txt.zst",
+      "row_count": 5,
+      "columns": [
+        "d_year",
+        "SUM"
+      ],
+      "correctness": "oracle-pass",
+      "source_process": 58,
+      "source_phase": "cold",
+      "bytes_uncompressed": 199,
+      "sha256_uncompressed": "4a2c259e3a30e200d1922cd73f4846bb15467d03de8260b8979fac0b61294793",
+      "sha256_compressed": "a2001145a8087ee227849f8f6feb80f43c1862ba1a213c423709b60ff89dccbc",
+      "repeated_body_byte_equality": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "topn_02_order_by_projection--s0",
+      "available": true,
+      "file": "answers/topn_02_order_by_projection--s0.txt.zst",
+      "row_count": 100,
+      "columns": [
+        "lo_orderkey",
+        "lo_revenue"
+      ],
+      "correctness": "execution-only",
+      "source_process": 59,
+      "source_phase": "cold",
+      "bytes_uncompressed": 2839,
+      "sha256_uncompressed": "b46a29603e6e70f43a89c9e1dd04da827ff4bea30bc670f214dd6b3027e2c30b",
+      "sha256_compressed": "6336c2a3a64571b3a77d7cc3b49fe0e9f59322e80912b1aa0607e35ffdc783e2",
+      "repeated_body_byte_equality": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "having_01_sum_threshold--s0",
+      "available": true,
+      "file": "answers/having_01_sum_threshold--s0.txt.zst",
+      "row_count": 7,
+      "columns": [
+        "d_year",
+        "SUM"
+      ],
+      "correctness": "oracle-pass",
+      "source_process": 60,
+      "source_phase": "cold",
+      "bytes_uncompressed": 257,
+      "sha256_uncompressed": "9a0a5a27294d2bcbdece46ae8495aa3522e57c3ecaffe4f379c668730b61a538",
+      "sha256_compressed": "a3fe1e4d784ce5a02516d584047fd3f2e3d7f42ab210befa898a5717d5799d95",
+      "repeated_body_byte_equality": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "case_01_bucketed_sum--s0",
+      "available": true,
+      "file": "answers/case_01_bucketed_sum--s0.txt.zst",
+      "row_count": 3,
+      "columns": [
+        "qty_bucket",
+        "revenue"
+      ],
+      "correctness": "oracle-pass",
+      "source_process": 61,
+      "source_phase": "cold",
+      "bytes_uncompressed": 140,
+      "sha256_uncompressed": "cbee85bb8e736ff95877673fa58680826ec070e078c5d8aef4d44d8d34ff79d2",
+      "sha256_compressed": "f5df9e10c12d4c0b805f48489df1c58f0faba796fcce8980df77c80d818d048c",
+      "repeated_body_byte_equality": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "case_02_conditional_sum--s0",
+      "available": true,
+      "file": "answers/case_02_conditional_sum--s0.txt.zst",
+      "row_count": 5,
+      "columns": [
+        "d_year",
+        "low_qty_revenue",
+        "discount_1_revenue"
+      ],
+      "correctness": "oracle-pass",
+      "source_process": 62,
+      "source_phase": "cold",
+      "bytes_uncompressed": 307,
+      "sha256_uncompressed": "dcdcc71305400d726b126672c9ae6cfacf4bdf868d91123c40dd32b5d3acf428",
+      "sha256_compressed": "078f549589bbeee1b947c9f189e512bc49cb46fe9035209c77ff2874ac4b4f32",
+      "repeated_body_byte_equality": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "alias_02_table_column_aliases--s0",
+      "available": true,
+      "file": "answers/alias_02_table_column_aliases--s0.txt.zst",
+      "row_count": 5,
+      "columns": [
+        "order_year",
+        "revenue"
+      ],
+      "correctness": "oracle-pass",
+      "source_process": 63,
+      "source_phase": "cold",
+      "bytes_uncompressed": 207,
+      "sha256_uncompressed": "70136c0ecc399c5f2481cfbc5c0c2fc995d86b0044a479c0346bd961a82ff814",
+      "sha256_compressed": "f74389769f555b61625bda4623ce0a72e4df5c53a2b72efb4acedc84386c1cbe",
+      "repeated_body_byte_equality": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "stress_01_wide_star_customer--s0",
+      "available": false,
+      "outcomes": [
+        "memory-rejected"
+      ]
+    },
+    {
+      "id": "stress_02_wide_star_customer_supplier--s0",
+      "available": true,
+      "file": "answers/stress_02_wide_star_customer_supplier--s0.txt.zst",
+      "row_count": 2397138,
+      "columns": [
+        "s_suppkey",
+        "s_name",
+        "s_address",
+        "s_city",
+        "s_nation",
+        "s_region",
+        "s_phone",
+        "c_custkey",
+        "c_name",
+        "c_address",
+        "c_city",
+        "c_nation",
+        "c_region",
+        "c_phone",
+        "c_mktsegment",
+        "lo_orderkey",
+        "lo_linenumber",
+        "lo_custkey",
+        "lo_partkey",
+        "lo_suppkey",
+        "lo_orderdate",
+        "lo_orderpriority",
+        "lo_shippriority",
+        "lo_quantity",
+        "lo_extendedprice",
+        "lo_ordtotalprice",
+        "lo_discount",
+        "lo_revenue",
+        "lo_supplycost",
+        "lo_tax",
+        "lo_commitdate",
+        "lo_shipmode"
+      ],
+      "correctness": "execution-only",
+      "source_process": 65,
+      "source_phase": "cold",
+      "bytes_uncompressed": 921963111,
+      "sha256_uncompressed": "46cd23133abfa47dc7aaed45cb365d71eda5f97bf31d1e4ed736cc8a0ec50b32",
+      "sha256_compressed": "c01b49b4fc32d15d995fd9d9ff809c24386a70de6a1f872c4beeeed32243eba1",
+      "repeated_body_byte_equality": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  ],
+  "environment_inventory": "build/olap-practice-bench/run-20261209-v1/inventory",
+  "completed_utc": "2026-12-09T11:59:18.735182+00:00",
+  "scope": "One plain cold +three immediate hot per statement, one 66-statement SSB-first session. 64 complete archived answers; oracle coverage is explicit, not all answers are independently verified."
+}

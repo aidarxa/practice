@@ -1,0 +1,91 @@
+{
+  "source_directory": "build/olap-practice-bench/memory-20261209-v3",
+  "protected_inputs_verified": 421,
+  "source_sha256": {
+    "test/olap_practice_bench/memory.py": "80113e5ede5cdada3c19ec37cb3612df30ef563ad7b292a04051a025ad2c6e87",
+    "test/olap_practice_bench/memory_plan.cpp": "ead00c68aa3fa784272c24bfcb400ea082566c61d779428c3e4f3b7a5402f2b6"
+  },
+  "memory_json_sha256": "ae9d83165103718b756aadd240d9fcfdd18718583c99bdd68231505f1dae0e1d",
+  "scope": "Offline continuation of current owner allocations, not a measured hardware peak. No SQL execution, GPU launches, or policy changes. CPU QueryResult RAM and hidden runtime allocations are not included.",
+  "selected_customers": 59761,
+  "observed_first_requirement_bytes": 7739165489,
+  "observed_budget_bytes": 7715841639,
+  "calculations": [
+    {
+      "query_id": "proj_join_02_star_customer",
+      "result_rows": 11916634,
+      "output_columns": 25,
+      "base_bytes": 4959766825,
+      "one_output_values_bytes": 3241324448,
+      "modeled_device_peak_bytes": 11894346985,
+      "full_fetch_guard_upper_bound_bytes": 9344748121,
+      "additional_to_loaded_base_bytes": 6934580160,
+      "shortfall_to_budget_bytes": 4178505346,
+      "total_with_10pct_reserve_bytes": 13215941095,
+      "device_peak_breakdown_bytes": {
+        "base_columns": 4959766825,
+        "projection_values": 3241324448,
+        "projection_byte_validity": 297915850,
+        "output_values": 3241324448,
+        "output_bitmap_capacity": 55859400,
+        "output_permutation": 95333072,
+        "services_and_prepared_buffers": 2822942
+      },
+      "first_rejected": {
+        "allocation": "text_scratch_slot_42",
+        "old_bytes": 0,
+        "new_bytes": 95333072,
+        "resident_before": 7643832417,
+        "required_bytes": 7739165489,
+        "exceeds_budget": true
+      },
+      "peak_event": {
+        "allocation": "result-validity-24",
+        "old_bytes": 0,
+        "new_bytes": 2234376,
+        "resident_before": 11892112609,
+        "required_bytes": 11894346985,
+        "exceeds_budget": true
+      },
+      "plan_sha256": "bad6f1d08436ffa9757397fd1c437d9a77c5ee859dc8e25b59041688039c2995"
+    },
+    {
+      "query_id": "stress_01_wide_star_customer",
+      "result_rows": 11916634,
+      "output_columns": 25,
+      "base_bytes": 4959766825,
+      "one_output_values_bytes": 3241324448,
+      "modeled_device_peak_bytes": 11894346985,
+      "full_fetch_guard_upper_bound_bytes": 9344748121,
+      "additional_to_loaded_base_bytes": 6934580160,
+      "shortfall_to_budget_bytes": 4178505346,
+      "total_with_10pct_reserve_bytes": 13215941095,
+      "device_peak_breakdown_bytes": {
+        "base_columns": 4959766825,
+        "projection_values": 3241324448,
+        "projection_byte_validity": 297915850,
+        "output_values": 3241324448,
+        "output_bitmap_capacity": 55859400,
+        "output_permutation": 95333072,
+        "services_and_prepared_buffers": 2822942
+      },
+      "first_rejected": {
+        "allocation": "text_scratch_slot_42",
+        "old_bytes": 0,
+        "new_bytes": 95333072,
+        "resident_before": 7643832417,
+        "required_bytes": 7739165489,
+        "exceeds_budget": true
+      },
+      "peak_event": {
+        "allocation": "result-validity-24",
+        "old_bytes": 0,
+        "new_bytes": 2234376,
+        "resident_before": 11892112609,
+        "required_bytes": 11894346985,
+        "exceeds_budget": true
+      },
+      "plan_sha256": "bad6f1d08436ffa9757397fd1c437d9a77c5ee859dc8e25b59041688039c2995"
+    }
+  ]
+}
