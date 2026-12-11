@@ -1,0 +1,373 @@
+{
+  "source_root": "/home/aidar/ssb/client-output-ssb-20261211-v1",
+  "series": {
+    "prepared_utc": "2026-12-11T16:15:41.444804+00:00",
+    "profile": "client-full-output-v1",
+    "instances": 14,
+    "planned_attempts": 65,
+    "engine": "clickhouse",
+    "variant": "star",
+    "database": "ssb_sf10",
+    "cases": [
+      {
+        "id": "q11--s0",
+        "query_id": "q11",
+        "class_id": "07_ssb_standard",
+        "status": "current",
+        "path": "sql/07_ssb_standard/q11.sql",
+        "statement_index": 0,
+        "sql": "select sum(lo_extendedprice * lo_discount) as revenue\nfrom lineorder\nwhere lo_orderdate >= 19930101 and lo_orderdate <= 19940101 and lo_discount>=1\nand lo_discount<=3\nand lo_quantity<25",
+        "timeout_sec": 120
+      },
+      {
+        "id": "q12--s0",
+        "query_id": "q12",
+        "class_id": "07_ssb_standard",
+        "status": "current",
+        "path": "sql/07_ssb_standard/q12.sql",
+        "statement_index": 0,
+        "sql": "select sum(lo_extendedprice * lo_discount) as revenue\nfrom lineorder\nwhere lo_orderdate >= 19940101 and lo_orderdate <= 19940131\nand lo_discount>=4 and lo_discount<=6\nand lo_quantity>=26\nand lo_quantity<=35",
+        "timeout_sec": 120
+      },
+      {
+        "id": "q13--s0",
+        "query_id": "q13",
+        "class_id": "07_ssb_standard",
+        "status": "current",
+        "path": "sql/07_ssb_standard/q13.sql",
+        "statement_index": 0,
+        "sql": "select sum(lo_extendedprice * lo_discount) as revenue\nfrom lineorder\nwhere lo_orderdate >= 19940204\nand lo_orderdate <= 19940210\nand lo_discount>=5\nand lo_discount<=7\nand lo_quantity>=26\nand lo_quantity<=35",
+        "timeout_sec": 120
+      },
+      {
+        "id": "q21--s0",
+        "query_id": "q21",
+        "class_id": "07_ssb_standard",
+        "status": "current",
+        "path": "sql/07_ssb_standard/q21.sql",
+        "statement_index": 0,
+        "sql": "select sum(lo_revenue),d_year,p_brand1\nfrom lineorder,part,supplier,ddate\nwhere lo_orderdate = d_datekey\nand lo_partkey = p_partkey\nand lo_suppkey = s_suppkey\nand p_category = 'MFGR#12'\nand s_region = 'AMERICA'\ngroup by d_year,p_brand1",
+        "timeout_sec": 120
+      },
+      {
+        "id": "q22--s0",
+        "query_id": "q22",
+        "class_id": "07_ssb_standard",
+        "status": "current",
+        "path": "sql/07_ssb_standard/q22.sql",
+        "statement_index": 0,
+        "sql": "select sum(lo_revenue),d_year,p_brand1\nfrom lineorder, part, supplier,ddate\nwhere lo_orderdate = d_datekey\nand lo_partkey = p_partkey\nand lo_suppkey = s_suppkey\nand p_brand1 >= 'MFGR#2221'\nand p_brand1 <= 'MFGR#2228'\nand s_region = 'ASIA'\ngroup by d_year,p_brand1",
+        "timeout_sec": 120
+      },
+      {
+        "id": "q23--s0",
+        "query_id": "q23",
+        "class_id": "07_ssb_standard",
+        "status": "current",
+        "path": "sql/07_ssb_standard/q23.sql",
+        "statement_index": 0,
+        "sql": "select sum(lo_revenue),d_year,p_brand1\nfrom lineorder,part,supplier,ddate\nwhere lo_orderdate = d_datekey\nand lo_partkey = p_partkey\nand lo_suppkey = s_suppkey\nand p_brand1 = 'MFGR#2221'\nand s_region = 'EUROPE'\ngroup by d_year,p_brand1",
+        "timeout_sec": 120
+      },
+      {
+        "id": "q31--s0",
+        "query_id": "q31",
+        "class_id": "07_ssb_standard",
+        "status": "current",
+        "path": "sql/07_ssb_standard/q31.sql",
+        "statement_index": 0,
+        "sql": "select c_nation,s_nation,d_year,sum(lo_revenue) as revenue\nfrom lineorder,customer, supplier,ddate\nwhere lo_custkey = c_custkey\nand lo_suppkey = s_suppkey\nand lo_orderdate = d_datekey\nand c_region = 'ASIA'\nand s_region = 'ASIA'\nand d_year >= 1992 and d_year <= 1997\ngroup by c_nation,s_nation,d_year",
+        "timeout_sec": 120
+      },
+      {
+        "id": "q32--s0",
+        "query_id": "q32",
+        "class_id": "07_ssb_standard",
+        "status": "current",
+        "path": "sql/07_ssb_standard/q32.sql",
+        "statement_index": 0,
+        "sql": "select c_city,s_city,d_year,sum(lo_revenue) as revenue\nfrom lineorder,customer,supplier,ddate\nwhere lo_custkey = c_custkey\nand lo_suppkey = s_suppkey\nand lo_orderdate = d_datekey\nand c_nation = 'UNITED STATES'\nand s_nation = 'UNITED STATES'\nand d_year >=1992 and d_year <= 1997\ngroup by c_city,s_city,d_year",
+        "timeout_sec": 120
+      },
+      {
+        "id": "q33--s0",
+        "query_id": "q33",
+        "class_id": "07_ssb_standard",
+        "status": "current",
+        "path": "sql/07_ssb_standard/q33.sql",
+        "statement_index": 0,
+        "sql": "select c_city,s_city,d_year,sum(lo_revenue) as revenue\nfrom lineorder,customer,supplier,ddate\nwhere lo_custkey = c_custkey\nand lo_suppkey = s_suppkey\nand lo_orderdate = d_datekey\nand (c_city = 'UNITED KI1' or c_city = 'UNITED KI5')\nand (s_city = 'UNITED KI1' or s_city = 'UNITED KI5')\nand d_year >=1992 and d_year <= 1997\ngroup by c_city,s_city,d_year",
+        "timeout_sec": 120
+      },
+      {
+        "id": "q34--s0",
+        "query_id": "q34",
+        "class_id": "07_ssb_standard",
+        "status": "current",
+        "path": "sql/07_ssb_standard/q34.sql",
+        "statement_index": 0,
+        "sql": "select c_city,s_city,d_year,sum(lo_revenue) as revenue\nfrom lineorder,customer,supplier,ddate\nwhere lo_custkey = c_custkey\nand lo_suppkey = s_suppkey\nand lo_orderdate = d_datekey\nand (c_city = 'UNITED KI1' or c_city = 'UNITED KI5')\nand (s_city = 'UNITED KI1' or s_city = 'UNITED KI5')\nand d_yearmonthnum = 199712\ngroup by c_city,s_city,d_year",
+        "timeout_sec": 120
+      },
+      {
+        "id": "q41--s0",
+        "query_id": "q41",
+        "class_id": "07_ssb_standard",
+        "status": "current",
+        "path": "sql/07_ssb_standard/q41.sql",
+        "statement_index": 0,
+        "sql": "select d_year,c_nation,sum(lo_revenue-lo_supplycost) as profit\nfrom lineorder,supplier,customer,part,ddate\nwhere lo_custkey = c_custkey\nand lo_suppkey = s_suppkey\nand lo_partkey = p_partkey\nand lo_orderdate = d_datekey\nand c_region = 'AMERICA'\nand s_region = 'AMERICA'\nand (p_mfgr = 'MFGR#1' or p_mfgr = 'MFGR#2')\ngroup by d_year,c_nation",
+        "timeout_sec": 120
+      },
+      {
+        "id": "q42--s0",
+        "query_id": "q42",
+        "class_id": "07_ssb_standard",
+        "status": "current",
+        "path": "sql/07_ssb_standard/q42.sql",
+        "statement_index": 0,
+        "sql": "select d_year,s_nation,p_category,sum(lo_revenue-lo_supplycost) as profit\nfrom lineorder,customer,supplier,part,ddate\nwhere lo_custkey = c_custkey\nand lo_suppkey = s_suppkey\nand lo_partkey = p_partkey\nand lo_orderdate = d_datekey\nand c_region = 'AMERICA'\nand s_region = 'AMERICA'\nand (d_year = 1997 or d_year = 1998)\nand (p_mfgr = 'MFGR#1' or p_mfgr = 'MFGR#2')\ngroup by d_year,s_nation, p_category",
+        "timeout_sec": 120
+      },
+      {
+        "id": "q43--s0",
+        "query_id": "q43",
+        "class_id": "07_ssb_standard",
+        "status": "current",
+        "path": "sql/07_ssb_standard/q43.sql",
+        "statement_index": 0,
+        "sql": "select d_year,s_city,p_brand1,sum(lo_revenue-lo_supplycost) as profit\nfrom lineorder,supplier,customer,part,ddate\nwhere lo_custkey = c_custkey\nand lo_suppkey = s_suppkey\nand lo_partkey = p_partkey\nand lo_orderdate = d_datekey\nand c_region = 'AMERICA'\nand s_nation = 'UNITED STATES'\nand (d_year = 1997 or d_year = 1998)\nand p_category = 'MFGR#14'\ngroup by d_year,s_city,p_brand1",
+        "timeout_sec": 120
+      }
+    ],
+    "protected_sha256": {
+      "/mnt/d/DevProjects/practice/test/olap_compare_bench/ssb_client_output.py": "9f6f13cbb7e59db642bc6078e925d38646261b2b5fea4466d7742ad0d6b49b71",
+      "/mnt/d/DevProjects/practice/test/olap_compare_bench/ssb_defaults.py": "0ed3a6eb9ff7d7e010dd09f873f7bc7c88691a6804e139f417bcea2a48d00f22",
+      "/mnt/d/DevProjects/practice/test/olap_compare_bench/run.py": "7ebba1c55c53a36f7be93d2f2264ef79fb69756dd932c6f4be8ece3f66b7f945",
+      "/mnt/d/DevProjects/practice/test/olap_compare_bench/resident.py": "a0e8ca71f7800c92edf5029411ff93a99e1af28c3bda8148ad5db9ea6f0000eb",
+      "/mnt/d/DevProjects/practice/test/olap_compare_bench/workload.py": "2afdd240b51d6a98cfa247c2e24ae139e52ec9b15359ff77bc96ee7ea22e0493",
+      "/mnt/d/DevProjects/practice/olap_bench/tools/client_output_timer.cpp": "170cc4a63c285b424287ae9cbeefbde4234cad8a1aa2e56a75e92e9fb54fc9f9",
+      "/mnt/d/DevProjects/practice/olap_bench/METHODOLOGY.md": "59b6fe81731ee72c8765c19816fefe3e247f858255b0c42965b13894172d4eac",
+      "/mnt/d/DevProjects/practice/timing.md": "e645f02c9464f6d6de1c34eee87330955525898b079864def37de8337f5353d4",
+      "/mnt/d/DevProjects/practice/olap_bench/manifest.json": "5d07a95018dd9142f7b9da76847235d9386beae33726dadccfba5f7944da71fa",
+      "/mnt/d/DevProjects/practice/olap_bench/sql/07_ssb_standard/q11.sql": "5dc9b1b9c8159d3fcc04a084b2512cf167b520e17ce1c6881a015a5d4d37aab1",
+      "/mnt/d/DevProjects/practice/olap_bench/sql/07_ssb_standard/q12.sql": "aa69d18654f3073e618e0ec5b4ea640b66c0d7c310cf77d39979bce202f89e44",
+      "/mnt/d/DevProjects/practice/olap_bench/sql/07_ssb_standard/q13.sql": "7767fff6daff3a442243eb2f47045400887e26cee0f975d5621a22f47223d2b4",
+      "/mnt/d/DevProjects/practice/olap_bench/sql/07_ssb_standard/q21.sql": "82444aa833005c0294115c8345f95cc6dec7b3fc1682dd8af2cb7ff4f8704768",
+      "/mnt/d/DevProjects/practice/olap_bench/sql/07_ssb_standard/q22.sql": "872727070cedba1e2c74fc040fa13823cf83fdf3dd2a61835fc2230415213aa9",
+      "/mnt/d/DevProjects/practice/olap_bench/sql/07_ssb_standard/q23.sql": "603891d0705ce9b9d6dc4db94b0e1894bd5e20eeb5560bd5dde392f0401feb00",
+      "/mnt/d/DevProjects/practice/olap_bench/sql/07_ssb_standard/q31.sql": "ce7433eb2421ee0952d180c68f6dfaf381f58a304d793b75e9a77494aed0ff3b",
+      "/mnt/d/DevProjects/practice/olap_bench/sql/07_ssb_standard/q32.sql": "14ad841f09a001b7911ad8cabdd200d88066503dcafc1365fb98f0ce95f03925",
+      "/mnt/d/DevProjects/practice/olap_bench/sql/07_ssb_standard/q33.sql": "5982142b86666368a134f13742897d7e0e9821ec5e14689ca0be1de53928ad80",
+      "/mnt/d/DevProjects/practice/olap_bench/sql/07_ssb_standard/q34.sql": "6afb1861215e9ff4b6527859ed7fc4641e873ec264cfe975007466de23e225fa",
+      "/mnt/d/DevProjects/practice/olap_bench/sql/07_ssb_standard/q41.sql": "fd1513bd457a9cf51a2050934c987efede7d7767aef38f5e1de6925d6bc7ee60",
+      "/mnt/d/DevProjects/practice/olap_bench/sql/07_ssb_standard/q42.sql": "8a6547cebfe1b25d7674a7d63ee72d6ef6b23c69ba49e5ee04473d850221a32b",
+      "/mnt/d/DevProjects/practice/olap_bench/sql/07_ssb_standard/q43.sql": "f678549559e99b4362c6f9729dc78deac32416dea390fd810687e927a6e6d186",
+      "/etc/clickhouse-server/config.xml": "5096959da77e6098f4f26b2d05c45a439a59ba43beb9ca4fd9da75b539fba529",
+      "/home/aidar/ssb/sf10/clickhouse-client.xml": "7d361ebfdb39eb0d54aeb03245f80909285a58f2d0a4371a02a0a08c9a650a8f",
+      "/etc/clickhouse-server/users.xml": "2340372983292aafb1c94cf869958cc707a1c42451f7b93c2507799a57e54ae1",
+      "/etc/clickhouse-server/config.d/openssl.xml": "72e19dbd9dc1953d207a1aec8df84f1c92de78ca6d7edd343b34c554e612245b",
+      "/etc/clickhouse-server/config.d/user-directories.xml": "14b8a2cb729ee8be5066e37d0ae28098cfa98da229a097cf4aa6899db17d96aa",
+      "/etc/clickhouse-server/config.d/logger.xml": "1be3ab3d3f1341513a9d6f4ba34f14adde7cf84b748fc059f89982aae5feb182",
+      "/etc/clickhouse-server/config.d/data-paths.xml": "527e70ef78d1a895ce02168e6c52fed43f25ae0702c95bbf161f515ee87555b4",
+      "/etc/clickhouse-server/users.d/default-password.xml": "bd8d21c08148948d621a783bf7623274742f5b8f7693221ce53afdd7301a67d8",
+      "/home/aidar/ssb/client-output-meter-checks-20261211-v1/native-client-output-bhp9ok8s/timer": "9757618b0547e7fbacdbe71da410ed8dec89662546a078085107ee7be3fb09a7",
+      "/usr/bin/clickhouse": "80d87793ed8aa353e6aaa26f086a9278cebef878dfa86e0fbe64736231cd0e23"
+    },
+    "timer": "/home/aidar/ssb/client-output-meter-checks-20261211-v1/native-client-output-bhp9ok8s/timer",
+    "primary": "steady_clock: before SQL write -> all client output written + ready prompt; no fsync",
+    "secondary": "Interactive Elapsed and query_log server interval, not CPU-ready summary",
+    "cold": "First SQL after ordinary server/client restart; OS/persistent caches untouched",
+    "presentation": "Stock interactive client via PTY, TSV data, raw combined stdout/stderr including query rendering and prompt",
+    "validation": "skipped-user-request",
+    "source_sql_preexecuted": false
+  },
+  "completion": {
+    "completed_utc": "2026-12-11T16:17:04.263926+00:00",
+    "attempts": 65,
+    "instances": 14,
+    "outcomes": {
+      "executed": 65
+    },
+    "input_mismatches": [],
+    "profile": "client-full-output-v1",
+    "validation": "skipped-user-request"
+  },
+  "blocks": [
+    {
+      "tag": "isolated-q34--s0",
+      "client_pid": 8586,
+      "client_ready_ms": 53.68849,
+      "requests": 4,
+      "returncode": 0,
+      "swap_observed": false
+    },
+    {
+      "tag": "isolated-q13--s0",
+      "client_pid": 2917,
+      "client_ready_ms": 55.714469,
+      "requests": 4,
+      "returncode": 0,
+      "swap_observed": false
+    },
+    {
+      "tag": "isolated-q43--s0",
+      "client_pid": 11014,
+      "client_ready_ms": 52.813022,
+      "requests": 4,
+      "returncode": 0,
+      "swap_observed": false
+    },
+    {
+      "tag": "isolated-q11--s0",
+      "client_pid": 1292,
+      "client_ready_ms": 93.017301,
+      "requests": 4,
+      "returncode": 0,
+      "swap_observed": false
+    },
+    {
+      "tag": "isolated-q42--s0",
+      "client_pid": 10210,
+      "client_ready_ms": 60.617539,
+      "requests": 4,
+      "returncode": 0,
+      "swap_observed": false
+    },
+    {
+      "tag": "isolated-q12--s0",
+      "client_pid": 2108,
+      "client_ready_ms": 52.283333,
+      "requests": 4,
+      "returncode": 0,
+      "swap_observed": false
+    },
+    {
+      "tag": "long-session",
+      "client_pid": 11827,
+      "client_ready_ms": 54.285364,
+      "requests": 13,
+      "returncode": 0,
+      "swap_observed": false
+    },
+    {
+      "tag": "isolated-q21--s0",
+      "client_pid": 3733,
+      "client_ready_ms": 56.317985,
+      "requests": 4,
+      "returncode": 0,
+      "swap_observed": false
+    },
+    {
+      "tag": "isolated-q23--s0",
+      "client_pid": 5350,
+      "client_ready_ms": 58.251842,
+      "requests": 4,
+      "returncode": 0,
+      "swap_observed": false
+    },
+    {
+      "tag": "isolated-q33--s0",
+      "client_pid": 7777,
+      "client_ready_ms": 53.860607,
+      "requests": 4,
+      "returncode": 0,
+      "swap_observed": false
+    },
+    {
+      "tag": "isolated-q41--s0",
+      "client_pid": 9394,
+      "client_ready_ms": 51.997399,
+      "requests": 4,
+      "returncode": 0,
+      "swap_observed": false
+    },
+    {
+      "tag": "isolated-q32--s0",
+      "client_pid": 6967,
+      "client_ready_ms": 61.995274,
+      "requests": 4,
+      "returncode": 0,
+      "swap_observed": false
+    },
+    {
+      "tag": "isolated-q31--s0",
+      "client_pid": 6154,
+      "client_ready_ms": 52.627532,
+      "requests": 4,
+      "returncode": 0,
+      "swap_observed": false
+    },
+    {
+      "tag": "isolated-q22--s0",
+      "client_pid": 4542,
+      "client_ready_ms": 54.10882,
+      "requests": 4,
+      "returncode": 0,
+      "swap_observed": false
+    }
+  ],
+  "native_meter_tests": {
+    "passed": 8,
+    "artifacts": "/home/aidar/ssb/client-output-meter-checks-20261211-v1"
+  },
+  "runner_tests_passed": 4,
+  "real_client_probe": {
+    "command": [
+      "/home/aidar/ssb/client-output-meter-checks-20261211-v1/native-client-output-bhp9ok8s/timer",
+      "--out",
+      "/home/aidar/ssb/client-output-preflight-native-20261211-v1",
+      "--plan",
+      "/home/aidar/ssb/client-output-preflight-native-20261211-v1/plan.tsv",
+      "--marker",
+      "/home/aidar/ssb/client-output-preflight-native-20261211-v1/ready.marker",
+      "--",
+      "/usr/bin/clickhouse-client",
+      "--config-file",
+      "/home/aidar/ssb/sf10/clickhouse-client.xml",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "9000",
+      "--database",
+      "ssb_sf10",
+      "--interactive",
+      "--multiline",
+      "--prompt",
+      "__CLIENT_OUTPUT_NATIVE_READY_f4b68ec1__",
+      "--format",
+      "TabSeparatedWithNames",
+      "--progress=off",
+      "--progress-table=off",
+      "--highlight=0",
+      "--disable_suggestion",
+      "--history_file=/dev/null"
+    ],
+    "checks": {
+      "native_observer_returncode": 0,
+      "transport_completed": true,
+      "small_value_complete": true,
+      "server_error_retained": true,
+      "large_rows": 100000,
+      "first_large_row": "0",
+      "last_large_row": "99999",
+      "large_bytes": 3889441,
+      "no_manifest_sql": true
+    },
+    "timer_sha256": "9757618b0547e7fbacdbe71da410ed8dec89662546a078085107ee7be3fb09a7",
+    "source_sha256": "170cc4a63c285b424287ae9cbeefbde4234cad8a1aa2e56a75e92e9fb54fc9f9",
+    "marker_hex": "1b5b3f32303034685f5f434c49454e545f4f55545055545f4e41544956455f52454144595f66346236386563315f5f203a2920"
+  },
+  "framing_probe_limits": [
+    "Earlier framing probes did not pass: plain prompt omitted native suffix; pipe mode did not expose readiness; PTY framing succeeded but exit without semicolon did not terminate. Probe directories v1-v3 retained; v1 failed before startup.raw was written, with the failure visible in the tool execution output.",
+    "Native observer uses the complete bracketed-paste-enable + nonce prompt, streaming file writes before the stop timestamp, and owned-process teardown outside query intervals."
+  ],
+  "adapters_hardware_checked": [
+    "ClickHouse 26.5.1.474 on WSL2"
+  ],
+  "other_databases_measured": false,
+  "summary_measured": false,
+  "validation": "skipped-user-request",
+  "new_result_cache_hits": 0,
+  "raw_outputs_include_client_messages": true
+}
