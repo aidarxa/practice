@@ -1,0 +1,366 @@
+{
+  "reviewed_utc": "2026-12-11T07:45:22.231017+00:00",
+  "scope": "Offline read-only review of existing 52 execution logs; no new SQL and no result verification.",
+  "source_root": "/home/aidar/ssb/clickhouse-star-defaults-20261211-v1",
+  "source_query_log_sha256": {
+    "q11/query-log.jsonl": "6a17e07239333c86b5794f4101fc75c46b9c66cf3c6d36d8d5f7a99ad759f087",
+    "q12/query-log.jsonl": "25365b93c367e6e27fa3d62ae5f6036c7504e90e5c3b84ed71f1937d8eecea84",
+    "q13/query-log.jsonl": "4f6bba5d399d9d975fabc284fadb72739e780a6635dbaf5c9cc26585c2f3ca6b",
+    "q21/query-log.jsonl": "3302fe9ed119558b61eb3d03e1d86fdff3f4a7e498fd81ebb912df49d8c23045",
+    "q22/query-log.jsonl": "436bd15f5f8c13bb771f6a10e5c971d20854d64577a270d8129dac49b4119d3e",
+    "q23/query-log.jsonl": "dab606a1c74f335a07e006439a54a88614f8be7d43c1a1104f80c4581e4ab547",
+    "q31/query-log.jsonl": "4c1a6990b945e09b7533a8c057bd28a758a4158351f4e48e5c0c9b18c4e9657d",
+    "q32/query-log.jsonl": "e1d690bf6c80f4fb61efdd32d6c967cfb00fa3032a46e886f27cc31db62b32bf",
+    "q33/query-log.jsonl": "927eddebe381cf735b8530a75c5198516a998aa7181b1fcdb2cc7764a7797788",
+    "q34/query-log.jsonl": "4a480d39f7bd382da8b3aebfbc87b5b88fe7c112a555331f11f2b42f36d32240",
+    "q41/query-log.jsonl": "800464be085e581ffe65524908f902cdfb0639e2fe71d274ac01fb6e43d07c99",
+    "q42/query-log.jsonl": "99a4a293b41eadac5daaa5ae90a1bce9e90f1d567d6b8e7522ec81b702355a82",
+    "q43/query-log.jsonl": "cebb3971f134717ce31f103e114d1f7169e3214a433a0b1536b98e0911e04c53"
+  },
+  "cold_rows": [
+    {
+      "query_id": "q11",
+      "phase": "cold",
+      "query_id_native": "a98f160a-2f57-4760-be79-9a311b439c90",
+      "query_log_duration_ms": 3144,
+      "page_cache_miss_bytes": 655806483,
+      "page_cache_hit_bytes": 10632512,
+      "page_cache_miss_read_elapsed_sum_us": 34489320,
+      "read_wait_sum_us": 35263091,
+      "plan_optimize_us": 3077,
+      "join_build_rows_sum": 0,
+      "join_probe_rows_sum": 0
+    },
+    {
+      "query_id": "q12",
+      "phase": "cold",
+      "query_id_native": "d055f8cd-6b9b-4159-b580-46c2a47c568d",
+      "query_log_duration_ms": 181,
+      "page_cache_miss_bytes": 0,
+      "page_cache_hit_bytes": 668960219,
+      "page_cache_miss_read_elapsed_sum_us": 0,
+      "read_wait_sum_us": 133895,
+      "plan_optimize_us": 1127,
+      "join_build_rows_sum": 0,
+      "join_probe_rows_sum": 0
+    },
+    {
+      "query_id": "q13",
+      "phase": "cold",
+      "query_id_native": "f4c472ad-cf8a-4011-a8ac-ba259abbc006",
+      "query_log_duration_ms": 184,
+      "page_cache_miss_bytes": 0,
+      "page_cache_hit_bytes": 664977217,
+      "page_cache_miss_read_elapsed_sum_us": 0,
+      "read_wait_sum_us": 140190,
+      "plan_optimize_us": 1092,
+      "join_build_rows_sum": 0,
+      "join_probe_rows_sum": 0
+    },
+    {
+      "query_id": "q21",
+      "phase": "cold",
+      "query_id_native": "fca0ebf1-4f7b-4941-97a0-784655ef8fa9",
+      "query_log_duration_ms": 3408,
+      "page_cache_miss_bytes": 711888177,
+      "page_cache_hit_bytes": 79291371,
+      "page_cache_miss_read_elapsed_sum_us": 36617967,
+      "read_wait_sum_us": 37451994,
+      "plan_optimize_us": 48101,
+      "join_build_rows_sum": 38960,
+      "join_probe_rows_sum": 1491232
+    },
+    {
+      "query_id": "q22",
+      "phase": "cold",
+      "query_id_native": "27522b4d-880f-4b14-95ef-fedbcdc11a6c",
+      "query_log_duration_ms": 262,
+      "page_cache_miss_bytes": 0,
+      "page_cache_hit_bytes": 791202933,
+      "page_cache_miss_read_elapsed_sum_us": 0,
+      "read_wait_sum_us": 245719,
+      "plan_optimize_us": 23429,
+      "join_build_rows_sum": 12972,
+      "join_probe_rows_sum": 290046
+    },
+    {
+      "query_id": "q23",
+      "phase": "cold",
+      "query_id_native": "f5842c0c-f3f4-4320-a0ec-175ca22eb07b",
+      "query_log_duration_ms": 236,
+      "page_cache_miss_bytes": 0,
+      "page_cache_hit_bytes": 790083251,
+      "page_cache_miss_read_elapsed_sum_us": 0,
+      "read_wait_sum_us": 157193,
+      "plan_optimize_us": 45222,
+      "join_build_rows_sum": 7358,
+      "join_probe_rows_sum": 37464
+    },
+    {
+      "query_id": "q31",
+      "phase": "cold",
+      "query_id_native": "4912095a-b27c-4afb-96c9-a974fb02591f",
+      "query_log_duration_ms": 554,
+      "page_cache_miss_bytes": 94833977,
+      "page_cache_hit_bytes": 546981570,
+      "page_cache_miss_read_elapsed_sum_us": 1684477,
+      "read_wait_sum_us": 2026567,
+      "plan_optimize_us": 46431,
+      "join_build_rows_sum": 66728,
+      "join_probe_rows_sum": 7212333
+    },
+    {
+      "query_id": "q32",
+      "phase": "cold",
+      "query_id_native": "17e21567-c5b5-4d83-8993-a0f58d3a8e4c",
+      "query_log_duration_ms": 301,
+      "page_cache_miss_bytes": 1311841,
+      "page_cache_hit_bytes": 631866253,
+      "page_cache_miss_read_elapsed_sum_us": 44366,
+      "read_wait_sum_us": 166208,
+      "plan_optimize_us": 40072,
+      "join_build_rows_sum": 14914,
+      "join_probe_rows_sum": 287268
+    },
+    {
+      "query_id": "q33",
+      "phase": "cold",
+      "query_id_native": "7457b5bf-d9ed-42ab-8375-d70ae0622201",
+      "query_log_duration_ms": 213,
+      "page_cache_miss_bytes": 0,
+      "page_cache_hit_bytes": 606136658,
+      "page_cache_miss_read_elapsed_sum_us": 0,
+      "read_wait_sum_us": 122618,
+      "plan_optimize_us": 60111,
+      "join_build_rows_sum": 4710,
+      "join_probe_rows_sum": 10950
+    },
+    {
+      "query_id": "q34",
+      "phase": "cold",
+      "query_id_native": "f103bfed-3133-4b9c-8443-81c6834b5ca2",
+      "query_log_duration_ms": 171,
+      "page_cache_miss_bytes": 0,
+      "page_cache_hit_bytes": 302494303,
+      "page_cache_miss_read_elapsed_sum_us": 0,
+      "read_wait_sum_us": 56766,
+      "plan_optimize_us": 55935,
+      "join_build_rows_sum": 2549,
+      "join_probe_rows_sum": 177
+    },
+    {
+      "query_id": "q41",
+      "phase": "cold",
+      "query_id_native": "81ef2cbe-722e-4b3a-99e8-3581635950d8",
+      "query_log_duration_ms": 951,
+      "page_cache_miss_bytes": 212837414,
+      "page_cache_hit_bytes": 879464961,
+      "page_cache_miss_read_elapsed_sum_us": 6485526,
+      "read_wait_sum_us": 7039614,
+      "plan_optimize_us": 31628,
+      "join_build_rows_sum": 386099,
+      "join_probe_rows_sum": 3921822
+    },
+    {
+      "query_id": "q42",
+      "phase": "cold",
+      "query_id_native": "87f4223c-5618-4a35-893d-90b1a04f6d2b",
+      "query_log_duration_ms": 376,
+      "page_cache_miss_bytes": 0,
+      "page_cache_hit_bytes": 1094225189,
+      "page_cache_miss_read_elapsed_sum_us": 0,
+      "read_wait_sum_us": 258653,
+      "plan_optimize_us": 60095,
+      "join_build_rows_sum": 384272,
+      "join_probe_rows_sum": 941276
+    },
+    {
+      "query_id": "q43",
+      "phase": "cold",
+      "query_id_native": "88741497-a4e6-42fa-8bbf-1c93d941c9be",
+      "query_log_duration_ms": 330,
+      "page_cache_miss_bytes": 0,
+      "page_cache_hit_bytes": 1064041872,
+      "page_cache_miss_read_elapsed_sum_us": 0,
+      "read_wait_sum_us": 235399,
+      "plan_optimize_us": 55516,
+      "join_build_rows_sum": 93287,
+      "join_probe_rows_sum": 18654
+    }
+  ],
+  "q11_q21_first_repeats": [
+    {
+      "query_id": "q11",
+      "phase": "hot1",
+      "query_id_native": "3bc22d83-6283-4a39-baba-44eab09b6358",
+      "query_log_duration_ms": 205,
+      "page_cache_miss_bytes": 0,
+      "page_cache_hit_bytes": 660005881,
+      "page_cache_miss_read_elapsed_sum_us": 0,
+      "read_wait_sum_us": 220542,
+      "plan_optimize_us": 996,
+      "join_build_rows_sum": 0,
+      "join_probe_rows_sum": 0
+    },
+    {
+      "query_id": "q21",
+      "phase": "hot1",
+      "query_id_native": "6e9c5b22-575e-456c-9e0f-cff07531ca48",
+      "query_log_duration_ms": 236,
+      "page_cache_miss_bytes": 0,
+      "page_cache_hit_bytes": 793943012,
+      "page_cache_miss_read_elapsed_sum_us": 0,
+      "read_wait_sum_us": 262944,
+      "plan_optimize_us": 2775,
+      "join_build_rows_sum": 38960,
+      "join_probe_rows_sum": 1491232
+    }
+  ],
+  "recorded_compilation": [
+    {
+      "query_id": "q11",
+      "phase": "hot3",
+      "recorded_events": {
+        "CompileFunction": 1,
+        "CompileExpressionsMicroseconds": 14357,
+        "CompileExpressionsBytes": 8192
+      }
+    },
+    {
+      "query_id": "q12",
+      "phase": "hot3",
+      "recorded_events": {
+        "CompileFunction": 1,
+        "CompileExpressionsMicroseconds": 13840,
+        "CompileExpressionsBytes": 8192
+      }
+    },
+    {
+      "query_id": "q13",
+      "phase": "hot3",
+      "recorded_events": {
+        "CompileFunction": 1,
+        "CompileExpressionsMicroseconds": 13792,
+        "CompileExpressionsBytes": 8192
+      }
+    },
+    {
+      "query_id": "q21",
+      "phase": "hot3",
+      "recorded_events": {
+        "CompileFunction": 1,
+        "CompileExpressionsMicroseconds": 14984,
+        "CompileExpressionsBytes": 8192
+      }
+    },
+    {
+      "query_id": "q22",
+      "phase": "hot3",
+      "recorded_events": {
+        "CompileFunction": 1,
+        "CompileExpressionsMicroseconds": 15593,
+        "CompileExpressionsBytes": 8192
+      }
+    },
+    {
+      "query_id": "q23",
+      "phase": "hot3",
+      "recorded_events": {
+        "CompileFunction": 1,
+        "CompileExpressionsMicroseconds": 15463,
+        "CompileExpressionsBytes": 8192
+      }
+    },
+    {
+      "query_id": "q31",
+      "phase": "hot3",
+      "recorded_events": {
+        "CompileFunction": 1,
+        "CompileExpressionsMicroseconds": 14452,
+        "CompileExpressionsBytes": 8192
+      }
+    },
+    {
+      "query_id": "q32",
+      "phase": "hot3",
+      "recorded_events": {
+        "CompileFunction": 1,
+        "CompileExpressionsMicroseconds": 14054,
+        "CompileExpressionsBytes": 8192
+      }
+    },
+    {
+      "query_id": "q33",
+      "phase": "hot3",
+      "recorded_events": {
+        "CompileFunction": 1,
+        "CompileExpressionsMicroseconds": 15355,
+        "CompileExpressionsBytes": 8192
+      }
+    },
+    {
+      "query_id": "q34",
+      "phase": "hot3",
+      "recorded_events": {
+        "CompileFunction": 1,
+        "CompileExpressionsMicroseconds": 16246,
+        "CompileExpressionsBytes": 8192
+      }
+    },
+    {
+      "query_id": "q41",
+      "phase": "hot3",
+      "recorded_events": {
+        "CompileFunction": 1,
+        "CompileExpressionsMicroseconds": 13617,
+        "CompileExpressionsBytes": 8192
+      }
+    },
+    {
+      "query_id": "q42",
+      "phase": "hot3",
+      "recorded_events": {
+        "CompileFunction": 1,
+        "CompileExpressionsMicroseconds": 14640,
+        "CompileExpressionsBytes": 8192
+      }
+    },
+    {
+      "query_id": "q43",
+      "phase": "hot3",
+      "recorded_events": {
+        "CompileFunction": 1,
+        "CompileExpressionsMicroseconds": 14409,
+        "CompileExpressionsBytes": 8192
+      }
+    }
+  ],
+  "counter_semantics_reference": "https://github.com/ClickHouse/ClickHouse/blob/880f38dc/src/Disks/IO/ThreadPoolReader.cpp",
+  "reference_scope": "Public source snapshot explaining counters, not asserted as the exact installed binary revision.",
+  "counter_limits": [
+    "Page-cache miss counts thread-pool fallback reads; not a physical SSD byte counter, and does not resolve Windows host/VHDX caches.",
+    "Read elapsed/wait counters aggregate concurrent threads, may overlap, and are not additive wall-time components.",
+    "Missing named compilation events do not prove zero unobserved initialization cost."
+  ],
+  "interpretation": "Large first-read waits and cache-miss bytes occur on q11/q21; their immediate repeats and later members of groups 1 and 2 have zero reported miss bytes. Restarting ClickHouse did not clear the Linux file page cache.",
+  "sql_columns": {
+    "group1_fact": [
+      "lo_orderdate",
+      "lo_discount",
+      "lo_quantity",
+      "lo_extendedprice"
+    ],
+    "group2_new_fact": [
+      "lo_revenue",
+      "lo_partkey",
+      "lo_suppkey"
+    ],
+    "group2_shared_fact": [
+      "lo_orderdate"
+    ]
+  },
+  "new_measurements": false,
+  "sql_result_payloads_read": false,
+  "per_file_miss_attribution_available": false,
+  "critical_path_breakdown_available": false
+}

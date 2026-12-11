@@ -1,0 +1,86 @@
+{
+  "completed_utc": "2026-12-11T07:35:39.341446+00:00",
+  "authorization": "User confirmed deleting the entire previous RAM-series outputs, preserving source SF10, imported databases, Crystal and current series.",
+  "removed_paths": [
+    {
+      "path": "/home/aidar/ssb/compare-resident-20261210",
+      "logical_bytes": 10336792111,
+      "allocated_bytes": 10358382592,
+      "files": 8154
+    },
+    {
+      "path": "/var/lib/clickhouse/olap-compare-run-resident-v1",
+      "logical_bytes": 3142589,
+      "allocated_bytes": 4743168,
+      "files": 512
+    },
+    {
+      "path": "/var/lib/clickhouse/olap-compare-resident-preflight",
+      "logical_bytes": 50324,
+      "allocated_bytes": 73728,
+      "files": 8
+    },
+    {
+      "path": "/var/lib/clickhouse/olap-compare-preflight-compare-resident-20261210",
+      "logical_bytes": 39718,
+      "allocated_bytes": 45056,
+      "files": 4
+    }
+  ],
+  "shared_system_logs": {
+    "matched_query_ids": 1696,
+    "processors_profile_log": 93814,
+    "query_metric_log": 8371,
+    "query_thread_log": 0,
+    "text_log": 3,
+    "trace_log": 1304775,
+    "query_log_rows": 3386,
+    "old_query_log_rows_remaining": 0,
+    "new_series_finish_rows_preserved": 52
+  },
+  "wsl_free_before_bytes": 962882805760,
+  "wsl_free_after_bytes": 973249601536,
+  "wsl_free_delta_bytes": 10366795776,
+  "protected_sha256": {
+    "/home/aidar/ssb/clickhouse-star-defaults-20261211-v1/series.json": "9a2fb7cd29cbb7945c3ef4f5216dc3a066205708bab39550cc8f596d27f6ac98",
+    "/home/aidar/ssb/clickhouse-star-defaults-20261211-v1/summary.csv": "960b6cb5f0eb712f5e81b04a633af9369bd437f95e67a4b6759a41b5b15f2d22",
+    "/home/aidar/ssb/clickhouse-star-defaults-20261211-v1/attempts.json": "0d1856a17f4a92ca04ab6a4fef1b261f3c798a3d798ecaf386910e6be299623a",
+    "/home/aidar/ssb/clickhouse-star-defaults-20261211-v1/collection-complete.json": "33fddb6814797ed95ffc4ef5e9b9d05dcab7f5d80211bba8a60d60f63e702a68",
+    "/mnt/d/DevProjects/practice/test/olap_practice_bench/REPORT.md": "8b94501e8cc29c51d43a1c2d9a15465d29a9b454ab029294f55ee2f5bef541df",
+    "/home/aidar/ssb/sf10/native/dataset.manifest": "0fea1e269af2e3689357f5709af3dd3976a785cc536bb79d99eae2653d4016a5"
+  },
+  "duckdb_files_unchanged": {
+    "/home/aidar/ssb/sf10/ssb_sf10.duckdb": {
+      "bytes": 1574973440,
+      "mtime_ns": 1796754257555172204
+    },
+    "/home/aidar/ssb/sf10/ssb_sf10_flat.duckdb": {
+      "bytes": 6658469888,
+      "mtime_ns": 1796754597403091671
+    }
+  },
+  "windows_vhdx_compacted": false,
+  "old_results_archived": false,
+  "repository_old_evidence_removal": {
+    "removed_files": [
+      "attempts.csv",
+      "baseline.json",
+      "cleanup.json",
+      "default-scenario-review.json",
+      "host-compaction.json",
+      "long_session.csv",
+      "methodology-transition.json",
+      "pause-resume.json",
+      "preload-continuation.json",
+      "preload-fix-probes.json",
+      "status-fix.json",
+      "summary.csv",
+      "timing_preliminary.csv",
+      "timing_preliminary.json",
+      "validation-policy.json",
+      "validation-skipped.json"
+    ],
+    "old_report_replaced": true,
+    "old_timing_data_retained": false
+  }
+}

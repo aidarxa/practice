@@ -1,0 +1,212 @@
+{
+  "source_root": "/home/aidar/ssb/clickhouse-star-defaults-20261211-v1",
+  "profile": "clickhouse-star-installed-defaults-restart-v1",
+  "prepared_utc": "2026-12-11T07:31:03.908897+00:00",
+  "completion": {
+    "finished_utc": "2026-12-11T07:32:19.414824+00:00",
+    "instances": 13,
+    "attempts": 52,
+    "outcomes": {
+      "executed": 52
+    },
+    "profile": "clickhouse-star-installed-defaults-restart-v1",
+    "validation": "skipped-user-request",
+    "new_sql_replayed": false
+  },
+  "cold": "First workload SQL after ordinary restart of the already imported database. Not immediately after import.",
+  "caches": "No manual drop or preload. OS caches persist between instances. Query result cache retains installed default.",
+  "timing": "clickhouse-client --time, seconds; process wall/user/system separately from native Bash time.",
+  "summary": "Comparable direct SQL-to-CPU-ready summary is not measured; native server elapsed is reported.",
+  "validation": "skipped-user-request; no oracle or cross-engine checks",
+  "safety": "Only manifest max_execution_time, connection, output and log_comment options; no resource/JOIN/cache overrides.",
+  "binary_sha256": "80d87793ed8aa353e6aaa26f086a9278cebef878dfa86e0fbe64736231cd0e23",
+  "config_sha256": {
+    "/etc/clickhouse-server/config.xml": "5096959da77e6098f4f26b2d05c45a439a59ba43beb9ca4fd9da75b539fba529",
+    "/home/aidar/ssb/sf10/clickhouse-client.xml": "7d361ebfdb39eb0d54aeb03245f80909285a58f2d0a4371a02a0a08c9a650a8f",
+    "/etc/clickhouse-server/users.xml": "2340372983292aafb1c94cf869958cc707a1c42451f7b93c2507799a57e54ae1",
+    "/etc/clickhouse-server/config.d/openssl.xml": "72e19dbd9dc1953d207a1aec8df84f1c92de78ca6d7edd343b34c554e612245b",
+    "/etc/clickhouse-server/config.d/user-directories.xml": "14b8a2cb729ee8be5066e37d0ae28098cfa98da229a097cf4aa6899db17d96aa",
+    "/etc/clickhouse-server/config.d/logger.xml": "1be3ab3d3f1341513a9d6f4ba34f14adde7cf84b748fc059f89982aae5feb182",
+    "/etc/clickhouse-server/config.d/data-paths.xml": "527e70ef78d1a895ce02168e6c52fed43f25ae0702c95bbf161f515ee87555b4",
+    "/etc/clickhouse-server/users.d/default-password.xml": "bd8d21c08148948d621a783bf7623274742f5b8f7693221ce53afdd7301a67d8"
+  },
+  "source_sha256": {
+    "/mnt/d/DevProjects/practice/test/olap_compare_bench/ssb_defaults.py": "0ed3a6eb9ff7d7e010dd09f873f7bc7c88691a6804e139f417bcea2a48d00f22",
+    "/mnt/d/DevProjects/practice/test/olap_compare_bench/run.py": "7ebba1c55c53a36f7be93d2f2264ef79fb69756dd932c6f4be8ece3f66b7f945",
+    "/mnt/d/DevProjects/practice/test/olap_compare_bench/workload.py": "2afdd240b51d6a98cfa247c2e24ae139e52ec9b15359ff77bc96ee7ea22e0493",
+    "/mnt/d/DevProjects/practice/test/olap_compare_bench/resident.py": "a0e8ca71f7800c92edf5029411ff93a99e1af28c3bda8148ad5db9ea6f0000eb",
+    "/mnt/d/DevProjects/practice/olap_bench/METHODOLOGY.md": "5dc12d5f75c7e6209a7c40b0aebd545600fa0c90ea54f5aabd44487629711d88",
+    "/mnt/d/DevProjects/practice/olap_bench/manifest.json": "5d07a95018dd9142f7b9da76847235d9386beae33726dadccfba5f7944da71fa",
+    "/mnt/d/DevProjects/practice/olap_bench/sql/07_ssb_standard/q11.sql": "5dc9b1b9c8159d3fcc04a084b2512cf167b520e17ce1c6881a015a5d4d37aab1",
+    "/mnt/d/DevProjects/practice/olap_bench/sql/07_ssb_standard/q12.sql": "aa69d18654f3073e618e0ec5b4ea640b66c0d7c310cf77d39979bce202f89e44",
+    "/mnt/d/DevProjects/practice/olap_bench/sql/07_ssb_standard/q13.sql": "7767fff6daff3a442243eb2f47045400887e26cee0f975d5621a22f47223d2b4",
+    "/mnt/d/DevProjects/practice/olap_bench/sql/07_ssb_standard/q21.sql": "82444aa833005c0294115c8345f95cc6dec7b3fc1682dd8af2cb7ff4f8704768",
+    "/mnt/d/DevProjects/practice/olap_bench/sql/07_ssb_standard/q22.sql": "872727070cedba1e2c74fc040fa13823cf83fdf3dd2a61835fc2230415213aa9",
+    "/mnt/d/DevProjects/practice/olap_bench/sql/07_ssb_standard/q23.sql": "603891d0705ce9b9d6dc4db94b0e1894bd5e20eeb5560bd5dde392f0401feb00",
+    "/mnt/d/DevProjects/practice/olap_bench/sql/07_ssb_standard/q31.sql": "ce7433eb2421ee0952d180c68f6dfaf381f58a304d793b75e9a77494aed0ff3b",
+    "/mnt/d/DevProjects/practice/olap_bench/sql/07_ssb_standard/q32.sql": "14ad841f09a001b7911ad8cabdd200d88066503dcafc1365fb98f0ce95f03925",
+    "/mnt/d/DevProjects/practice/olap_bench/sql/07_ssb_standard/q33.sql": "5982142b86666368a134f13742897d7e0e9821ec5e14689ca0be1de53928ad80",
+    "/mnt/d/DevProjects/practice/olap_bench/sql/07_ssb_standard/q34.sql": "6afb1861215e9ff4b6527859ed7fc4641e873ec264cfe975007466de23e225fa",
+    "/mnt/d/DevProjects/practice/olap_bench/sql/07_ssb_standard/q41.sql": "fd1513bd457a9cf51a2050934c987efede7d7767aef38f5e1de6925d6bc7ee60",
+    "/mnt/d/DevProjects/practice/olap_bench/sql/07_ssb_standard/q42.sql": "8a6547cebfe1b25d7674a7d63ee72d6ef6b23c69ba49e5ee04473d850221a32b",
+    "/mnt/d/DevProjects/practice/olap_bench/sql/07_ssb_standard/q43.sql": "f678549559e99b4362c6f9729dc78deac32416dea390fd810687e927a6e6d186"
+  },
+  "effective_settings": [
+    {
+      "name": "compile_aggregate_expressions",
+      "value": "1",
+      "changed": 0
+    },
+    {
+      "name": "compile_expressions",
+      "value": "1",
+      "changed": 0
+    },
+    {
+      "name": "join_algorithm",
+      "value": "direct,parallel_hash,hash",
+      "changed": 0
+    },
+    {
+      "name": "log_queries",
+      "value": "1",
+      "changed": 0
+    },
+    {
+      "name": "log_query_settings",
+      "value": "1",
+      "changed": 0
+    },
+    {
+      "name": "max_bytes_before_external_group_by",
+      "value": "0",
+      "changed": 0
+    },
+    {
+      "name": "max_bytes_before_external_sort",
+      "value": "0",
+      "changed": 0
+    },
+    {
+      "name": "max_bytes_ratio_before_external_group_by",
+      "value": "0.5",
+      "changed": 0
+    },
+    {
+      "name": "max_bytes_ratio_before_external_sort",
+      "value": "0.5",
+      "changed": 0
+    },
+    {
+      "name": "max_memory_usage",
+      "value": "0",
+      "changed": 0
+    },
+    {
+      "name": "max_threads",
+      "value": "'auto(12)'",
+      "changed": 0
+    },
+    {
+      "name": "use_query_cache",
+      "value": "0",
+      "changed": 0
+    },
+    {
+      "name": "use_uncompressed_cache",
+      "value": "0",
+      "changed": 0
+    }
+  ],
+  "effective_server_settings": [
+    {
+      "name": "mark_cache_size",
+      "value": "5368709120"
+    },
+    {
+      "name": "max_server_memory_usage",
+      "value": "22680465408"
+    },
+    {
+      "name": "max_server_memory_usage_to_ram_ratio",
+      "value": "0.9"
+    },
+    {
+      "name": "uncompressed_cache_size",
+      "value": "8589934592"
+    }
+  ],
+  "sample_client_command": {
+    "query_id": "q11",
+    "started_utc": "2026-12-11T07:31:07.982839+00:00",
+    "server_argv": [
+      "runuser",
+      "-u",
+      "clickhouse",
+      "--",
+      "/usr/bin/clickhouse-server",
+      "--config-file",
+      "/etc/clickhouse-server/config.xml"
+    ],
+    "argv": [
+      "/usr/bin/clickhouse-client",
+      "--config-file",
+      "/home/aidar/ssb/sf10/clickhouse-client.xml",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "9000",
+      "--database",
+      "ssb_sf10",
+      "--multiquery",
+      "--echo",
+      "--ignore-error",
+      "--time",
+      "--format",
+      "TabSeparatedWithNames",
+      "--log_comment",
+      "clickhouse-star-defaults-20261211-v1-q11"
+    ],
+    "timed_argv": [
+      "bash",
+      "-c",
+      "TIMEFORMAT='{\"wall_s\":%6R,\"user_s\":%6U,\"system_s\":%6S}'; timer=$1; shift; { time \"$@\"; } 2>\"$timer\"",
+      "native-client",
+      "/home/aidar/ssb/clickhouse-star-defaults-20261211-v1/q11/process.time",
+      "bash",
+      "-c",
+      "errors=$1; shift; exec \"$@\" 2>\"$errors\"",
+      "client-stderr",
+      "/home/aidar/ssb/clickhouse-star-defaults-20261211-v1/q11/stderr.log",
+      "/usr/bin/clickhouse-client",
+      "--config-file",
+      "/home/aidar/ssb/sf10/clickhouse-client.xml",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "9000",
+      "--database",
+      "ssb_sf10",
+      "--multiquery",
+      "--echo",
+      "--ignore-error",
+      "--time",
+      "--format",
+      "TabSeparatedWithNames",
+      "--log_comment",
+      "clickhouse-star-defaults-20261211-v1-q11"
+    ]
+  },
+  "max_native_server_difference_ms": 5.0,
+  "query_cache_usage": {
+    "None": 52
+  },
+  "swap_observed_instances": 0,
+  "source_inputs_unchanged": true,
+  "default_configs_unchanged": true,
+  "full_answer_files": 13,
+  "source_hash_scope": "Measurement snapshot, checked before and immediately after collection; later methodology-only cleanup-link changes do not alter the measured commands.",
+  "post_collection_documentation_sha256": {
+    "olap_bench/METHODOLOGY.md": "2a9e6ea9ca08d21504c7ae3527285fc9ddd3a2c86b98117f4799348d279d2a83"
+  }
+}

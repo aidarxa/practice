@@ -1,0 +1,14 @@
+query_id,cold_ms,hot1_ms,hot2_ms,hot3_ms,hot_median_ms,hot_min_ms,hot_max_ms,statuses,independent_correctness
+q11,3144.0,205.0,176.0,194.0,194.0,176.0,205.0,executed;executed;executed;executed,skipped-user-request
+q12,181.0,143.0,137.0,150.0,143.0,137.0,150.0,executed;executed;executed;executed,skipped-user-request
+q13,184.0,135.0,133.0,148.0,135.0,133.0,148.0,executed;executed;executed;executed,skipped-user-request
+q21,3406.0,235.0,220.0,238.0,235.0,220.0,238.0,executed;executed;executed;executed,skipped-user-request
+q22,260.0,197.0,190.0,211.0,197.0,190.0,211.0,executed;executed;executed;executed,skipped-user-request
+q23,233.0,199.0,181.0,198.0,198.0,181.0,199.0,executed;executed;executed;executed,skipped-user-request
+q31,551.0,343.0,340.0,357.0,343.0,340.0,357.0,executed;executed;executed;executed,skipped-user-request
+q32,297.0,238.0,229.0,246.0,238.0,229.0,246.0,executed;executed;executed;executed,skipped-user-request
+q33,208.0,137.0,139.0,153.0,139.0,137.0,153.0,executed;executed;executed;executed,skipped-user-request
+q34,169.0,112.0,117.0,124.0,117.0,112.0,124.0,executed;executed;executed;executed,skipped-user-request
+q41,948.0,426.0,422.0,451.0,426.0,422.0,451.0,executed;executed;executed;executed,skipped-user-request
+q42,372.0,301.0,310.0,323.0,310.0,301.0,323.0,executed;executed;executed;executed,skipped-user-request
+q43,326.0,269.0,267.0,277.0,269.0,267.0,277.0,executed;executed;executed;executed,skipped-user-request
