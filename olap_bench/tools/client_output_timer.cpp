@@ -263,7 +263,8 @@ double milliseconds(Clock::time_point begin, Clock::time_point end) {
 }
 
 void measure(const std::string& directory, const std::string& marker,
-             const std::vector<Request>& plan, std::vector<std::string> command) {
+             const std::vector<Request>& plan, std::vector<std::string> command,
+             const std::string& metric) {
     Output events(directory + "/client-events.jsonl");
     const auto startup_begin = Clock::now();
     Child child(std::move(command));
@@ -274,7 +275,8 @@ void measure(const std::string& directory, const std::string& marker,
     {
         std::ostringstream line;
         line << std::setprecision(17) << "{\"event\":\"ready\",\"client_pid\":" << child.pid()
-             << ",\"client_ready_ms\":" << milliseconds(startup_begin, startup_end) << "}\n";
+             << ",\"client_ready_ms\":" << milliseconds(startup_begin, startup_end)
+             << ",\"metric\":\"" << metric << "\"}\n";
         events.write(line.str());
     }
     for (const auto& request : plan) {
@@ -287,14 +289,14 @@ void measure(const std::string& directory, const std::string& marker,
             const auto end = Clock::now();
             std::ostringstream line;
             line << std::setprecision(17) << "{\"event\":\"request\",\"index\":" << request.index
-                 << ",\"complete\":true,\"client_full_output_ms\":" << milliseconds(begin, end)
+                 << ",\"complete\":true,\"" << metric << "\":" << milliseconds(begin, end)
                  << ",\"begin_ns\":" << nanoseconds(begin) << ",\"end_ns\":" << nanoseconds(end)
                  << ",\"output_bytes\":" << response.bytes() << ",\"response_file\":\"" << name << "\"}\n";
             events.write(line.str());
         } catch (const std::exception& error) {
             std::ostringstream line;
             line << "{\"event\":\"request\",\"index\":" << request.index
-                 << ",\"complete\":false,\"client_full_output_ms\":null,\"error\":\""
+                 << ",\"complete\":false,\"" << metric << "\":null,\"error\":\""
                  << escaped(error.what()) << "\",\"output_bytes\":" << response.bytes() << "}\n";
             events.write(line.str());
             throw;
@@ -307,6 +309,7 @@ int main(int argc, char** argv) {
     try {
         std::signal(SIGPIPE, SIG_IGN);
         std::string directory, plan_path, marker_path;
+        std::string metric = "client_full_output_ms";
         std::vector<std::string> command;
         for (int i = 1; i < argc; ++i) {
             const std::string key = argv[i];
@@ -318,13 +321,16 @@ int main(int argc, char** argv) {
             if (key == "--out") directory = argv[++i];
             else if (key == "--plan") plan_path = argv[++i];
             else if (key == "--marker") marker_path = argv[++i];
+            else if (key == "--metric") metric = argv[++i];
             else throw std::runtime_error("Unknown observer option");
         }
         if (directory.empty() || plan_path.empty() || marker_path.empty() || command.empty())
-            throw std::runtime_error("Need --out DIR --plan TSV --marker FILE -- CLIENT ARGS");
+            throw std::runtime_error("Need --out DIR --plan TSV --marker FILE [--metric NAME] -- CLIENT ARGS");
+        if (metric != "client_full_output_ms" && metric != "client_display_ms")
+            throw std::runtime_error("Unsupported metric name");
         const auto marker = client_output::load(marker_path);
         if (marker.empty() || marker.size() > 4096) throw std::runtime_error("Invalid marker length");
-        client_output::measure(directory, marker, client_output::requests(plan_path), std::move(command));
+        client_output::measure(directory, marker, client_output::requests(plan_path), std::move(command), metric);
         return 0;
     } catch (const std::exception& error) {
         std::cerr << "client_output_timer: " << error.what() << '\n';

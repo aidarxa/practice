@@ -1,0 +1,56 @@
+diff --git a/QueryEngine/RelAlgExecutor.cpp b/QueryEngine/RelAlgExecutor.cpp
+--- a/QueryEngine/RelAlgExecutor.cpp
++++ b/QueryEngine/RelAlgExecutor.cpp
+@@ -1283,6 +1283,9 @@ QueryStepExecutionResult RelAlgExecutor::executeQueryStep(
+                                                    render_info,
+                                                    queue_time_ms_);
+   } catch (QueryMustRunOnCpu const& e) {
++    if (!g_allow_query_step_cpu_retry) {
++      throw;
++    }
+     CHECK_EQ(co_copied.device_type, ExecutorDeviceType::GPU);
+     co_copied.device_type = ExecutorDeviceType::CPU;
+     LOG(INFO) << "Retry the query via CPU mode";
+diff --git a/SQLFrontend/heavysql.cpp b/SQLFrontend/heavysql.cpp
+--- a/SQLFrontend/heavysql.cpp
++++ b/SQLFrontend/heavysql.cpp
+@@ -1032,6 +1032,7 @@ int main(int argc, char** argv) {
+   int port = 6274;
+   std::string delimiter("|");
+   bool print_header = true;
++  size_t max_display_rows = 0;
+   bool print_connection = true;
+   bool print_timing = false;
+   bool http = false;
+@@ -1052,6 +1053,9 @@ int main(int argc, char** argv) {
+   desc.add_options()("help,h", "Print help messages ");
+   desc.add_options()("version,v", "Print heavysql version number");
+   desc.add_options()("no-header,n", "Do not print query result header");
++  desc.add_options()("max-display-rows",
++                     po::value<size_t>(&max_display_rows)->default_value(0),
++                     "Print only the last N rows of the complete result (0: all rows)");
+   desc.add_options()(
+       "timing,t",
+       po::bool_switch(&print_timing)->default_value(print_timing)->implicit_value(true),
+@@ -1291,7 +1295,10 @@ int main(int argc, char** argv) {
+             }
+             std::cout << std::endl;
+           }
+-          for (size_t row_idx = 0; row_idx < row_count; ++row_idx) {
++          const size_t first_row = max_display_rows && row_count > max_display_rows
++                                       ? row_count - max_display_rows
++                                       : 0;
++          for (size_t row_idx = first_row; row_idx < row_count; ++row_idx) {
+             const auto& col_desc = context.query_return.row_set.row_desc;
+             for (size_t col_idx = 0; col_idx < col_desc.size(); ++col_idx) {
+               if (col_idx) {
+@@ -1304,6 +1311,9 @@ int main(int argc, char** argv) {
+           }
+           if (print_timing) {
+             std::cout << row_count << " rows returned." << std::endl;
++            if (first_row) {
++              std::cout << "Rows shown: " << row_count - first_row << std::endl;
++            }
+             std::cout << "Execution time: " << context.query_return.execution_time_ms
+                       << " ms,"
+                       << " Total time: " << context.query_return.total_time_ms << " ms"

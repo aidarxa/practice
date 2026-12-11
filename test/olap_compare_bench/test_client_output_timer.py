@@ -35,7 +35,7 @@ class ClientOutputTimerTests(unittest.TestCase):
         if not os.environ.get("CLIENT_OUTPUT_TEST_ARTIFACTS"):
             shutil.rmtree(cls.root)
 
-    def observe(self, sqls, mode="normal", timeout=3000):
+    def observe(self, sqls, mode="normal", timeout=3000, metric=None):
         directory = Path(tempfile.mkdtemp(prefix=self._testMethodName + "-", dir=self.root))
         marker = "__FIXTURE_CLIENT_READY_095fb9__ "
         (directory / "marker").write_text(marker)
@@ -46,12 +46,16 @@ class ClientOutputTimerTests(unittest.TestCase):
             plan.append(f"{index}\t{timeout}\t{source}\n")
         (directory / "plan.tsv").write_text("".join(plan))
         argv = [str(self.timer), "--out", str(directory), "--plan", str(directory / "plan.tsv"),
-                "--marker", str(directory / "marker"), "--", str(self.fixture), marker, mode]
+                "--marker", str(directory / "marker")]
+        if metric is not None:
+            argv += ["--metric", metric]
+        argv += ["--", str(self.fixture), marker, mode]
         result = subprocess.run(argv, capture_output=True, text=True, timeout=15)
         (directory / "observer.stdout").write_text(result.stdout)
         (directory / "observer.stderr").write_text(result.stderr)
         (directory / "observer.argv.json").write_text(json.dumps(argv))
-        events = [json.loads(line) for line in (directory / "client-events.jsonl").read_text().splitlines()]
+        events_path = directory / "client-events.jsonl"
+        events = [json.loads(line) for line in events_path.read_text().splitlines()] if events_path.exists() else []
         return directory, result, events
 
     def test_startup_is_outside_query_interval(self):
@@ -112,6 +116,28 @@ class ClientOutputTimerTests(unittest.TestCase):
         self.assertFalse(events[1]["complete"])
         self.assertIn("deadline", events[1]["error"])
         self.assertEqual(len(events), 2)
+
+    def test_display_metric_waits_for_requested_window_and_both_row_counts(self):
+        directory, result, events = self.observe(["preview;"], metric="client_display_ms")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(events[0]["metric"], "client_display_ms")
+        self.assertIn("client_display_ms", events[1])
+        self.assertNotIn("client_full_output_ms", events[1])
+        raw = (directory / "response-0.raw").read_bytes()
+        self.assertEqual(raw.count(b"0\n"), 1002)  # 1000 values and two count lines.
+        self.assertIn(b"Rows returned: 60000000\nRows shown: 1000\n--- End ---\n", raw)
+
+    def test_display_metric_timeout_is_not_full_output_measurement(self):
+        _, result, events = self.observe(["hang;"], timeout=100, metric="client_display_ms")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIsNone(events[1]["client_display_ms"])
+        self.assertNotIn("client_full_output_ms", events[1])
+
+    def test_rejects_unknown_metric_before_starting_client(self):
+        _, result, events = self.observe(["small;"], metric="untrusted-name")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Unsupported metric", result.stderr)
+        self.assertEqual(events, [])
 
 
 if __name__ == "__main__":
